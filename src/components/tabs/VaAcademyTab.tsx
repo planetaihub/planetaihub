@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import type { CareerToolId } from '../../utils/careerPrepTemplates';
 import { AdBanner } from '../AdBanner';
+import { HilltopBanner } from '../HilltopBanner';
 
 export type CurriculumTrackId = 'ai-agent-builder' | 'funnel-builder';
 
@@ -1872,6 +1873,9 @@ export const VaAcademyTab: React.FC<VaAcademyTabProps> = ({
         )}
       </div>
 
+      {/* AdSense Manual Slot Strictly Below Written Curriculum Study Notes & Companion Article */}
+      <AdBanner variant="light" />
+
       {/* 6 In-Depth VA Career Guides Section */}
       <div className="space-y-6 border-t border-slate-200 pt-10">
         <div>
@@ -1925,8 +1929,8 @@ export const VaAcademyTab: React.FC<VaAcademyTabProps> = ({
         </div>
       </div>
 
-      {/* AdSense Manual Slot Strictly Below Written Curriculum Study Notes, Companion Article & Career Guides */}
-      <AdBanner variant="light" />
+      {/* Bottom Partner 300x250 Display Banner */}
+      <HilltopBanner scriptSrc="//massivesalad.com/b.XTVlsKdaGvlA0oYMWGcR/ye/mo9PuPZ_U/l/kQPuTAcS2UO/DOEr4/OWD/E/tmNKzyYe4GMaTegB4fNTQK" />
 
       {/* Full Article Reader Modal */}
       {activeGuide && (
