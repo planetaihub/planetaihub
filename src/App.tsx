@@ -1216,6 +1216,16 @@ export default function App() {
           />
         </section>
 
+        {/* MID-PAGE PARTNER 300x250 DISPLAY BANNER */}
+        <section
+          aria-label="Advertisement"
+          className="no-print border-t border-slate-200 bg-[#F8FAFC] py-6"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <HilltopBanner scriptSrc="//massivesalad.com/b.XBVlsKdaGvlA0oYMWGcR/ye/mo9PuPZ_U/l/kQPuTAcS2UO/DOEr4/OWD/E/tmNKzyYe4GMaTegB4fNTQK" />
+          </div>
+        </section>
+
         {/* 3. 4-COLUMN PLATFORM CAPABILITY GRID (Clean White Canvas) */}
         <section
           aria-labelledby="capabilities-heading"
@@ -1312,6 +1322,16 @@ export default function App() {
                 Post a Job
               </button>
             </div>
+          </div>
+        </section>
+
+        {/* TOOLS & SUITES PARTNER 300x250 DISPLAY BANNER */}
+        <section
+          aria-label="Advertisement"
+          className="no-print border-t border-slate-200 bg-[#F8FAFC] py-6"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <HilltopBanner scriptSrc="//massivesalad.com/bLXjVLsFd.GklS0kYlWVc-/zeUm/9muaZXU_lkkfPuTbcy2eO/D/EL5VMnDTURthN/z/Ym4UMITykNwIO/QB" />
           </div>
         </section>
 
