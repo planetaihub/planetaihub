@@ -321,6 +321,18 @@ export default function App() {
     return null;
   });
 
+  // Inject Monetag ad zone script once on mount (guarded against React StrictMode / re-renders)
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    if (document.querySelector('script[data-zone="12395736"]')) return;
+
+    const script = document.createElement('script');
+    script.src = 'https://nap5k.com/tag.min.js';
+    script.setAttribute('data-zone', '12395736');
+    script.async = true;
+    (document.body || document.head).appendChild(script);
+  }, []);
+
   // Synchronize document title, meta descriptions, and clean canonical links per active suite
   useEffect(() => {
     const seo = SUITE_SEO_DATA[activeTab];
