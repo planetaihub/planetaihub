@@ -16,6 +16,7 @@ import type {
   CareerToolId,
 } from '../../utils/careerPrepTemplates';
 import { ApplicationTrackerPanel } from '../ApplicationTrackerPanel';
+import { HilltopBanner } from '../HilltopBanner';
 import { EmailDrafterTool } from './career/EmailDrafterTool';
 import { InterviewPrepTool } from './career/InterviewPrepTool';
 import { ResumeBuilderTool } from './career/ResumeBuilderTool';
@@ -288,6 +289,7 @@ export const CareerStudioTab: React.FC<CareerStudioTabProps> = ({
             />
           )}
       </div>
+      <HilltopBanner />
     </section>
   );
 };
