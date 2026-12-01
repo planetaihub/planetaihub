@@ -1,17 +1,14 @@
-// /src/components/PartnerSpotlightFrame.tsx
-
 import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
-  CheckCircle2,
   ExternalLink,
-  PlayCircle,
   ShieldCheck,
   Sparkles,
   X,
 } from 'lucide-react';
-import { MICRO1_COMPANY_REFERRAL_URL } from '@/src/utils/referralLinks';
-import { BrandAvatar } from '@/src/components/BrandAvatar';
+import { MICRO1_COMPANY_REFERRAL_URL } from '../utils/referralLinks';
+import { BrandAvatar } from './BrandAvatar';
+import { ContainedVideoPlayer } from './ContainedVideoPlayer';
 
 interface VettingTrack {
   code: string;
@@ -26,6 +23,9 @@ interface PartnerSpotlightFrameProps {
   payBand: string;
   applyUrl: string;
   screeningFocus?: string;
+  youtubeId?: string;
+  videoTitle?: string;
+  resetKey?: string;
 }
 
 function getPartnerTracks(
@@ -120,13 +120,28 @@ export const PartnerSpotlightFrame: React.FC<PartnerSpotlightFrameProps> = ({
   payBand,
   applyUrl,
   screeningFocus,
+  youtubeId,
+  videoTitle,
+  resetKey,
 }) => {
   const [isOverviewOpen, setIsOverviewOpen] = useState(false);
 
   const normalizedCompany = company.trim().toLowerCase();
   const isMicro1 = normalizedCompany.includes('micro1');
   const isMercor = normalizedCompany.includes('mercor');
+  const isOutlier = normalizedCompany.includes('outlier');
   const partnerTracks = getPartnerTracks(company, screeningFocus);
+
+  const resolvedYoutubeId =
+    youtubeId ||
+    (isMercor ? 'd2AnPgnCNZM' : isOutlier ? 'T_X4XFwKX8k' : 'jPKTo1iGQiE');
+  const resolvedVideoTitle =
+    videoTitle ||
+    (isMercor
+      ? 'Structured STAR & AI Vetting Interview Mastery'
+      : isOutlier
+      ? 'RLHF Response Ranking & Rubric Grading Tutorial'
+      : 'Technical AI Engineering & Coding Interview Walkthrough');
 
   const primaryCtaHref = isMicro1 ? MICRO1_COMPANY_REFERRAL_URL : applyUrl;
   const primaryCtaLabel = isMicro1
@@ -177,63 +192,31 @@ export const PartnerSpotlightFrame: React.FC<PartnerSpotlightFrameProps> = ({
         </span>
       </div>
 
-      {/* Flexible Branded Partner Spotlight Showcase Frame */}
-      <div className="relative flex min-h-[210px] w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-white to-blue-50/70 px-4 py-5 text-slate-900 shadow-sm sm:min-h-[260px] sm:px-6 sm:py-6">
-        {/* Ambient Studio Spotlight Accent */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-12 -right-12 h-48 w-48 rounded-full bg-blue-500/10 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-16 -left-10 h-44 w-44 rounded-full bg-emerald-400/10 blur-3xl"
+      {/* Contained Click-to-Play Partner Walkthrough Video */}
+      <div className="space-y-2">
+        <ContainedVideoPlayer
+          youtubeId={resolvedYoutubeId}
+          title={`${company} — ${resolvedVideoTitle}`}
+          resetKey={resetKey || `${company}-${resolvedYoutubeId}`}
         />
 
-        <div className="relative z-10 flex w-full flex-1 flex-col justify-between gap-4">
-          {/* Top Stage Tag Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#1D4ED8] sm:text-[11px]">
-              <Sparkles className="h-3 w-3 shrink-0 text-[#1D4ED8]" aria-hidden="true" />
-              <span>PlanetAI Hub Official Employer Spotlight</span>
-            </span>
-
-            <span className="hidden items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 sm:inline-flex">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
-              <span>Vetted Remote Tracks</span>
-            </span>
-          </div>
-
-          {/* Center Branded Spotlight Stage */}
-          <div className="my-auto flex flex-col items-center text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-[#1D4ED8] sm:text-xs">
-              PlanetAI Hub × {company}
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-slate-50/75 px-3.5 py-2 text-xs">
+          <div className="min-w-0 flex-1">
+            <p className="truncate font-semibold text-slate-800">
+              {resolvedVideoTitle}
             </p>
-            <h4 className="mt-1 max-w-lg line-clamp-2 font-display text-sm font-bold leading-snug text-slate-900 sm:mt-1.5 sm:text-xl">
-              {roleTitle}
-            </h4>
-
-            <button
-              type="button"
-              onClick={() => setIsOverviewOpen(true)}
-              className="mt-3 inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-4 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#1E40AF] sm:mt-4 sm:min-h-[42px] sm:px-5 sm:text-sm"
-            >
-              <PlayCircle className="h-4 w-4 shrink-0 text-white" aria-hidden="true" />
-              <span>Preview Partner Overview</span>
-            </button>
+            <p className="truncate text-[11px] text-slate-500">
+              {roleTitle} · Plays directly inside PlanetAI Hub
+            </p>
           </div>
-
-          {/* Sleek Video Player Progress-Style Footer Bar */}
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between gap-2 text-[10px] font-medium text-slate-600 sm:text-[11px]">
-              <span className="truncate">
-                {company} Official Partner Showcase
-              </span>
-              <span className="shrink-0 font-mono font-semibold text-[#1D4ED8]">HD Partner Brief</span>
-            </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
-              <div className="h-full w-2/3 rounded-full bg-gradient-to-r from-[#1D4ED8] to-emerald-500" />
-            </div>
-          </div>
+          <button
+            type="button"
+            onClick={() => setIsOverviewOpen(true)}
+            className="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-lg border border-blue-200 bg-white px-3 py-1 text-[11px] font-semibold text-[#1D4ED8] transition-colors hover:border-[#2563EB] hover:bg-blue-50"
+          >
+            <Sparkles className="h-3 w-3 shrink-0" aria-hidden="true" />
+            <span>Vetted Tracks</span>
+          </button>
         </div>
       </div>
 
@@ -324,7 +307,7 @@ export const PartnerSpotlightFrame: React.FC<PartnerSpotlightFrameProps> = ({
                     </span>
                   </div>
                   <p className="truncate text-xs font-medium text-slate-600">
-                    Verified Remote Roles
+                    Vetted Remote AI &amp; Engineering Tracks
                   </p>
                 </div>
               </div>

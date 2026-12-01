@@ -12,10 +12,9 @@ import {
   PlayCircle,
   Printer,
   ShieldCheck,
-  
 } from 'lucide-react';
-  import type { CareerPrepPayload } from '../../../utils/careerPrepTemplates';
-  import {
+import type { CareerPrepPayload } from '../../../utils/careerPrepTemplates';
+import {
   ROLE_BUNDLES,
   getRoleBundleById,
   type RoleBundleId,
@@ -198,7 +197,7 @@ export const RolePrepHubTool: React.FC<RolePrepHubToolProps> = ({
           <div
             role="tablist"
             aria-label="Specialty role tracks"
-            className="mt-2.5 flex flex-wrap items-center gap-2"
+            className="mt-2.5 grid grid-cols-2 gap-2.5 lg:grid-cols-4"
           >
             {ROLE_BUNDLES.map((bundle) => {
               const isSelected = bundle.id === selectedBundleId;
@@ -209,7 +208,7 @@ export const RolePrepHubTool: React.FC<RolePrepHubToolProps> = ({
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleSelectBundle(bundle.id)}
-                  className={`inline-flex min-h-[42px] items-center rounded-full border px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  className={`flex min-h-[44px] items-center justify-center rounded-xl border px-3 py-2 text-center text-xs font-semibold leading-snug transition-colors ${
                     isSelected
                       ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white shadow-sm'
                       : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900'
@@ -225,41 +224,41 @@ export const RolePrepHubTool: React.FC<RolePrepHubToolProps> = ({
         {/* Clean Unboxed Section Jump Navigation */}
         <nav
           aria-label="Role bundle sections"
-          className="flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-slate-200 py-3 text-xs font-medium text-slate-600"
+          className="grid grid-cols-2 gap-2 border-y border-slate-200 py-3 text-xs font-medium text-slate-600 sm:flex sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2"
         >
-          <span className="font-semibold text-slate-900">Jump to:</span>
+          <span className="col-span-2 font-semibold text-slate-900 sm:col-span-1">Jump to:</span>
           <button
             type="button"
             onClick={() => scrollToSection('bundle-overview')}
-            className="hover:text-[#1D4ED8] hover:underline whitespace-nowrap"
+            className="text-left hover:text-[#1D4ED8] hover:underline"
           >
             01. Role Overview &amp; USD Pay
           </button>
           <button
             type="button"
             onClick={() => scrollToSection('bundle-video')}
-            className="hover:text-[#1D4ED8] hover:underline whitespace-nowrap"
+            className="text-left hover:text-[#1D4ED8] hover:underline"
           >
             02. Video Tutorial
           </button>
           <button
             type="button"
             onClick={() => scrollToSection('bundle-guide')}
-            className="hover:text-[#1D4ED8] hover:underline whitespace-nowrap"
+            className="text-left hover:text-[#1D4ED8] hover:underline"
           >
             03. Editorial Guide
           </button>
           <button
             type="button"
             onClick={() => scrollToSection('bundle-resume')}
-            className="hover:text-[#1D4ED8] hover:underline whitespace-nowrap"
+            className="text-left hover:text-[#1D4ED8] hover:underline"
           >
             04. Tailored Resume
           </button>
           <button
             type="button"
             onClick={() => scrollToSection('bundle-interview')}
-            className="hover:text-[#1D4ED8] hover:underline whitespace-nowrap"
+            className="col-span-2 text-left hover:text-[#1D4ED8] hover:underline sm:col-span-1"
           >
             05. Mock Interview Script
           </button>

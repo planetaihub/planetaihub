@@ -46,12 +46,27 @@ export type RemoteRegion =
   | 'US Only'
   | 'APAC';
 
+export type ExperienceLevel =
+  | 'Starter / No Experience'
+  | 'Intermediate'
+  | 'Specialist';
+
+export type JobPayTier =
+  | 'starter'
+  | 'voice-bilingual'
+  | 'generalist-rlhf'
+  | 'va-ai-ops'
+  | 'domain-specialist'
+  | 'specialist';
+
 export interface CuratedJobRecord {
   id: string;
   title: string;
   company: string;
   category: JobCategory;
   payRange: string;
+  minHourlyUsd?: number;
+  maxHourlyUsd?: number;
   location: string;
   type: JobRoleLevel;
   source: string;
@@ -59,6 +74,17 @@ export interface CuratedJobRecord {
   applyUrl: string;
   domain?: string;
   featured?: boolean;
+  experienceLevel?: ExperienceLevel;
+  tier?: JobPayTier;
+  tags?: string[];
+}
+
+export interface JobPrepVideo {
+  youtubeId: string;
+  title: string;
+  instructor: string;
+  duration: string;
+  categoryLabel: string;
 }
 
 export interface JobListing extends CuratedJobRecord {
@@ -71,6 +97,7 @@ export interface JobListing extends CuratedJobRecord {
   responsibilities: string[];
   requirements: string[];
   timezoneNote: string;
+  prepVideo?: JobPrepVideo;
 }
 
 export interface UserNote {
@@ -94,3 +121,25 @@ export interface VitalEntry {
   value: string;
   recordedAt: string;
 }
+
+export type ApplicationStatus =
+  | 'Saved'
+  | 'Applied'
+  | 'Interview / Assessment'
+  | 'Offer';
+
+export interface TrackedJobEntry {
+  jobId: string;
+  title: string;
+  company: string;
+  payRange: string;
+  location: string;
+  category: string;
+  applyUrl: string;
+  status: ApplicationStatus;
+  followUpDate: string;
+  notes: string;
+  trackedAt: string;
+  updatedAt: string;
+}
+

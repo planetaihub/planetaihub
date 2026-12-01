@@ -1,4 +1,5 @@
 import { resolveBrandDomain } from '../components/BrandAvatar';
+import type { JobPrepVideo } from '../types';
 import { REFERRAL_URLS, resolveApplyUrl } from './referralLinks';
 import type { CareerPrepPayload } from './careerPrepTemplates';
 import { getRoleBundleById, type RoleBundleId } from './roleBundles';
@@ -175,7 +176,8 @@ const VERIFIED_COMPANY_DIRECTORY: Record<string, VerifiedCompanySeed> = {
 function selectVideoForProfile(
   bundleId: RoleBundleId,
   companyLower: string,
-  customVideoUrl?: string
+  customVideoUrl?: string,
+  prepVideo?: JobPrepVideo
 ): CompanyKitProfile['video'] {
   if (customVideoUrl) {
     return {
@@ -189,6 +191,54 @@ function selectVideoForProfile(
         'Mirror the team’s priority outcomes directly in your tailored executive summary and first two experience bullets.',
         'Prepare one concrete 90-second STAR example proving independent remote ownership.',
       ],
+    };
+  }
+
+  if (prepVideo) {
+    const starterTakeaways = [
+      'Study quality rating guidelines and negative constraints carefully before starting your qualification assessment.',
+      'Pace tasks consistently against Expected Task Time (AET) benchmarks while preserving high accuracy.',
+      'Document concise, objective rationales for every edge case or ambiguous query intent.',
+    ];
+    const voiceTakeaways = [
+      'Treating nearby wall and desk reflections removes room slap-back far more reliably than software noise gates.',
+      'Verify 5 seconds of silent room tone sits below -55 to -60 dBFS before submitting your audition file.',
+      'Angle your microphone 30 degrees off-axis 4–6 inches away to eliminate harsh plosives naturally.',
+      'Read at a relaxed, authentic conversational pace around 145 WPM.',
+    ];
+    const vaOpsTakeaways = [
+      'Pair structured LLM prompt templates with standard SOP playbooks so weekly client operations run predictably.',
+      'Scrub sensitive client PII and lock workspace permissions before automating inbox, calendar, or CRM workflows.',
+      'Close every client day with a concise 3-bullet async summary covering Completed, In Progress, and Decisions Needed.',
+    ];
+    const specialistTakeaways = [
+      'Scope functional constraints, scale assumptions, and latency targets in the first 4 minutes before diving into implementation.',
+      'Separate metadata control paths from heavy compute/media pipelines and state why you chose each storage tier.',
+      'Proactively call out bottlenecks, retry idempotency, and caching invalidation before the interviewer asks.',
+    ];
+    const rlhfTakeaways = [
+      'Understand how human Side-by-Side (SxS) rankings train reward models to separate helpful accuracy from confident fluff.',
+      'Check negative constraints (formatting, length limits, banned tools) before scoring helpfulness or style.',
+      'Structure written rationales around exact line citations and verifiable errors rather than vague preferences.',
+    ];
+
+    const takeaways =
+      prepVideo.youtubeId === 'ZvmjH873K0Q'
+        ? starterTakeaways
+        : prepVideo.youtubeId === 'CZ7cLoZzVoY'
+        ? voiceTakeaways
+        : prepVideo.youtubeId === 'JgYeQTVzFOI'
+        ? vaOpsTakeaways
+        : prepVideo.youtubeId === 'jPKTo1iGQiE'
+        ? specialistTakeaways
+        : rlhfTakeaways;
+
+    return {
+      youtubeId: prepVideo.youtubeId,
+      title: prepVideo.title,
+      instructor: prepVideo.instructor,
+      duration: prepVideo.duration,
+      takeaways,
     };
   }
 
@@ -324,6 +374,11 @@ export function resolveCompanyKitProfile(
       (payload.jobMeta?.requirements.length
         ? payload.jobMeta.requirements
         : bundle.requirements),
-    video: selectVideoForProfile(bundleId, companyLower, payload.customVideoUrl),
+    video: selectVideoForProfile(
+      bundleId,
+      companyLower,
+      payload.customVideoUrl,
+      payload.prepVideo
+    ),
   };
 }

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   Briefcase,
   CheckSquare,
+  ClipboardCheck,
   FileText,
   Mail,
   MessageSquare,
@@ -9,11 +10,12 @@ import {
   RotateCcw,
   Sparkles,
 } from 'lucide-react';
+import type { ApplicationStatus, TrackedJobEntry } from '../../types';
 import type {
   CareerPrepPayload,
   CareerToolId,
 } from '../../utils/careerPrepTemplates';
-import { AdBanner } from '../AdBanner';
+import { ApplicationTrackerPanel } from '../ApplicationTrackerPanel';
 import { EmailDrafterTool } from './career/EmailDrafterTool';
 import { InterviewPrepTool } from './career/InterviewPrepTool';
 import { ResumeBuilderTool } from './career/ResumeBuilderTool';
@@ -25,6 +27,16 @@ interface CareerStudioTabProps {
   prepPayload?: CareerPrepPayload | null;
   onLoadPrepPayload?: (payload: CareerPrepPayload) => void;
   onClearPrepPayload?: () => void;
+  trackedJobs?: TrackedJobEntry[];
+  onUpdateTrackedStatus?: (jobId: string, status: ApplicationStatus) => void;
+  onUpdateTrackedFollowUp?: (jobId: string, followUpDate: string) => void;
+  onUpdateTrackedNote?: (jobId: string, notes: string) => void;
+  onRemoveTrackedJob?: (jobId: string) => void;
+  onAddCustomTrackedJob?: (
+    entry: Omit<TrackedJobEntry, 'trackedAt' | 'updatedAt'>
+  ) => void;
+  onOpenPrepKitByTrackedJob?: (entry: TrackedJobEntry) => void;
+  onBrowseJobs?: () => void;
 }
 
 const CAREER_TOOLS: Array<{
@@ -37,12 +49,21 @@ const CAREER_TOOLS: Array<{
   { id: 'interview', label: 'Mock Interview Script', Icon: MessageSquare },
   { id: 'email', label: 'Quick Email Drafter', Icon: Mail },
   { id: 'rubric-voice', label: 'Rubric & Voice Prep', Icon: Mic },
+  { id: 'tracker', label: 'Application Tracker', Icon: ClipboardCheck },
 ];
 
 export const CareerStudioTab: React.FC<CareerStudioTabProps> = ({
   prepPayload,
   onLoadPrepPayload,
   onClearPrepPayload,
+  trackedJobs = [],
+  onUpdateTrackedStatus,
+  onUpdateTrackedFollowUp,
+  onUpdateTrackedNote,
+  onRemoveTrackedJob,
+  onAddCustomTrackedJob,
+  onOpenPrepKitByTrackedJob,
+  onBrowseJobs,
 }) => {
   const [activeTool, setActiveTool] = useState<CareerToolId>(
     prepPayload?.targetTool || 'role-prep'
@@ -52,6 +73,13 @@ export const CareerStudioTab: React.FC<CareerStudioTabProps> = ({
   useEffect(() => {
     if (prepPayload?.targetTool) {
       setActiveTool(prepPayload.targetTool);
+      if (prepPayload.targetTool === 'tracker' && typeof document !== 'undefined') {
+        window.setTimeout(() => {
+          document
+            .getElementById('application-tracker-panel')
+            ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      }
     }
   }, [prepPayload?.nonce, prepPayload?.targetTool]);
 
@@ -130,6 +158,7 @@ export const CareerStudioTab: React.FC<CareerStudioTabProps> = ({
         >
           {CAREER_TOOLS.map(({ id, label, Icon }) => {
             const isSelected = activeTool === id;
+            const showTrackerBadge = id === 'tracker' && trackedJobs.length > 0;
             return (
               <button
                 key={id}
@@ -147,6 +176,17 @@ export const CareerStudioTab: React.FC<CareerStudioTabProps> = ({
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>{label}</span>
+                {showTrackerBadge && (
+                  <span
+                    className={`inline-flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 font-mono text-[10px] font-bold tabular-nums ${
+                      isSelected
+                        ? 'bg-white/20 text-white'
+                        : 'bg-blue-100 text-blue-700'
+                    }`}
+                  >
+                    {trackedJobs.length}
+                  </span>
+                )}
               </button>
             );
           })}
@@ -230,10 +270,24 @@ export const CareerStudioTab: React.FC<CareerStudioTabProps> = ({
             </div>
           </div>
         )}
-      </div>
 
-      {/* AdBanner strictly below main output section */}
-      <AdBanner />
+        {activeTool === 'tracker' &&
+          onUpdateTrackedStatus &&
+          onUpdateTrackedFollowUp &&
+          onUpdateTrackedNote &&
+          onRemoveTrackedJob && (
+            <ApplicationTrackerPanel
+              trackedJobs={trackedJobs}
+              onUpdateStatus={onUpdateTrackedStatus}
+              onUpdateFollowUp={onUpdateTrackedFollowUp}
+              onUpdateNote={onUpdateTrackedNote}
+              onRemoveTrackedJob={onRemoveTrackedJob}
+              onAddCustomJob={onAddCustomTrackedJob}
+              onOpenPrepKitByTrackedJob={onOpenPrepKitByTrackedJob}
+              onBrowseJobs={onBrowseJobs}
+            />
+          )}
+      </div>
     </section>
   );
 };

@@ -10,6 +10,8 @@ export interface EarningOpportunity {
   name: string;
   domain: string;
   category: Exclude<EarningCategory, 'All'>;
+  workMode: 'passive' | 'active';
+  defaultHourlyRateUsd: number;
   badge: string;
   badgeTone: 'cyan' | 'emerald' | 'indigo';
   pay: string;
@@ -36,6 +38,8 @@ export const EARNING_OPPORTUNITIES: EarningOpportunity[] = [
     name: 'Loggy3',
     domain: 'loggy3.com',
     category: 'Passive',
+    workMode: 'passive',
+    defaultHourlyRateUsd: 1,
     badge: 'VERIFIED',
     badgeTone: 'emerald',
     pay: 'Up to $100 / mo ($0.10 – $1.00 / hr tiered)',
@@ -55,6 +59,8 @@ export const EARNING_OPPORTUNITIES: EarningOpportunity[] = [
     name: 'micro1',
     domain: 'micro1.ai',
     category: 'AI Training',
+    workMode: 'active',
+    defaultHourlyRateUsd: 35,
     badge: 'FEATURED',
     badgeTone: 'cyan',
     pay: '$20 – $70+ / hr',
@@ -71,6 +77,8 @@ export const EARNING_OPPORTUNITIES: EarningOpportunity[] = [
     name: 'Babel Audio',
     domain: 'babel.audio',
     category: 'Voice & Audio',
+    workMode: 'active',
+    defaultHourlyRateUsd: 18,
     badge: 'VERIFIED',
     badgeTone: 'emerald',
     pay: 'Flexible USD Rates',
@@ -87,6 +95,8 @@ export const EARNING_OPPORTUNITIES: EarningOpportunity[] = [
     name: 'GlooTrain',
     domain: 'glootrain.com',
     category: 'Research Study',
+    workMode: 'active',
+    defaultHourlyRateUsd: 5,
     badge: 'MAC + IPHONE',
     badgeTone: 'indigo',
     pay: '$5.00 / hr + Bonuses',

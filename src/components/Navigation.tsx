@@ -110,7 +110,7 @@ export const TABS: NavTabItem[] = [
   {
     id: 'editorial-briefings',
     label: 'Editorial Briefings',
-    desktopLabel: '18 Briefings',
+    desktopLabel: '21 Briefings',
     shortLabel: 'Briefings',
     icon: BookOpen,
   },

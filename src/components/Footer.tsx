@@ -8,12 +8,29 @@ import { MICRO1_COMPANY_REFERRAL_URL } from '../utils/referralLinks';
 
 export type LegalModalType = 'about' | 'contact' | 'privacy' | 'terms' | null;
 
+export interface SocialLinksConfig {
+  website: string;
+  youtube: string;
+  x: string;
+  facebook: string;
+  tiktok: string;
+}
+
+const DEFAULT_SOCIAL_LINKS: SocialLinksConfig = {
+  website: 'https://planetaihub.com',
+  youtube: 'https://youtube.com/@planetaihub',
+  x: 'https://x.com/planetaihub',
+  facebook: 'https://www.facebook.com/planetaihub',
+  tiktok: 'https://www.tiktok.com/@planetai_hub',
+};
+
 interface FooterProps {
   onSelectTab: (tab: TabId) => void;
   onScrollToBriefings?: () => void;
   onOpenPostJob: () => void;
   legalModal: LegalModalType;
   onChangeLegalModal: (modal: LegalModalType) => void;
+  socialLinks?: SocialLinksConfig;
 }
 
 export const Footer: React.FC<FooterProps> = ({
@@ -21,6 +38,7 @@ export const Footer: React.FC<FooterProps> = ({
   onOpenPostJob,
   legalModal,
   onChangeLegalModal,
+  socialLinks = DEFAULT_SOCIAL_LINKS,
 }) => {
   useEffect(() => {
     if (!legalModal) return;
@@ -194,13 +212,66 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col gap-2 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-12 flex flex-col gap-4 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
             <p>
               © {new Date().getFullYear()} PlanetAI Hub. All bookmarks, notes, expenses, and vitals stay private in your browser.
             </p>
-            <p className="font-mono text-[11px] text-slate-500">
-              Offline-Ready PWA · Transparent Pay Directory
-            </p>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-2" aria-label="Official PlanetAI Hub social links">
+                <a
+                  href={socialLinks.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="PlanetAI Hub on YouTube"
+                  title="YouTube (@planetaihub)"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:border-slate-300 hover:text-slate-900"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+                    <path d="M23.5 6.2a3.01 3.01 0 0 0-2.12-2.13C19.5 3.56 12 3.56 12 3.56s-7.5 0-9.38.51A3.01 3.01 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3.01 3.01 0 0 0 2.12 2.13c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.01 3.01 0 0 0 2.12-2.13A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.25 3.6-6.25 3.6Z" />
+                  </svg>
+                </a>
+                <a
+                  href={socialLinks.x}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="PlanetAI Hub on X"
+                  title="X (@planetaihub)"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:border-slate-300 hover:text-slate-900"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5" aria-hidden="true">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z" />
+                  </svg>
+                </a>
+                <a
+                  href={socialLinks.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="PlanetAI Hub on Facebook"
+                  title="Facebook (planetaihub)"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:border-slate-300 hover:text-slate-900"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+                    <path d="M22.675 0h-21.35C.597 0 0 .597 0 1.325v21.351C0 23.403.597 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.597 1.323-1.324V1.325C24 .597 23.403 0 22.675 0Z" />
+                  </svg>
+                </a>
+                <a
+                  href={socialLinks.tiktok}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="PlanetAI Hub on TikTok"
+                  title="TikTok (@planetai_hub)"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:border-slate-300 hover:text-slate-900"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1Z" />
+                  </svg>
+                </a>
+              </div>
+              <p className="font-mono text-[11px] text-slate-500">
+                Offline-Ready PWA · Transparent Pay Directory
+              </p>
+            </div>
           </div>
         </div>
       </footer>

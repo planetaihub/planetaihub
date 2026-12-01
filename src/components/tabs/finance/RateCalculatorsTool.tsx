@@ -14,11 +14,12 @@ import {
   PieChart,
 } from 'lucide-react';
 
-const FEE_PRESETS = [
-  { id: 'direct', label: '0% Direct / ACH', feePct: '0' },
-  { id: 'wise', label: '2% Wise / Payoneer', feePct: '2' },
-  { id: 'paypal', label: '4.4% PayPal', feePct: '4.4' },
-];
+import {
+  DEFAULT_PAYOUT_METHOD_ID,
+  GLOBAL_PAYOUT_METHODS,
+  getPayoutMethodById,
+  type PayoutMethodId,
+} from './payoutMethods';
 
 function parsePositive(value: string): number {
   const n = parseFloat(value);
@@ -33,18 +34,42 @@ interface DebtItem {
   minPayment: number;
 }
 
+type PayoutCurrencyCode = 'USD' | 'CAD' | 'GBP' | 'EUR' | 'AUD' | 'PHP' | 'INR' | 'BRL';
+
+interface PayoutCurrencyOption {
+  code: PayoutCurrencyCode;
+  symbol: string;
+  name: string;
+  defaultRate: string;
+}
+
+const PAYOUT_CURRENCIES: PayoutCurrencyOption[] = [
+  { code: 'USD', symbol: '$', name: 'US Dollar', defaultRate: '1.00' },
+  { code: 'CAD', symbol: 'C$', name: 'Canadian Dollar', defaultRate: '1.38' },
+  { code: 'GBP', symbol: '£', name: 'British Pound', defaultRate: '0.79' },
+  { code: 'EUR', symbol: '€', name: 'Euro', defaultRate: '0.92' },
+  { code: 'AUD', symbol: 'A$', name: 'Australian Dollar', defaultRate: '1.52' },
+  { code: 'PHP', symbol: '₱', name: 'Philippine Peso', defaultRate: '58.50' },
+  { code: 'INR', symbol: '₹', name: 'Indian Rupee', defaultRate: '84.50' },
+  { code: 'BRL', symbol: 'R$', name: 'Brazilian Real', defaultRate: '5.80' },
+];
+
 export const RateCalculatorsTool: React.FC = () => {
   // Calculator Sub-mode state
   const [activeSubTab, setActiveSubTab] = useState<'income' | 'wealth' | 'debt'>('income');
 
-  // 1. Income & Tax Reserve state
+  // 1. Income & Tax Reserve state (Strict USD Default)
   const [earningsMode, setEarningsMode] = useState<'hourly' | 'monthly'>('hourly');
   const [hourlyRateUsd, setHourlyRateUsd] = useState<string>('45');
   const [hoursPerWeek, setHoursPerWeek] = useState<string>('40');
   const [monthlyGrossUsd, setMonthlyGrossUsd] = useState<string>('5000');
   const [feePct, setFeePct] = useState<string>('0');
+  const [payoutMethod, setPayoutMethod] = useState<PayoutMethodId>(
+    DEFAULT_PAYOUT_METHOD_ID
+  );
   const [taxReservePct, setTaxReservePct] = useState<string>('15');
-  const [exchangeRatePhp, setExchangeRatePhp] = useState<string>('58.5');
+  const [payoutCurrency, setPayoutCurrency] = useState<PayoutCurrencyCode>('USD');
+  const [exchangeRate, setExchangeRate] = useState<string>('1.00');
 
   // 2. Compound Wealth & Emergency Fund Simulator state
   const [initialDeposit, setInitialDeposit] = useState<string>('10000');
@@ -64,11 +89,29 @@ export const RateCalculatorsTool: React.FC = () => {
   const [newDebtRate, setNewDebtRate] = useState('');
   const [newDebtMin, setNewDebtMin] = useState('');
 
+  const activePayoutCurrency = useMemo(
+    () =>
+      PAYOUT_CURRENCIES.find((c) => c.code === payoutCurrency) ||
+      PAYOUT_CURRENCIES[0],
+    [payoutCurrency]
+  );
+
+  const handlePayoutCurrencyChange = (nextCode: PayoutCurrencyCode) => {
+    setPayoutCurrency(nextCode);
+    const meta =
+      PAYOUT_CURRENCIES.find((c) => c.code === nextCode) ||
+      PAYOUT_CURRENCIES[0];
+    setExchangeRate(meta.defaultRate);
+  };
+
   // Calculations for Income & Tax Reserve
   const incomeCalc = useMemo(() => {
     const fee = Math.min(100, parsePositive(feePct));
     const tax = Math.min(50, parsePositive(taxReservePct));
-    const fx = parsePositive(exchangeRatePhp) || 58.5;
+    const fx =
+      parsePositive(exchangeRate) ||
+      parsePositive(activePayoutCurrency.defaultRate) ||
+      1;
 
     let grossMonthly = 0;
     if (earningsMode === 'hourly') {
@@ -92,10 +135,19 @@ export const RateCalculatorsTool: React.FC = () => {
       taxReserveMonthly,
       netTakeHomeMonthly,
       netTakeHomeAnnual,
-      netMonthlyPhp: netTakeHomeMonthly * fx,
-      netAnnualPhp: netTakeHomeAnnual * fx,
+      netMonthlyConverted: netTakeHomeMonthly * fx,
+      netAnnualConverted: netTakeHomeAnnual * fx,
     };
-  }, [earningsMode, hourlyRateUsd, hoursPerWeek, monthlyGrossUsd, feePct, taxReservePct, exchangeRatePhp]);
+  }, [
+    earningsMode,
+    hourlyRateUsd,
+    hoursPerWeek,
+    monthlyGrossUsd,
+    feePct,
+    taxReservePct,
+    exchangeRate,
+    activePayoutCurrency.defaultRate,
+  ]);
 
   // Calculations for Compound Wealth & Emergency Fund
   const wealthCalc = useMemo(() => {
@@ -187,8 +239,8 @@ export const RateCalculatorsTool: React.FC = () => {
   const formatUsd = (n: number) =>
     `$${n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-  const formatPhp = (n: number) =>
-    `₱${n.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
+  const formatTargetCurrency = (n: number) =>
+    `${activePayoutCurrency.symbol}${n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
   const labelClass = 'block text-[11px] font-semibold uppercase tracking-wider text-slate-600';
   const numberInputClass =
@@ -266,6 +318,7 @@ export const RateCalculatorsTool: React.FC = () => {
                   <label className={labelClass}>Hourly Rate (USD)</label>
                   <input
                     type="number"
+                    placeholder="45.00"
                     value={hourlyRateUsd}
                     onChange={(e) => setHourlyRateUsd(e.target.value)}
                     className={numberInputClass}
@@ -275,6 +328,7 @@ export const RateCalculatorsTool: React.FC = () => {
                   <label className={labelClass}>Hours / Week</label>
                   <input
                     type="number"
+                    placeholder="40"
                     value={hoursPerWeek}
                     onChange={(e) => setHoursPerWeek(e.target.value)}
                     className={numberInputClass}
@@ -286,6 +340,7 @@ export const RateCalculatorsTool: React.FC = () => {
                 <label className={labelClass}>Monthly Gross Retainer (USD)</label>
                 <input
                   type="number"
+                  placeholder="1250.00"
                   value={monthlyGrossUsd}
                   onChange={(e) => setMonthlyGrossUsd(e.target.value)}
                   className={numberInputClass}
@@ -293,29 +348,50 @@ export const RateCalculatorsTool: React.FC = () => {
               </div>
             )}
 
-            <div>
-              <span className={labelClass}>Platform Transfer Fee</span>
-              <div className="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                {FEE_PRESETS.map((p, idx) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => setFeePct(p.feePct)}
-                    className={`min-h-[40px] rounded-xl border px-3 py-2 text-center text-xs font-semibold transition-all ${
-                      idx === FEE_PRESETS.length - 1 ? 'col-span-2 sm:col-span-1' : ''
-                    } ${
-                      feePct === p.feePct
-                        ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white shadow-xs'
-                        : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
-                    }`}
-                  >
-                    {p.label}
-                  </button>
-                ))}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="rate-payout-method" className={labelClass}>
+                  Payout / Payment Method
+                </label>
+                <select
+                  id="rate-payout-method"
+                  value={payoutMethod}
+                  onChange={(e) => {
+                    const selected = getPayoutMethodById(e.target.value);
+                    setPayoutMethod(selected.id);
+                    setFeePct(selected.defaultFeePct);
+                  }}
+                  className={numberInputClass}
+                >
+                  {GLOBAL_PAYOUT_METHODS.map((method) => (
+                    <option
+                      key={method.id}
+                      value={method.id}
+                      className="bg-white text-slate-900"
+                    >
+                      {method.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="rate-platform-fee" className={labelClass}>
+                  Platform Transfer Fee (%)
+                </label>
+                <input
+                  id="rate-platform-fee"
+                  type="number"
+                  min={0}
+                  max={100}
+                  step="0.1"
+                  value={feePct}
+                  onChange={(e) => setFeePct(e.target.value)}
+                  className={numberInputClass}
+                />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div>
                 <label className={labelClass}>Tax Reserve Provision (%)</label>
                 <input
@@ -326,11 +402,39 @@ export const RateCalculatorsTool: React.FC = () => {
                 />
               </div>
               <div>
-                <label className={labelClass}>USD to PHP Exchange Rate</label>
+                <label htmlFor="rate-payout-currency" className={labelClass}>
+                  Payout Currency
+                </label>
+                <select
+                  id="rate-payout-currency"
+                  value={payoutCurrency}
+                  onChange={(e) =>
+                    handlePayoutCurrencyChange(
+                      e.target.value as PayoutCurrencyCode
+                    )
+                  }
+                  className={numberInputClass}
+                >
+                  {PAYOUT_CURRENCIES.map((c) => (
+                    <option
+                      key={c.code}
+                      value={c.code}
+                      className="bg-white text-slate-900"
+                    >
+                      {c.code} ({c.symbol}) — {c.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className={labelClass}>
+                  USD to {payoutCurrency} Rate
+                </label>
                 <input
                   type="number"
-                  value={exchangeRatePhp}
-                  onChange={(e) => setExchangeRatePhp(e.target.value)}
+                  step="any"
+                  value={exchangeRate}
+                  onChange={(e) => setExchangeRate(e.target.value)}
                   className={numberInputClass}
                 />
               </div>
@@ -358,8 +462,10 @@ export const RateCalculatorsTool: React.FC = () => {
                   <span className="font-mono text-base font-bold text-emerald-700">{formatUsd(incomeCalc.netTakeHomeMonthly)}</span>
                 </div>
                 <div className="flex justify-between text-[11px] text-slate-500">
-                  <span>Equivalent in PHP:</span>
-                  <span className="font-mono">{formatPhp(incomeCalc.netMonthlyPhp)}</span>
+                  <span>Equivalent in {payoutCurrency}:</span>
+                  <span className="font-mono">
+                    {formatTargetCurrency(incomeCalc.netMonthlyConverted)} {payoutCurrency}
+                  </span>
                 </div>
               </div>
             </div>
@@ -367,7 +473,9 @@ export const RateCalculatorsTool: React.FC = () => {
             <div className="rounded-xl border border-emerald-300 bg-white p-4 text-center">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Annual Net Take-Home</p>
               <p className="mt-1 font-mono text-2xl font-bold text-emerald-700">{formatUsd(incomeCalc.netTakeHomeAnnual)}</p>
-              <p className="font-mono text-xs text-slate-600">{formatPhp(incomeCalc.netAnnualPhp)}</p>
+              <p className="font-mono text-xs text-slate-600">
+                {formatTargetCurrency(incomeCalc.netAnnualConverted)} {payoutCurrency}
+              </p>
             </div>
           </div>
         </div>

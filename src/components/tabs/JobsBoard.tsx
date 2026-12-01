@@ -2,6 +2,10 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   BadgeCheck,
   Bookmark,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Play,
   Plus,
   RefreshCw,
   RotateCcw,
@@ -11,31 +15,63 @@ import {
 } from 'lucide-react';
 import { REMOTE_JOBS } from '../../data/jobs';
 import type {
+  ApplicationStatus,
   JobCategory,
   JobListing,
   JobRoleLevel,
   RemoteRegion,
   SpotlightVideoConfig,
+  TrackedJobEntry,
 } from '../../types';
 import { AdBanner } from '../AdBanner';
+import { ApplicationTrackerPanel } from '../ApplicationTrackerPanel';
 import { BrandTile, resolveBrandDomain, getCompanyMark, getCompanyTheme } from '../BrandAvatar';
 import { FeaturedVideoSpotlight } from '../FeaturedVideoSpotlight';
 import { JobDetailModal } from '../JobDetailModal';
 import type { PostJobTier } from '../PostJobModal';
+import { getLocalDateKey } from '../DailyCheckInBar';
+import { getTodaysTopTier1Drops } from '../../utils/dailyHabits';
 import { resolveApplyUrl } from '../../utils/referralLinks';
 import { shareContent } from '../../utils/shareHelper';
+
+export interface JobsSearchTriggerPayload {
+  query?: string;
+  tierFilter?: PayTierFilterKey;
+  noExperienceOnly?: boolean;
+  tier1UsCaUkOnly?: boolean;
+  nonce: number;
+}
+
+export type PayTierFilterKey =
+  | 'all'
+  | 'starter'
+  | 'voice-bilingual'
+  | 'generalist-rlhf'
+  | 'va-ai-ops'
+  | 'specialist';
 
 interface JobsBoardProps {
   savedJobIds: string[];
   postedJobs: JobListing[];
   jobNotes: Record<string, string>;
+  trackedJobs: TrackedJobEntry[];
   spotlightConfig?: SpotlightVideoConfig | null;
-  viewMode: 'all' | 'saved';
-  onChangeViewMode: (mode: 'all' | 'saved') => void;
+  viewMode: 'all' | 'saved' | 'tracker';
+  onChangeViewMode: (mode: 'all' | 'saved' | 'tracker') => void;
   onToggleSave: (jobId: string) => void;
   onUpdateJobNote: (jobId: string, note: string) => void;
+  onTrackJob: (job: JobListing) => void;
+  onUpdateTrackedStatus: (jobId: string, status: ApplicationStatus) => void;
+  onUpdateTrackedFollowUp: (jobId: string, followUpDate: string) => void;
+  onUpdateTrackedNote: (jobId: string, notes: string) => void;
+  onRemoveTrackedJob: (jobId: string) => void;
+  onAddCustomTrackedJob: (
+    entry: Omit<TrackedJobEntry, 'trackedAt' | 'updatedAt'>
+  ) => void;
+  onOpenPrepKitByTrackedJob: (entry: TrackedJobEntry) => void;
   onOpenPostJob: (initialTier?: PostJobTier) => void;
   onOpenPrepKit: (job: JobListing) => void;
+  externalSearchTrigger?: JobsSearchTriggerPayload | null;
 }
 
 const CATEGORIES: Array<'All' | JobCategory> = [
@@ -69,37 +105,75 @@ const REGIONS: Array<'All' | RemoteRegion> = [
 ];
 
 const PAY_THRESHOLDS = [
-  { label: 'Any Pay', minUsd: 0 },
-  { label: '$50k+ / yr eq.', minUsd: 50000 },
-  { label: '$90k+ / yr eq.', minUsd: 90000 },
-  { label: '$140k+ / yr eq.', minUsd: 140000 },
-  { label: '$180k+ / yr eq.', minUsd: 180000 },
+  { label: 'Any Hourly Pay', minHourly: 0 },
+  { label: '$6+ / hr (All)', minHourly: 6 },
+  { label: '$12+ / hr (Voice & Ops)', minHourly: 12 },
+  { label: '$18+ / hr (RLHF)', minHourly: 18 },
+  { label: '$35+ / hr (Domain)', minHourly: 35 },
+  { label: '$50+ / hr (Specialist)', minHourly: 50 },
 ];
 
 type QuickFilterKey =
-  | 'entry-level'
+  | 'no-experience'
+  | 'tier1-us-ca-uk'
+  | 'ph-apac'
   | 'pay-shown'
   | 'contract'
-  | 'full-time'
-  | 'ph-apac';
+  | 'full-time';
 
 const QUICK_FILTERS: Array<{ key: QuickFilterKey; label: string }> = [
-  { key: 'entry-level', label: 'Entry Level' },
+  { key: 'no-experience', label: 'No Experience Required' },
+  { key: 'tier1-us-ca-uk', label: '🇺🇸🇨🇦🇬🇧 US / CA / UK Verified' },
+  { key: 'ph-apac', label: 'PH / APAC Friendly' },
   { key: 'pay-shown', label: 'Pay Shown' },
   { key: 'contract', label: 'Contract' },
   { key: 'full-time', label: 'Full-Time' },
-  { key: 'ph-apac', label: 'PH / APAC Friendly' },
 ];
 
-const INITIAL_JOBS_COUNT = 12;
-const JOBS_PAGE_STEP = 12;
+const PAY_TIER_PILLS: Array<{ key: PayTierFilterKey; label: string }> = [
+  { key: 'all', label: 'All Roles' },
+  { key: 'starter', label: 'Starter ($6–$14/hr)' },
+  { key: 'voice-bilingual', label: 'Voice & Bilingual' },
+  { key: 'generalist-rlhf', label: 'Generalist RLHF' },
+  { key: 'va-ai-ops', label: 'VA & AI Ops' },
+  { key: 'specialist', label: 'Specialist ($50+/hr)' },
+];
 
-function chunkArray<T>(items: T[], size: number): T[][] {
-  const chunks: T[][] = [];
-  for (let i = 0; i < items.length; i += size) {
-    chunks.push(items.slice(i, i + size));
+const JOBS_PER_PAGE = 15;
+const AD_BANNER_AFTER_CARD_COUNT = 9;
+
+function resolveHourlyFloor(job: JobListing): number {
+  if (typeof job.minHourlyUsd === 'number' && job.minHourlyUsd > 0) {
+    return job.minHourlyUsd;
   }
-  return chunks;
+  return job.payMinUsd > 0 ? Math.round(job.payMinUsd / 2080) : 0;
+}
+
+function resolveHourlyCeiling(job: JobListing): number {
+  if (typeof job.maxHourlyUsd === 'number' && job.maxHourlyUsd > 0) {
+    return job.maxHourlyUsd;
+  }
+  return job.payMaxUsd > 0 ? Math.round(job.payMaxUsd / 2080) : 0;
+}
+
+function matchesPayTier(job: JobListing, tierFilter: PayTierFilterKey): boolean {
+  if (tierFilter === 'all') return true;
+  if (tierFilter === 'specialist') {
+    return (
+      job.tier === 'specialist' ||
+      job.tier === 'domain-specialist' ||
+      resolveHourlyCeiling(job) >= 50
+    );
+  }
+  if (job.tier) {
+    return job.tier === tierFilter;
+  }
+  const minHr = resolveHourlyFloor(job);
+  if (tierFilter === 'starter') return minHr > 0 && minHr <= 14;
+  if (tierFilter === 'voice-bilingual') return job.category === 'Audio & Voice AI';
+  if (tierFilter === 'generalist-rlhf') return job.category === 'AI Training & RLHF';
+  if (tierFilter === 'va-ai-ops') return job.category === 'AI Operations';
+  return true;
 }
 
 function normalizeRemotiveType(rawType?: string): JobRoleLevel {
@@ -114,13 +188,22 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
   savedJobIds,
   postedJobs,
   jobNotes,
+  trackedJobs,
   spotlightConfig,
   viewMode,
   onChangeViewMode,
   onToggleSave,
   onUpdateJobNote,
+  onTrackJob,
+  onUpdateTrackedStatus,
+  onUpdateTrackedFollowUp,
+  onUpdateTrackedNote,
+  onRemoveTrackedJob,
+  onAddCustomTrackedJob,
+  onOpenPrepKitByTrackedJob,
   onOpenPostJob,
   onOpenPrepKit,
+  externalSearchTrigger,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<'All' | JobCategory>(
@@ -130,13 +213,16 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
   const [selectedRegion, setSelectedRegion] = useState<'All' | RemoteRegion>(
     'All'
   );
-  const [minPayUsd, setMinPayUsd] = useState<number>(0);
-  const [sortBy, setSortBy] = useState<'curated' | 'highest-pay'>('curated');
-  const [entryLevelOnly, setEntryLevelOnly] = useState(false);
+  const [selectedTier, setSelectedTier] = useState<PayTierFilterKey>('all');
+  const [minHourlyUsd, setMinHourlyUsd] = useState<number>(0);
+  const [sortBy, setSortBy] = useState<'curated' | 'highest-pay' | 'lowest-pay'>(
+    'curated'
+  );
+  const [noExperienceOnly, setNoExperienceOnly] = useState(false);
+  const [tier1UsCaUkOnly, setTier1UsCaUkOnly] = useState(false);
   const [payShownOnly, setPayShownOnly] = useState(false);
   const [apacFriendlyOnly, setApacFriendlyOnly] = useState(false);
-  const [visibleJobCount, setVisibleJobCount] =
-    useState<number>(INITIAL_JOBS_COUNT);
+  const [currentPage, setCurrentPage] = useState<number>(1);
   const [activeJob, setActiveJob] = useState<JobListing | null>(null);
 
   const [liveAtsJobs, setLiveAtsJobs] = useState<JobListing[]>([]);
@@ -263,23 +349,19 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
     }
   };
 
+  // Reset pagination back to page 1 whenever filter criteria change
   useEffect(() => {
-    const controller = new AbortController();
-    syncLiveAtsFeeds(controller.signal);
-    return () => controller.abort();
-  }, []);
-
-  // Reset pagination back to initial 9 rows whenever filter criteria change
-  useEffect(() => {
-    setVisibleJobCount(INITIAL_JOBS_COUNT);
+    setCurrentPage(1);
   }, [
     searchQuery,
+    selectedTier,
     selectedCategory,
     selectedType,
     selectedRegion,
-    minPayUsd,
+    minHourlyUsd,
     payShownOnly,
-    entryLevelOnly,
+    noExperienceOnly,
+    tier1UsCaUkOnly,
     apacFriendlyOnly,
     sortBy,
     viewMode,
@@ -309,29 +391,48 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
       }
       if (picks.length >= 4) break;
     }
-    const preferredIds = [
-      'curated-001',
-      'curated-005',
-      'curated-002',
-      'curated-003',
-    ];
-    for (const id of preferredIds) {
+    for (const job of REMOTE_JOBS) {
       if (picks.length >= 4) break;
-      const found = REMOTE_JOBS.find((j) => j.id === id);
-      if (found && !picks.some((p) => p.id === found.id)) {
-        picks.push(found);
+      if (!picks.some((p) => p.id === job.id)) {
+        picks.push(job);
       }
     }
     return picks.slice(0, 4);
   }, [postedJobs]);
 
+  const todaysTier1Drops = useMemo(
+    () => getTodaysTopTier1Drops(REMOTE_JOBS, getLocalDateKey()),
+    []
+  );
+
+  const formattedTodayLabel = useMemo(() => {
+    try {
+      return new Intl.DateTimeFormat('en-US', {
+        month: 'short',
+        day: 'numeric',
+      }).format(new Date());
+    } catch {
+      return 'Today';
+    }
+  }, []);
+
   const savedSet = useMemo(() => new Set(savedJobIds), [savedJobIds]);
+  const trackedById = useMemo(() => {
+    const map = new Map<string, TrackedJobEntry>();
+    for (const item of trackedJobs) {
+      map.set(item.jobId, item);
+    }
+    return map;
+  }, [trackedJobs]);
 
   const filteredJobs = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 
     const matched = allJobs.filter((job) => {
       if (viewMode === 'saved' && !savedSet.has(job.id)) {
+        return false;
+      }
+      if (!matchesPayTier(job, selectedTier)) {
         return false;
       }
       if (selectedCategory !== 'All' && job.category !== selectedCategory) {
@@ -343,23 +444,20 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
       if (selectedRegion !== 'All' && job.region !== selectedRegion) {
         return false;
       }
-      if (minPayUsd > 0 && job.payMaxUsd < minPayUsd) {
+      if (minHourlyUsd > 0 && resolveHourlyCeiling(job) < minHourlyUsd) {
         return false;
       }
       if (payShownOnly && !job.payRange.includes('$')) {
         return false;
       }
-      if (entryLevelOnly) {
-        const lowerTitle = `${job.title} ${job.category} ${job.type}`.toLowerCase();
-        const isEntry =
-          lowerTitle.includes('trainer') ||
-          lowerTitle.includes('bilingual') ||
-          lowerTitle.includes('specialist') ||
-          lowerTitle.includes('associate') ||
-          lowerTitle.includes('junior') ||
-          lowerTitle.includes('entry') ||
-          lowerTitle.includes('freelance');
-        if (!isEntry) return false;
+      if (noExperienceOnly) {
+        const isStarterFriendly =
+          job.experienceLevel === 'Starter / No Experience' ||
+          job.tier === 'starter' ||
+          (job.tags || []).some((t) =>
+            t.toLowerCase().includes('no experience')
+          );
+        if (!isStarterFriendly) return false;
       }
       if (apacFriendlyOnly) {
         const loc = `${job.location} ${job.region}`.toLowerCase();
@@ -370,6 +468,16 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
           loc.includes('ph');
         if (!isApacFriendly) return false;
       }
+      if (tier1UsCaUkOnly) {
+        const loc = `${job.location} ${job.region}`.toLowerCase();
+        const isTier1Friendly =
+          loc.includes('us, ca & uk') ||
+          loc.includes('us & global') ||
+          loc.includes('us only') ||
+          loc.includes('canada') ||
+          loc.includes('uk');
+        if (!isTier1Friendly) return false;
+      }
       if (query) {
         const haystack = [
           job.title,
@@ -377,8 +485,10 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
           job.category,
           job.location,
           job.type,
+          job.experienceLevel || '',
           job.summary,
           job.source,
+          ...(job.tags || []),
           ...job.stack,
         ]
           .join(' ')
@@ -391,18 +501,31 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
     });
 
     if (sortBy === 'highest-pay') {
-      return [...matched].sort((a, b) => b.payMaxUsd - a.payMaxUsd);
+      return [...matched].sort(
+        (a, b) =>
+          resolveHourlyCeiling(b) - resolveHourlyCeiling(a) ||
+          resolveHourlyFloor(b) - resolveHourlyFloor(a)
+      );
+    }
+    if (sortBy === 'lowest-pay') {
+      return [...matched].sort(
+        (a, b) =>
+          resolveHourlyFloor(a) - resolveHourlyFloor(b) ||
+          resolveHourlyCeiling(a) - resolveHourlyCeiling(b)
+      );
     }
     return matched;
   }, [
     allJobs,
     searchQuery,
+    selectedTier,
     selectedCategory,
     selectedType,
     selectedRegion,
-    minPayUsd,
+    minHourlyUsd,
     payShownOnly,
-    entryLevelOnly,
+    noExperienceOnly,
+    tier1UsCaUkOnly,
     apacFriendlyOnly,
     sortBy,
     viewMode,
@@ -411,30 +534,37 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
 
   const hasActiveFilters =
     searchQuery.trim() !== '' ||
+    selectedTier !== 'all' ||
     selectedCategory !== 'All' ||
     selectedType !== 'All' ||
     selectedRegion !== 'All' ||
-    minPayUsd > 0 ||
-    entryLevelOnly ||
+    minHourlyUsd > 0 ||
+    noExperienceOnly ||
+    tier1UsCaUkOnly ||
     payShownOnly ||
     apacFriendlyOnly;
 
   const resetFilters = () => {
     setSearchQuery('');
+    setSelectedTier('all');
     setSelectedCategory('All');
     setSelectedType('All');
     setSelectedRegion('All');
-    setMinPayUsd(0);
-    setEntryLevelOnly(false);
+    setMinHourlyUsd(0);
+    setNoExperienceOnly(false);
+    setTier1UsCaUkOnly(false);
     setPayShownOnly(false);
     setApacFriendlyOnly(false);
     setSortBy('curated');
+    setCurrentPage(1);
   };
 
   const isQuickFilterActive = (key: QuickFilterKey): boolean => {
     switch (key) {
-      case 'entry-level':
-        return entryLevelOnly;
+      case 'no-experience':
+        return noExperienceOnly;
+      case 'tier1-us-ca-uk':
+        return tier1UsCaUkOnly;
       case 'pay-shown':
         return payShownOnly;
       case 'contract':
@@ -448,8 +578,11 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
 
   const toggleQuickFilter = (key: QuickFilterKey) => {
     switch (key) {
-      case 'entry-level':
-        setEntryLevelOnly((prev) => !prev);
+      case 'no-experience':
+        setNoExperienceOnly((prev) => !prev);
+        break;
+      case 'tier1-us-ca-uk':
+        setTier1UsCaUkOnly((prev) => !prev);
         break;
       case 'pay-shown':
         setPayShownOnly((prev) => !prev);
@@ -466,24 +599,43 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
     }
   };
 
-  // Paginated visible slice (12 cards initially, +12 per Show more click)
-  const visibleJobs = useMemo(
-    () => filteredJobs.slice(0, visibleJobCount),
-    [filteredJobs, visibleJobCount]
-  );
-  const remainingJobsCount = Math.max(0, filteredJobs.length - visibleJobs.length);
-  const allJobsShown = remainingJobsCount === 0 && filteredJobs.length > INITIAL_JOBS_COUNT;
+  // Fast 15-jobs-per-page pagination with manual AdBanner cleanly after card #9
+  const totalPages = Math.max(1, Math.ceil(filteredJobs.length / JOBS_PER_PAGE));
+  const safeCurrentPage = Math.min(currentPage, totalPages);
 
-  // Chunk visible jobs in balanced groups of 12 so one manual <AdBanner /> renders cleanly below each grid section
-  const jobChunks = useMemo(() => chunkArray(visibleJobs, 12), [visibleJobs]);
+  const visibleJobs = useMemo(() => {
+    const startIdx = (safeCurrentPage - 1) * JOBS_PER_PAGE;
+    return filteredJobs.slice(startIdx, startIdx + JOBS_PER_PAGE);
+  }, [filteredJobs, safeCurrentPage]);
+
+  const firstNineJobs = useMemo(
+    () => visibleJobs.slice(0, AD_BANNER_AFTER_CARD_COUNT),
+    [visibleJobs]
+  );
+  const remainingSixJobs = useMemo(
+    () => visibleJobs.slice(AD_BANNER_AFTER_CARD_COUNT),
+    [visibleJobs]
+  );
+
+  const handleChangePage = (nextPage: number) => {
+    const clamped = Math.min(totalPages, Math.max(1, nextPage));
+    setCurrentPage(clamped);
+    if (typeof document !== 'undefined') {
+      document
+        .getElementById('jobs-directory-list')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   const handleViewSpotlightRoles = (companyQuery: string) => {
     onChangeViewMode('all');
+    setSelectedTier('all');
     setSelectedCategory('All');
     setSelectedType('All');
     setSelectedRegion('All');
-    setMinPayUsd(0);
-    setEntryLevelOnly(false);
+    setMinHourlyUsd(0);
+    setNoExperienceOnly(false);
+    setTier1UsCaUkOnly(false);
     setPayShownOnly(false);
     setApacFriendlyOnly(false);
     setSearchQuery(companyQuery || 'micro1');
@@ -493,6 +645,40 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
         ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
+
+  useEffect(() => {
+    if (!externalSearchTrigger) return;
+    if (
+      externalSearchTrigger.tierFilter ||
+      externalSearchTrigger.noExperienceOnly ||
+      externalSearchTrigger.tier1UsCaUkOnly
+    ) {
+      onChangeViewMode('all');
+      setSelectedCategory('All');
+      setSelectedType('All');
+      setSelectedRegion('All');
+      setMinHourlyUsd(0);
+      setPayShownOnly(false);
+      setApacFriendlyOnly(false);
+      setSearchQuery(externalSearchTrigger.query || '');
+      setSelectedTier(externalSearchTrigger.tierFilter || 'all');
+      setNoExperienceOnly(Boolean(externalSearchTrigger.noExperienceOnly));
+      setTier1UsCaUkOnly(Boolean(externalSearchTrigger.tier1UsCaUkOnly));
+      setCurrentPage(1);
+      if (typeof document !== 'undefined') {
+        window.setTimeout(() => {
+          document
+            .getElementById('jobs-directory-list')
+            ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
+      }
+      return;
+    }
+    if (externalSearchTrigger.query) {
+      handleViewSpotlightRoles(externalSearchTrigger.query);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [externalSearchTrigger]);
 
   return (
     <section aria-labelledby="jobs-heading" className="space-y-10">
@@ -520,11 +706,15 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
                 Curated Remote AI &amp; Engineering Roles
               </h2>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-                Search RLHF, prompt engineering, voice AI, and full-stack software openings across{' '}
+                From{' '}
+                <strong className="font-semibold text-slate-800">$6/hr starter micro-tasks</strong>{' '}
+                and voice data roles up to{' '}
+                <strong className="font-semibold text-slate-800">$85+/hr AI engineering contracts</strong>{' '}
+                across{' '}
                 <strong className="font-mono text-emerald-700 tabular-nums">
                   {allJobs.length}
                 </strong>{' '}
-                verified roles with direct employer ATS links and zero middlemen.
+                verified remote listings with transparent USD pay.
               </p>
             </div>
           </div>
@@ -556,6 +746,96 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
             </button>
           </div>
 
+          {/* Today's Top 3 Tier-1 Drops Spotlight Strip (Right Above Filter Bar) */}
+          {todaysTier1Drops.length > 0 && (
+            <div
+              id="top-tier1-drops"
+              aria-label="Updated Today Top 3 US, Canada and UK Drops"
+              className="scroll-mt-24 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 shadow-2xs"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/80">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="font-display text-sm font-bold tracking-tight text-slate-900">
+                    🔥 Updated Today · Top 3 US / CA / UK Drops
+                  </h3>
+                  <span className="text-xs font-medium text-slate-500">
+                    · {formattedTodayLabel} · Auto-rotates daily
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onChangeViewMode('all');
+                    setTier1UsCaUkOnly(true);
+                    document
+                      .getElementById('jobs-directory-list')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                  className="text-xs font-semibold text-[#2563EB] hover:underline whitespace-nowrap"
+                >
+                  Filter All US / CA / UK →
+                </button>
+              </div>
+
+              <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3">
+                {todaysTier1Drops.map((drop) => (
+                  <article
+                    key={`daily-drop-${drop.id}`}
+                    className="flex flex-col justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs transition-colors hover:border-[#2563EB]/40"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <BrandTile name={drop.company} size="md" />
+                          <div className="min-w-0">
+                            <p className="truncate font-display text-xs font-bold text-slate-900">
+                              {drop.company}
+                            </p>
+                            <p className="truncate text-[11px] text-slate-500">
+                              {drop.location}
+                            </p>
+                          </div>
+                        </div>
+                        <span className="shrink-0 font-mono text-xs font-bold text-emerald-700 tabular-nums">
+                          {drop.payRange}
+                        </span>
+                      </div>
+
+                      <h4 className="line-clamp-2 font-display text-xs font-semibold leading-snug text-slate-800">
+                        <button
+                          type="button"
+                          onClick={() => setActiveJob(drop)}
+                          className="text-left hover:text-[#2563EB]"
+                        >
+                          {drop.title}
+                        </button>
+                      </h4>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 pt-1">
+                      <a
+                        href={drop.applyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[34px] items-center justify-center rounded-full bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-[#1D4ED8] whitespace-nowrap"
+                      >
+                        Apply →
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => setActiveJob(drop)}
+                        className="inline-flex min-h-[34px] items-center justify-center gap-1 rounded-full border border-blue-200 bg-blue-50/70 px-3 py-1.5 text-xs font-semibold text-[#2563EB] transition-colors hover:bg-[#2563EB] hover:text-white whitespace-nowrap"
+                      >
+                        <Play className="h-3 w-3 fill-current shrink-0" aria-hidden="true" />
+                        <span>Play Video</span>
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Quick Filter Grid */}
           <div
             aria-label="Quick job filters"
@@ -570,7 +850,10 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
                   onClick={() => toggleQuickFilter(pill.key)}
                   aria-pressed={active}
                   className={`flex min-h-[40px] items-center justify-center rounded-xl border px-3.5 py-2 text-center text-xs font-medium leading-snug transition-all ${
-                    idx === QUICK_FILTERS.length - 1 ? 'col-span-2 sm:col-span-1' : ''
+                    QUICK_FILTERS.length % 2 === 1 &&
+                    idx === QUICK_FILTERS.length - 1
+                      ? 'col-span-2 sm:col-span-1'
+                      : ''
                   } ${
                     active
                       ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white font-semibold shadow-sm'
@@ -611,6 +894,8 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {featuredJobs.map((job) => {
             const isSaved = savedSet.has(job.id);
+            const trackedEntry = trackedById.get(job.id);
+            const isTracked = Boolean(trackedEntry);
             const theme = getCompanyTheme(job.company);
             return (
               <article
@@ -723,7 +1008,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
                     </div>
                   </div>
 
-                  <div className="mt-5 border-t border-slate-100 pt-3.5">
+                  <div className="mt-5 space-y-2 border-t border-slate-100 pt-3.5">
                     <button
                       type="button"
                       onClick={() => onOpenPrepKit(job)}
@@ -731,6 +1016,43 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
                     >
                       <span>Open 1-Click Kit →</span>
                     </button>
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setActiveJob(job)}
+                        className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-full bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-[#1D4ED8] whitespace-nowrap"
+                      >
+                        <Play className="h-3 w-3 fill-current shrink-0" aria-hidden="true" />
+                        <span>Play Video</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (isTracked) {
+                            onChangeViewMode('tracker');
+                          } else {
+                            onTrackJob(job);
+                          }
+                        }}
+                        className={`inline-flex min-h-[36px] items-center justify-center gap-1 rounded-full border px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                          isTracked
+                            ? 'border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                            : 'border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-[#1D4ED8]'
+                        }`}
+                      >
+                        {isTracked ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                            <span className="truncate">{trackedEntry?.status}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Plus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                            <span>Track Job</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
                 </div>
               </article>
@@ -777,14 +1099,14 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
               <div
                 role="tablist"
                 aria-label="Job board views"
-                className="grid grid-cols-2 gap-1 p-1"
+                className="grid grid-cols-3 gap-1 p-1"
               >
                 <button
                   type="button"
                   role="tab"
                   aria-selected={viewMode === 'all'}
                   onClick={() => onChangeViewMode('all')}
-                  className={`min-h-[36px] rounded-lg px-3.5 py-1.5 text-center text-xs font-semibold transition-all whitespace-nowrap ${
+                  className={`min-h-[36px] rounded-lg px-3 py-1.5 text-center text-xs font-semibold transition-all whitespace-nowrap ${
                     viewMode === 'all'
                       ? 'bg-[#1D4ED8] text-white shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
@@ -797,7 +1119,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
                   role="tab"
                   aria-selected={viewMode === 'saved'}
                   onClick={() => onChangeViewMode('saved')}
-                  className={`min-h-[36px] rounded-lg px-3.5 py-1.5 text-center text-xs font-semibold transition-all whitespace-nowrap ${
+                  className={`min-h-[36px] rounded-lg px-3 py-1.5 text-center text-xs font-semibold transition-all whitespace-nowrap ${
                     viewMode === 'saved'
                       ? 'bg-[#1D4ED8] text-white shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
@@ -805,33 +1127,90 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
                 >
                   Saved ({savedJobIds.length})
                 </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={viewMode === 'tracker'}
+                  onClick={() => onChangeViewMode('tracker')}
+                  className={`min-h-[36px] rounded-lg px-3 py-1.5 text-center text-xs font-semibold transition-all whitespace-nowrap ${
+                    viewMode === 'tracker'
+                      ? 'bg-[#1D4ED8] text-white shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  Tracker ({trackedJobs.length})
+                </button>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Category Filter Grid */}
+        {/* Pay-Tier Filter Pills (All Roles 250 -> Specialist $50+/hr) + No Experience Toggle */}
         <div
-          aria-label="Filter by category"
-          className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center"
+          aria-label="Filter by pay tier and experience"
+          className="space-y-2.5"
         >
-          {CATEGORIES.map((category) => {
-            const isActive = selectedCategory === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                onClick={() => setSelectedCategory(category)}
-                className={`flex min-h-[40px] items-center justify-center rounded-xl border px-3 py-2 text-center text-xs font-semibold leading-snug transition-all ${
-                  isActive
-                    ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white shadow-sm'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900'
-                }`}
-              >
-                {category === 'All' ? 'All Categories' : category}
-              </button>
-            );
-          })}
+          <div className="flex flex-wrap items-center gap-2">
+            {PAY_TIER_PILLS.map((pill) => {
+              const isActive = selectedTier === pill.key;
+              const label =
+                pill.key === 'all'
+                  ? `All Roles (${allJobs.length})`
+                  : pill.label;
+              return (
+                <button
+                  key={pill.key}
+                  type="button"
+                  onClick={() => setSelectedTier(pill.key)}
+                  aria-pressed={isActive}
+                  className={`inline-flex min-h-[40px] items-center justify-center rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all ${
+                    isActive
+                      ? 'border-[#2563EB] bg-[#2563EB] text-white shadow-sm'
+                      : 'border-slate-200 bg-white text-slate-700 hover:border-[#2563EB]/40 hover:bg-blue-50/40 hover:text-[#1D4ED8]'
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+
+            <button
+              type="button"
+              onClick={() => setNoExperienceOnly((prev) => !prev)}
+              aria-pressed={noExperienceOnly}
+              className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all ${
+                noExperienceOnly
+                  ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm'
+                  : 'border-emerald-200 bg-emerald-50/70 text-emerald-800 hover:border-emerald-400 hover:bg-emerald-100/70'
+              }`}
+            >
+              <span>No Experience Required</span>
+            </button>
+          </div>
+
+          {/* Category Filter Grid */}
+          <div
+            aria-label="Filter by category"
+            className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center"
+          >
+            {CATEGORIES.map((category) => {
+              const isActive = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setSelectedCategory(category)}
+                  className={`flex min-h-[36px] items-center justify-center rounded-xl border px-3 py-1.5 text-center text-xs font-medium leading-snug transition-all ${
+                    isActive
+                      ? 'border-[#1D4ED8] bg-blue-50 text-[#1D4ED8] font-semibold'
+                      : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900'
+                  }`}
+                >
+                  {category === 'All' ? 'All Categories' : category}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Multi-Facet Select Filter Bar */}
@@ -853,13 +1232,13 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
             </select>
 
             <select
-              aria-label="Filter by minimum pay range"
-              value={minPayUsd}
-              onChange={(e) => setMinPayUsd(Number(e.target.value))}
+              aria-label="Filter by minimum hourly pay range"
+              value={minHourlyUsd}
+              onChange={(e) => setMinHourlyUsd(Number(e.target.value))}
               className="input-obsidian h-11 w-full px-3 text-sm font-medium"
             >
               {PAY_THRESHOLDS.map((tier) => (
-                <option key={tier.minUsd} value={tier.minUsd}>
+                <option key={tier.minHourly} value={tier.minHourly}>
                   {tier.label}
                 </option>
               ))}
@@ -884,12 +1263,15 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
               aria-label="Sort job listings"
               value={sortBy}
               onChange={(e) =>
-                setSortBy(e.target.value as 'curated' | 'highest-pay')
+                setSortBy(
+                  e.target.value as 'curated' | 'highest-pay' | 'lowest-pay'
+                )
               }
               className="input-obsidian h-11 w-full px-3 text-sm font-medium"
             >
-              <option value="curated">Sort: Editorial Curated</option>
-              <option value="highest-pay">Sort: Highest Pay</option>
+              <option value="curated">Sort: Balanced Curated</option>
+              <option value="highest-pay">Sort: Highest Pay ($85+/hr)</option>
+              <option value="lowest-pay">Sort: Starter Pay ($6+/hr)</option>
             </select>
           </div>
 
@@ -927,8 +1309,19 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
         </div>
       </div>
 
-      {/* 4. SCANNABLE COMPACT JOB DIRECTORY ROWS (9 INITIAL + PAGINATED + ADBANNER AFTER EVERY 9 ROWS) */}
-      {filteredJobs.length === 0 ? (
+      {/* 4. APPLICATION PIPELINE TRACKER OR SCANNABLE COMPACT JOB DIRECTORY */}
+      {viewMode === 'tracker' ? (
+        <ApplicationTrackerPanel
+          trackedJobs={trackedJobs}
+          onUpdateStatus={onUpdateTrackedStatus}
+          onUpdateFollowUp={onUpdateTrackedFollowUp}
+          onUpdateNote={onUpdateTrackedNote}
+          onRemoveTrackedJob={onRemoveTrackedJob}
+          onAddCustomJob={onAddCustomTrackedJob}
+          onOpenPrepKitByTrackedJob={onOpenPrepKitByTrackedJob}
+          onBrowseJobs={() => onChangeViewMode('all')}
+        />
+      ) : filteredJobs.length === 0 ? (
         <div className="rounded-2xl border border-slate-200 bg-slate-50 px-6 py-14 text-center">
           <h3 className="font-display text-xl font-bold text-slate-900">
             {viewMode === 'saved'
@@ -962,181 +1355,254 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
         </div>
       ) : (
         <div className="space-y-6">
-          <div className="space-y-6">
-            {jobChunks.map((chunk, chunkIdx) => {
-              const isFullChunk = chunk.length === 12;
-              const isLastChunk = chunkIdx === jobChunks.length - 1;
-              const shouldShowBannerAfterChunk = isFullChunk || isLastChunk;
+          {[firstNineJobs, remainingSixJobs].map((sliceJobs, sliceIdx) => {
+            if (sliceJobs.length === 0) return null;
+            return (
+              <React.Fragment key={`page-slice-${safeCurrentPage}-${sliceIdx}`}>
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {sliceJobs.map((job) => {
+                    const isSaved = savedSet.has(job.id);
+                    const trackedEntry = trackedById.get(job.id);
+                    const isTracked = Boolean(trackedEntry);
+                    const hasNote = Boolean(jobNotes[job.id]?.trim());
+                    const theme = getCompanyTheme(job.company);
 
-              return (
-                <React.Fragment key={`chunk-${chunkIdx}`}>
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                    {chunk.map((job) => {
-                      const isSaved = savedSet.has(job.id);
-                      const hasNote = Boolean(jobNotes[job.id]?.trim());
-                      const theme = getCompanyTheme(job.company);
-
-                      return (
-                        <article
-                          key={job.id}
-                          className={`group relative overflow-hidden flex flex-col justify-between rounded-2xl border border-slate-200/90 ${theme.cardBgClass} p-5 shadow-2xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1D4ED8]/40 hover:shadow-xl`}
+                    return (
+                      <article
+                        key={job.id}
+                        className={`group relative overflow-hidden flex flex-col justify-between rounded-2xl border border-slate-200/90 ${theme.cardBgClass} p-5 shadow-2xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#2563EB]/40 hover:shadow-xl`}
+                      >
+                        <div
+                          className="absolute inset-0 pointer-events-none overflow-hidden rounded-2xl"
+                          aria-hidden="true"
                         >
-                          <div
-                            className="absolute inset-0 pointer-events-none overflow-hidden rounded-2xl"
-                            aria-hidden="true"
-                          >
-                            <div className={`absolute -bottom-5 -right-5 flex items-center justify-center font-display font-black tracking-tighter select-none text-[110px] leading-none opacity-[0.12] group-hover:opacity-[0.18] transition-opacity duration-300 ${theme.watermarkColor}`}>
-                              {getCompanyMark(job.company)}
-                            </div>
+                          <div className={`absolute -bottom-5 -right-5 flex items-center justify-center font-display font-black tracking-tighter select-none text-[110px] leading-none opacity-[0.12] group-hover:opacity-[0.18] transition-opacity duration-300 ${theme.watermarkColor}`}>
+                            {getCompanyMark(job.company)}
                           </div>
+                        </div>
 
-                          <div className="relative z-10 flex flex-col justify-between h-full">
-                            <div>
-                              {/* Top: Prominent Company Identity Header + Save/Share */}
-                              <div className="flex items-start justify-between gap-2.5">
-                                <div className="flex items-center gap-3 min-w-0 flex-1">
-                                  <BrandTile name={job.company} size="md" />
-                                  <div className="min-w-0 flex-1">
-                                    <div className="flex items-center gap-1.5">
-                                      <span className="font-display text-base font-extrabold text-slate-900 leading-tight">
-                                        {job.company}
-                                      </span>
-                                      <BadgeCheck
-                                        className="h-4 w-4 shrink-0 text-[#1D4ED8]"
-                                        aria-label="Verified company"
-                                      />
-                                    </div>
-                                    <p className="mt-0.5 text-[11px] font-medium text-slate-500">
-                                      {job.type}
-                                    </p>
-                                  </div>
-                                </div>
-
-                                <div className="flex items-center gap-1.5 shrink-0">
-                                  <button
-                                    type="button"
-                                    onClick={() => onToggleSave(job.id)}
-                                    aria-pressed={isSaved}
-                                    aria-label={
-                                      isSaved
-                                        ? `Remove ${job.title} from saved`
-                                        : `Save ${job.title}`
-                                    }
-                                    className={`inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded-xl border transition-colors ${
-                                      isSaved
-                                        ? 'border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-                                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:bg-slate-100'
-                                    }`}
-                                  >
-                                    <Bookmark
-                                      className={`h-3.5 w-3.5 ${
-                                        isSaved
-                                          ? 'fill-emerald-600 text-emerald-600'
-                                          : ''
-                                      }`}
-                                      aria-hidden="true"
+                        <div className="relative z-10 flex flex-col justify-between h-full">
+                          <div>
+                            {/* Top: Prominent Company Identity Header + Save/Share */}
+                            <div className="flex items-start justify-between gap-2.5">
+                              <div className="flex items-center gap-3 min-w-0 flex-1">
+                                <BrandTile name={job.company} size="md" />
+                                <div className="min-w-0 flex-1">
+                                  <div className="flex items-center gap-1.5">
+                                    <span className="font-display text-base font-extrabold text-slate-900 leading-tight">
+                                      {job.company}
+                                    </span>
+                                    <BadgeCheck
+                                      className="h-4 w-4 shrink-0 text-[#2563EB]"
+                                      aria-label="Verified company"
                                     />
-                                  </button>
-
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      const origin =
-                                        typeof window !== 'undefined'
-                                          ? window.location.origin
-                                          : 'https://planetaihub.com';
-                                      void shareContent({
-                                        title: `${job.title} at ${job.company}`,
-                                        text: `${job.title} at ${job.company} (${job.payRange})`,
-                                        url: `${origin}/?job=${encodeURIComponent(job.id)}`,
-                                      });
-                                    }}
-                                    aria-label={`Share ${job.title} at ${job.company}`}
-                                    className="inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-100 hover:text-[#1D4ED8]"
-                                  >
-                                    <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
-                                  </button>
+                                  </div>
+                                  <p className="mt-0.5 text-[11px] font-medium text-slate-500">
+                                    {job.type} · {job.postedAt}
+                                  </p>
                                 </div>
                               </div>
 
-                              {/* Dedicated Row: Transparent USD Pay Badge */}
-                              <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2">
-                                <span className="inline-flex items-center rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-mono text-xs font-bold text-emerald-700 tabular-nums">
-                                  {job.payRange}
+                              <div className="flex items-center gap-1.5 shrink-0">
+                                <button
+                                  type="button"
+                                  onClick={() => onToggleSave(job.id)}
+                                  aria-pressed={isSaved}
+                                  aria-label={
+                                    isSaved
+                                      ? `Remove ${job.title} from saved`
+                                      : `Save ${job.title}`
+                                  }
+                                  className={`inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded-xl border transition-colors ${
+                                    isSaved
+                                      ? 'border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                                      : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:bg-slate-100'
+                                  }`}
+                                >
+                                  <Bookmark
+                                    className={`h-3.5 w-3.5 ${
+                                      isSaved
+                                        ? 'fill-emerald-600 text-emerald-600'
+                                        : ''
+                                    }`}
+                                    aria-hidden="true"
+                                  />
+                                </button>
+
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    const origin =
+                                      typeof window !== 'undefined'
+                                        ? window.location.origin
+                                        : 'https://planetaihub.com';
+                                    void shareContent({
+                                      title: `${job.title} at ${job.company}`,
+                                      text: `${job.title} at ${job.company} (${job.payRange})`,
+                                      url: `${origin}/?job=${encodeURIComponent(job.id)}`,
+                                    });
+                                  }}
+                                  aria-label={`Share ${job.title} at ${job.company}`}
+                                  className="inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-100 hover:text-[#2563EB]"
+                                >
+                                  <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+                                </button>
+                              </div>
+                            </div>
+
+                            {/* Dedicated Row: Transparent USD Pay Badge + Experience Pill */}
+                            <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2">
+                              <span className="inline-flex items-center rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-mono text-xs font-bold text-emerald-700 tabular-nums">
+                                {job.payRange}
+                              </span>
+                              {job.experienceLevel && (
+                                <span
+                                  className={`rounded-md border px-2 py-0.5 text-[11px] font-semibold ${
+                                    job.experienceLevel === 'Starter / No Experience'
+                                      ? 'border-emerald-200 bg-emerald-50/70 text-emerald-800'
+                                      : job.experienceLevel === 'Specialist'
+                                      ? 'border-blue-200 bg-blue-50 text-[#1D4ED8]'
+                                      : 'border-slate-200 bg-slate-50 text-slate-700'
+                                  }`}
+                                >
+                                  {job.experienceLevel}
+                                </span>
+                              )}
+                            </div>
+
+                            {/* Middle: Job Title, Region, Category & Tags */}
+                            <div className="mt-3">
+                              <h3 className="font-display text-base font-bold leading-snug text-slate-800 line-clamp-2">
+                                <button
+                                  type="button"
+                                  onClick={() => setActiveJob(job)}
+                                  className="text-left transition-colors hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                                >
+                                  {job.title}
+                                </button>
+                              </h3>
+
+                              <p className="mt-2 text-xs leading-relaxed text-slate-600 line-clamp-2">
+                                {job.summary}
+                              </p>
+
+                              <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                                <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600">
+                                  {job.location}
+                                </span>
+                                <span className="rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-[#1D4ED8]">
+                                  {job.category}
                                 </span>
                                 {hasNote && (
-                                  <span className="rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-[#1D4ED8]">
+                                  <span className="rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
                                     Note saved
                                   </span>
                                 )}
                               </div>
-
-                              {/* Middle: Job Title, Region & Category */}
-                              <div className="mt-3">
-                                <h3 className="font-display text-base font-bold leading-snug text-slate-800 line-clamp-2">
-                                  <button
-                                    type="button"
-                                    onClick={() => setActiveJob(job)}
-                                    className="text-left transition-colors hover:text-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
-                                  >
-                                    {job.title}
-                                  </button>
-                                </h3>
-
-                                <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                                  <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600">
-                                    {job.location}
-                                  </span>
-                                  <span className="rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-[#1D4ED8]">
-                                    {job.category}
-                                  </span>
-                                </div>
-                              </div>
                             </div>
+                          </div>
 
-                            {/* Bottom: Single Primary Cobalt-Blue CTA */}
-                            <div className="mt-5 border-t border-slate-100 pt-3.5">
+                          {/* Bottom: Primary CTA + Royal-Blue Play Video + Track Job */}
+                          <div className="mt-5 space-y-2 border-t border-slate-100 pt-3.5">
+                            <button
+                              type="button"
+                              onClick={() => onOpenPrepKit(job)}
+                              className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-full bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1D4ED8] whitespace-nowrap"
+                            >
+                              <span>Open 1-Click Kit →</span>
+                            </button>
+                            <div className="grid grid-cols-2 gap-2">
                               <button
                                 type="button"
-                                onClick={() => onOpenPrepKit(job)}
-                                className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-full bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1E40AF] whitespace-nowrap"
+                                onClick={() => setActiveJob(job)}
+                                className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-full bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-[#1D4ED8] whitespace-nowrap"
                               >
-                                <span>Open 1-Click Kit →</span>
+                                <Play className="h-3 w-3 fill-current shrink-0" aria-hidden="true" />
+                                <span>Play Video</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  if (isTracked) {
+                                    onChangeViewMode('tracker');
+                                  } else {
+                                    onTrackJob(job);
+                                  }
+                                }}
+                                className={`inline-flex min-h-[36px] items-center justify-center gap-1 rounded-full border px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                                  isTracked
+                                    ? 'border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                                    : 'border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-[#2563EB]'
+                                }`}
+                              >
+                                {isTracked ? (
+                                  <>
+                                    <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                    <span className="truncate">{trackedEntry?.status}</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Plus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                    <span>Track Job</span>
+                                  </>
+                                )}
                               </button>
                             </div>
                           </div>
-                        </article>
-                      );
-                    })}
-                  </div>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
 
-                  {shouldShowBannerAfterChunk && <AdBanner />}
-                </React.Fragment>
-              );
-            })}
-          </div>
+                {/* Manual AdSense banner cleanly positioned strictly after card #9 when >= 9 jobs are shown */}
+                {sliceIdx === 0 && filteredJobs.length >= 6 && firstNineJobs.length >= 9 && (
+                  <AdBanner />
+                )}
+              </React.Fragment>
+            );
+          })}
 
-          {/* Centered Show More (X remaining) / Show Less Pagination Pill */}
-          {(remainingJobsCount > 0 || allJobsShown) && (
-            <div className="flex justify-center pt-2">
+          {/* Fast 15-Jobs-Per-Page Pagination Controls */}
+          {totalPages > 1 && (
+            <nav
+              aria-label="Job listings pagination"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-2xs"
+            >
               <button
                 type="button"
-                onClick={() => {
-                  if (allJobsShown) {
-                    setVisibleJobCount(INITIAL_JOBS_COUNT);
-                  } else {
-                    setVisibleJobCount((prev) =>
-                      Math.min(filteredJobs.length, prev + JOBS_PAGE_STEP)
-                    );
-                  }
-                }}
-                className="rounded-full border border-slate-300 bg-white px-6 py-2.5 text-sm font-semibold text-[#1D4ED8] shadow-sm transition-colors hover:border-[#1D4ED8]/50 hover:bg-slate-50"
+                disabled={safeCurrentPage <= 1}
+                onClick={() => handleChangePage(safeCurrentPage - 1)}
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-[#2563EB] hover:text-[#2563EB] disabled:cursor-not-allowed disabled:opacity-45"
               >
-                {allJobsShown
-                  ? 'Show less'
-                  : `Show more (${remainingJobsCount} remaining)`}
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                <span>Previous</span>
               </button>
-            </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold text-slate-700">
+                <span className="font-mono text-slate-600 tabular-nums">
+                  Page {safeCurrentPage} of {totalPages}
+                </span>
+                <span className="hidden text-slate-300 sm:inline" aria-hidden="true">
+                  ·
+                </span>
+                <span className="hidden font-mono text-slate-500 tabular-nums sm:inline">
+                  {(safeCurrentPage - 1) * JOBS_PER_PAGE + 1}–
+                  {Math.min(safeCurrentPage * JOBS_PER_PAGE, filteredJobs.length)} of{' '}
+                  {filteredJobs.length} roles
+                </span>
+              </div>
+
+              <button
+                type="button"
+                disabled={safeCurrentPage >= totalPages}
+                onClick={() => handleChangePage(safeCurrentPage + 1)}
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400"
+              >
+                <span>Next</span>
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </nav>
           )}
         </div>
       )}

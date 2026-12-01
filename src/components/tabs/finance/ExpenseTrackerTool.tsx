@@ -18,19 +18,20 @@ import {
 } from '../../../utils/storage';
 
 interface CurrencyOption {
-  code: 'USD' | 'PHP' | 'EUR' | 'GBP' | 'CAD' | 'AUD' | 'INR';
+  code: 'USD' | 'CAD' | 'GBP' | 'EUR' | 'AUD' | 'PHP' | 'INR' | 'BRL';
   symbol: string;
   label: string;
 }
 
 const CURRENCIES: CurrencyOption[] = [
-  { code: 'USD', symbol: '$', label: 'USD ($)' },
-  { code: 'PHP', symbol: '₱', label: 'PHP (₱)' },
-  { code: 'EUR', symbol: '€', label: 'EUR (€)' },
-  { code: 'GBP', symbol: '£', label: 'GBP (£)' },
-  { code: 'CAD', symbol: '$', label: 'CAD ($)' },
-  { code: 'AUD', symbol: '$', label: 'AUD ($)' },
-  { code: 'INR', symbol: '₹', label: 'INR (₹)' },
+  { code: 'USD', symbol: '$', label: 'USD ($) — US Dollar' },
+  { code: 'CAD', symbol: 'C$', label: 'CAD (C$) — Canadian Dollar' },
+  { code: 'GBP', symbol: '£', label: 'GBP (£) — British Pound' },
+  { code: 'EUR', symbol: '€', label: 'EUR (€) — Euro' },
+  { code: 'AUD', symbol: 'A$', label: 'AUD (A$) — Australian Dollar' },
+  { code: 'PHP', symbol: '₱', label: 'PHP (₱) — Philippine Peso' },
+  { code: 'INR', symbol: '₹', label: 'INR (₹) — Indian Rupee' },
+  { code: 'BRL', symbol: 'R$', label: 'BRL (R$) — Brazilian Real' },
 ];
 
 const EXPENSE_CATEGORIES = [
@@ -81,8 +82,11 @@ function loadInitialBudgetPrefs(): BudgetPrefs {
     raw.monthlyBudget === 1500 || raw.monthlyBudget === undefined
       ? ''
       : String(raw.monthlyBudget);
+  const validCode = CURRENCIES.some((c) => c.code === raw.currencyCode)
+    ? (raw.currencyCode as CurrencyOption['code'])
+    : 'USD';
   return {
-    currencyCode: raw.currencyCode || 'USD',
+    currencyCode: validCode,
     monthlyBudget: rawBudget,
   };
 }
@@ -257,7 +261,7 @@ export const ExpenseTrackerTool: React.FC = () => {
                   monthlyBudget: e.target.value,
                 }))
               }
-              placeholder="e.g. 1500"
+              placeholder="e.g. 1250.00"
               className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 font-mono text-sm font-semibold text-slate-900 placeholder:text-slate-400 tabular-nums focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
             />
           </div>
@@ -351,7 +355,7 @@ export const ExpenseTrackerTool: React.FC = () => {
                     step="0.01"
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
-                    placeholder="0.00"
+                    placeholder="85.00"
                     className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 font-mono text-sm text-slate-900 placeholder:text-slate-400 tabular-nums focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
                   />
                 </div>

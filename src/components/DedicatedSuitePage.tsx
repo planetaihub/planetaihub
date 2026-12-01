@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import type { TabId } from '../types';
 import { TABS } from './Navigation';
-import { Footer, type LegalModalType } from './Footer';
+import { Footer, type LegalModalType, type SocialLinksConfig } from './Footer';
 
 interface SuiteEditorialCopy {
   heading: string;
@@ -101,11 +101,11 @@ const SUITE_EDITORIAL_GUIDES: Record<Exclude<TabId, 'jobs'>, SuiteEditorialCopy>
   },
   'editorial-briefings': {
     heading: 'PlanetAI Editorial Briefings & Remote AI Field Intelligence',
-    tagline: '18 Deep-Dive Guides on RLHF Rubrics, Voice AI, Prompt Schemas & Global Pay',
+    tagline: '21 Deep-Dive Guides on RLHF Rubrics, Voice AI, Prompt Schemas & Global Pay',
     paragraph1:
       'Every PlanetAI Editorial Briefing distills real technical screening standards, acoustic benchmarks, and compensation math observed across distributed AI teams and frontier evaluation labs. Rather than generic career advice, each guide focuses on concrete rubrics, reproducible code diffs, and practical remote execution.',
     paragraph2:
-      'Open any of the 18 briefings above for key takeaways and structured walkthroughs, copy direct share links for teammates, or launch matching workshops and application templates directly inside Video Academy and Career Studio.',
+      'Open any of the 21 briefings above for key takeaways and structured walkthroughs, copy direct share links for teammates, or launch matching workshops and application templates directly inside Video Academy and Career Studio.',
   },
   'workspace-studio': {
     heading: 'Workspace & Docs Studio & Browser-Local Operations Guide',
@@ -125,6 +125,7 @@ interface DedicatedSuitePageProps {
   onOpenPostJob: () => void;
   legalModal: LegalModalType;
   onChangeLegalModal: (modal: LegalModalType) => void;
+  socialLinks?: SocialLinksConfig;
   children: React.ReactNode;
 }
 
@@ -136,6 +137,7 @@ export const DedicatedSuitePage: React.FC<DedicatedSuitePageProps> = ({
   onOpenPostJob,
   legalModal,
   onChangeLegalModal,
+  socialLinks,
   children,
 }) => {
   const [isSwitcherOpen, setIsSwitcherOpen] = useState(false);
@@ -275,6 +277,7 @@ export const DedicatedSuitePage: React.FC<DedicatedSuitePageProps> = ({
         onOpenPostJob={onOpenPostJob}
         legalModal={legalModal}
         onChangeLegalModal={onChangeLegalModal}
+        socialLinks={socialLinks}
       />
     </div>
   );

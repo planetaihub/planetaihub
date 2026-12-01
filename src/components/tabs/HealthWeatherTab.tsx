@@ -1,10 +1,17 @@
-import React, { useState } from 'react';
-import { Activity, CloudSun } from 'lucide-react';
-import { AdBanner } from '../AdBanner';
+import React, { useEffect, useState } from 'react';
+import { Activity, CloudSun, Timer } from 'lucide-react';
+import { DailyCheckInBar, type DailyRoutineStepId } from '../DailyCheckInBar';
+import { PublisherReferenceGuide } from '../PublisherReferenceGuide';
 import { BmiVitalsTool } from './health/BmiVitalsTool';
+import { EyeBreakTimerTool } from './health/EyeBreakTimerTool';
 import { WeatherWidgetTool } from './health/WeatherWidgetTool';
 
-type HealthToolId = 'vitals' | 'weather';
+export type HealthToolId = 'vitals' | 'weather' | 'break-timer';
+
+interface HealthWeatherTabProps {
+  externalToolTrigger?: { tool: HealthToolId; nonce: number } | null;
+  onNavigateRoutineTab?: (tab: DailyRoutineStepId) => void;
+}
 
 const HEALTH_TOOLS: Array<{
   id: HealthToolId;
@@ -13,16 +20,31 @@ const HEALTH_TOOLS: Array<{
 }> = [
   { id: 'vitals', label: 'BMI & Daily Vitals Tracker', Icon: Activity },
   { id: 'weather', label: 'Live Weather Widget', Icon: CloudSun },
+  { id: 'break-timer', label: '⏱️ 20-20-20 Break Timer', Icon: Timer },
 ];
 
-export const HealthWeatherTab: React.FC = () => {
+export const HealthWeatherTab: React.FC<HealthWeatherTabProps> = ({
+  externalToolTrigger,
+  onNavigateRoutineTab,
+}) => {
   const [activeTool, setActiveTool] = useState<HealthToolId>('vitals');
+
+  useEffect(() => {
+    if (externalToolTrigger) {
+      setActiveTool(externalToolTrigger.tool);
+    }
+  }, [externalToolTrigger]);
 
   return (
     <section
       aria-labelledby="health-weather-heading"
       className="w-full max-w-full overflow-x-hidden space-y-6"
     >
+      <DailyCheckInBar
+        currentPage="health-weather"
+        onNavigatePage={onNavigateRoutineTab}
+      />
+
       <div className="border-b border-slate-200 pb-6">
         <div className="flex items-center gap-3.5">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-[#1D4ED8]">
@@ -41,16 +63,16 @@ export const HealthWeatherTab: React.FC = () => {
           </div>
         </div>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600">
-          Private browser-only BMI, hydration, and daily health vitals tracking paired with a live zero-key Open-Meteo weather forecast.
+          Private browser-only BMI, hydration, 20-20-20 eye &amp; posture break tracking, and live zero-key Open-Meteo weather forecasts.
         </p>
       </div>
 
-      {/* Clean 2-Column Sub-Tab Grid (Zero Horizontal Scroll) */}
+      {/* Clean 3-Pill Sub-Tab Grid (Zero Horizontal Scroll) */}
       <div className="w-full max-w-full rounded-2xl border border-slate-200 bg-slate-50 p-2 shadow-2xs">
         <div
           role="tablist"
           aria-label="Health and Lifestyle tools"
-          className="grid grid-cols-2 gap-2.5"
+          className="grid grid-cols-1 gap-2.5 sm:grid-cols-3"
         >
           {HEALTH_TOOLS.map(({ id, label, Icon }) => {
             const isSelected = activeTool === id;
@@ -78,9 +100,10 @@ export const HealthWeatherTab: React.FC = () => {
       <div>
         {activeTool === 'vitals' && <BmiVitalsTool />}
         {activeTool === 'weather' && <WeatherWidgetTool />}
+        {activeTool === 'break-timer' && <EyeBreakTimerTool />}
       </div>
 
-      <AdBanner />
+      <PublisherReferenceGuide guideId="health-weather" />
     </section>
   );
 };

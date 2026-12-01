@@ -18,6 +18,7 @@ import {
 } from '../utils/careerPrepTemplates';
 import { parsePlayableVideoSource } from '../utils/videoUrl';
 import { BrandAvatar } from './BrandAvatar';
+import { ContainedVideoPlayer } from './ContainedVideoPlayer';
 import { PartnerSpotlightFrame } from './PartnerSpotlightFrame';
 
 interface HeroSpotlightShowcaseProps {
@@ -203,28 +204,14 @@ export const HeroSpotlightShowcase: React.FC<HeroSpotlightShowcaseProps> = ({
                 </button>
               </div>
 
-              {/* Custom Uploaded Video OR Branded Official Partner Spotlight Card */}
+              {/* Custom Uploaded Video OR Contained Official Partner Spotlight Card */}
               {isCustomActive && customPlayable ? (
-                <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-900 shadow-sm">
-                  {customPlayable.kind === 'html5' ? (
-                    <video
-                      key={customPlayable.src}
-                      src={customPlayable.src}
-                      controls
-                      playsInline
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <iframe
-                      key={customPlayable.embedUrl}
-                      src={customPlayable.embedUrl}
-                      title={`${displayCompany} Company Video Spotlight`}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowFullScreen
-                      className="h-full w-full border-0"
-                    />
-                  )}
-                </div>
+                <ContainedVideoPlayer
+                  youtubeId="jPKTo1iGQiE"
+                  title={`${displayCompany} Company Video Spotlight`}
+                  customVideoUrl={customSpotlight?.videoUrl}
+                  resetKey={`hero-custom-${customSpotlight?.videoUrl || ''}`}
+                />
               ) : (
                 <PartnerSpotlightFrame
                   company={selectedPreset.company}
@@ -232,6 +219,9 @@ export const HeroSpotlightShowcase: React.FC<HeroSpotlightShowcaseProps> = ({
                   payBand={selectedPreset.payBand}
                   applyUrl={directApplyHref}
                   screeningFocus={selectedPreset.screeningFocus}
+                  youtubeId={selectedPreset.youtubeId}
+                  videoTitle={selectedPreset.videoLabel}
+                  resetKey={selectedId}
                 />
               )}
             </div>

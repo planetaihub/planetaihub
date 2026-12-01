@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Cloud,
   Code2,
@@ -11,9 +11,12 @@ import {
   Volume2,
   Wrench,
 } from 'lucide-react';
-import { AdBanner } from '../AdBanner';
 import { BrandAvatar } from '../BrandAvatar';
-import { B2BCloudWebSuite } from './devtools/B2BCloudWebSuite';
+import { PublisherReferenceGuide } from '../PublisherReferenceGuide';
+import {
+  B2BCloudWebSuite,
+  type DevToolsExternalTrigger,
+} from './devtools/B2BCloudWebSuite';
 
 type DevToolCategory =
   | 'All'
@@ -176,10 +179,21 @@ function getDevCategoryIcon(category: Exclude<DevToolCategory, 'All'>) {
 
 const DEV_TOOLS_PHOTO = '/src/assets/images/briefing_code_benchmark_1795175962674.jpg';
 
-export const DevToolsTab: React.FC = () => {
+interface DevToolsTabProps {
+  externalToolTrigger?: DevToolsExternalTrigger | null;
+}
+
+export const DevToolsTab: React.FC<DevToolsTabProps> = ({
+  externalToolTrigger,
+}) => {
   const [devSection, setDevSection] = useState<DevSectionId>('b2b-utilities');
   const [category, setCategory] = useState<DevToolCategory>('All');
   const [query, setQuery] = useState('');
+
+  useEffect(() => {
+    if (!externalToolTrigger) return;
+    setDevSection('b2b-utilities');
+  }, [externalToolTrigger?.nonce]);
 
   const filteredTools = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -220,7 +234,7 @@ export const DevToolsTab: React.FC = () => {
             </div>
           </div>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            Client-side cloud egress calculators, offline JWT codecs, JSON/YAML tools, cron simulators, and curated free developer resources.
+            Client-side cloud egress calculators, offline JWT codecs, JSON/YAML tools, cron simulators, B2B compliance generators (ads.txt, robots.txt, privacy policy, cookie banner), and curated free developer resources.
           </p>
         </div>
 
@@ -256,7 +270,7 @@ export const DevToolsTab: React.FC = () => {
 
       {/* Mode 1: B2B Cloud & Web Utilities */}
       {devSection === 'b2b-utilities' ? (
-        <B2BCloudWebSuite />
+        <B2BCloudWebSuite externalToolTrigger={externalToolTrigger} />
       ) : (
         /* Mode 2: Curated Builder Directory */
         <div className="w-full max-w-full min-w-0 space-y-6">
@@ -396,7 +410,7 @@ export const DevToolsTab: React.FC = () => {
     </div>
   )}
 
-      <AdBanner />
+      <PublisherReferenceGuide guideId="dev-tools" />
     </section>
   );
 };

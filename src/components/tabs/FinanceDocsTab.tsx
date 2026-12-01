@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowLeftRight,
   Calculator,
@@ -7,15 +7,23 @@ import {
   ShieldCheck,
   Wallet,
 } from 'lucide-react';
-import { AdBanner } from '../AdBanner';
+import { PublisherReferenceGuide } from '../PublisherReferenceGuide';
 import { CurrencyConverterTool } from './finance/CurrencyConverterTool';
 import { ExpenseTrackerTool } from './finance/ExpenseTrackerTool';
 import { InvoiceGeneratorTool } from './finance/InvoiceGeneratorTool';
 import { RateCalculatorsTool } from './finance/RateCalculatorsTool';
-import { LegalInsuranceSuite } from './finance/LegalInsuranceSuite';
+import {
+  LegalInsuranceSuite,
+  type LegalToolId,
+} from './finance/LegalInsuranceSuite';
 
 type FinanceSectionId = 'legal-insurance' | 'financial-ops';
 type FinanceToolId = 'expenses' | 'calculators' | 'invoice' | 'converter';
+
+interface FinanceDocsTabProps {
+  externalLegalToolTrigger?: { tool: LegalToolId; nonce: number } | null;
+  onExploreMicro1?: () => void;
+}
 
 const FINANCE_TOOLS: Array<{
   id: FinanceToolId;
@@ -28,10 +36,19 @@ const FINANCE_TOOLS: Array<{
   { id: 'converter', label: 'Currency Converter', Icon: ArrowLeftRight },
 ];
 
-export const FinanceDocsTab: React.FC = () => {
+export const FinanceDocsTab: React.FC<FinanceDocsTabProps> = ({
+  externalLegalToolTrigger,
+  onExploreMicro1,
+}) => {
   const [financeSection, setFinanceSection] =
     useState<FinanceSectionId>('legal-insurance');
   const [activeTool, setActiveTool] = useState<FinanceToolId>('expenses');
+
+  useEffect(() => {
+    if (externalLegalToolTrigger) {
+      setFinanceSection('legal-insurance');
+    }
+  }, [externalLegalToolTrigger]);
 
   return (
     <section
@@ -100,7 +117,10 @@ export const FinanceDocsTab: React.FC = () => {
       </div>
 
       {financeSection === 'legal-insurance' ? (
-        <LegalInsuranceSuite />
+        <LegalInsuranceSuite
+          externalToolTrigger={externalLegalToolTrigger}
+          onExploreMicro1={onExploreMicro1}
+        />
       ) : (
         <div className="space-y-6">
           {/* 2-Column Mobile / 4-Column Desktop Sub-Tab Grid (Zero Horizontal Scroll) */}
@@ -142,7 +162,7 @@ export const FinanceDocsTab: React.FC = () => {
         </div>
       )}
 
-      <AdBanner />
+      <PublisherReferenceGuide guideId="finance-docs" />
     </section>
   );
 };

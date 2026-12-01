@@ -13,8 +13,8 @@ import {
 } from 'lucide-react';
 import type { CareerPrepPayload } from '../utils/careerPrepTemplates';
 import { resolveCompanyKitProfile } from '../utils/companyProfiles';
-import { parsePlayableVideoSource } from '../utils/videoUrl';
 import { BrandAvatar } from './BrandAvatar';
+import { ContainedVideoPlayer } from './ContainedVideoPlayer';
 import { InterviewPrepTool } from './tabs/career/InterviewPrepTool';
 import { ResumeBuilderTool } from './tabs/career/ResumeBuilderTool';
 import { RubricSimulatorTool } from './tabs/career/RubricSimulatorTool';
@@ -44,14 +44,6 @@ export const FocusedPrepWorkspace: React.FC<FocusedPrepWorkspaceProps> = ({
   const profile = useMemo(
     () => resolveCompanyKitProfile(prepPayload),
     [prepPayload]
-  );
-
-  const customVideoSource = useMemo(
-    () =>
-      profile.video.customVideoUrl
-        ? parsePlayableVideoSource(profile.video.customVideoUrl)
-        : null,
-    [profile.video.customVideoUrl]
   );
 
   const handleResetToBlank = () => {
@@ -200,37 +192,12 @@ export const FocusedPrepWorkspace: React.FC<FocusedPrepWorkspaceProps> = ({
         >
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-7">
-              <div className="aspect-video w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-900 shadow-xs">
-                {customVideoSource ? (
-                  customVideoSource.kind === 'html5' ? (
-                    <video
-                      key={customVideoSource.src}
-                      src={customVideoSource.src}
-                      controls
-                      playsInline
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <iframe
-                      key={customVideoSource.embedUrl}
-                      src={customVideoSource.embedUrl}
-                      title={`${profile.company} — ${profile.video.title}`}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowFullScreen
-                      className="h-full w-full border-0"
-                    />
-                  )
-                ) : (
-                  <iframe
-                    key={profile.video.youtubeId}
-                    src={`https://www.youtube-nocookie.com/embed/${profile.video.youtubeId}?rel=0`}
-                    title={`${profile.company} — ${profile.video.title}`}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    className="h-full w-full border-0"
-                  />
-                )}
-              </div>
+              <ContainedVideoPlayer
+                youtubeId={profile.video.youtubeId}
+                title={`${profile.company} — ${profile.video.title}`}
+                customVideoUrl={profile.video.customVideoUrl}
+                resetKey={`${profile.company}-${profile.roleTitle}-${profile.video.youtubeId}-${prepPayload.nonce}`}
+              />
             </div>
 
             <div className="space-y-4 lg:col-span-5">

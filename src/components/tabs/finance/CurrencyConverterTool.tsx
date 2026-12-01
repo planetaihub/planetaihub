@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeftRight, RotateCcw } from 'lucide-react';
 import { readJson, STORAGE_KEYS, writeJson } from '../../../utils/storage';
 
-type CurrencyCode = 'USD' | 'PHP' | 'EUR' | 'GBP' | 'CAD' | 'JPY';
+type CurrencyCode = 'USD' | 'CAD' | 'GBP' | 'EUR' | 'AUD' | 'PHP' | 'INR' | 'BRL';
 
 interface CurrencyMeta {
   code: CurrencyCode;
@@ -12,33 +12,42 @@ interface CurrencyMeta {
 
 const CURRENCIES: CurrencyMeta[] = [
   { code: 'USD', name: 'US Dollar', symbol: '$' },
-  { code: 'PHP', name: 'Philippine Peso', symbol: '₱' },
-  { code: 'EUR', name: 'Euro', symbol: '€' },
+  { code: 'CAD', name: 'Canadian Dollar', symbol: 'C$' },
   { code: 'GBP', name: 'British Pound', symbol: '£' },
-  { code: 'CAD', name: 'Canadian Dollar', symbol: '$' },
-  { code: 'JPY', name: 'Japanese Yen', symbol: '¥' },
+  { code: 'EUR', name: 'Euro', symbol: '€' },
+  { code: 'AUD', name: 'Australian Dollar', symbol: 'A$' },
+  { code: 'PHP', name: 'Philippine Peso', symbol: '₱' },
+  { code: 'INR', name: 'Indian Rupee', symbol: '₹' },
+  { code: 'BRL', name: 'Brazilian Real', symbol: 'R$' },
 ];
 
 // Rates expressed as units per 1 USD
 const DEFAULT_RATES_PER_USD: Record<CurrencyCode, number> = {
   USD: 1,
-  PHP: 58.5,
-  EUR: 0.92,
+  CAD: 1.38,
   GBP: 0.79,
-  CAD: 1.39,
-  JPY: 154.2,
+  EUR: 0.92,
+  AUD: 1.52,
+  PHP: 58.5,
+  INR: 84.5,
+  BRL: 5.8,
 };
 
 export const CurrencyConverterTool: React.FC = () => {
-  const [amount, setAmount] = useState<number>(1000);
+  const [amount, setAmount] = useState<number>(1250);
   const [fromCode, setFromCode] = useState<CurrencyCode>('USD');
-  const [toCode, setToCode] = useState<CurrencyCode>('PHP');
-  const [rates, setRates] = useState<Record<CurrencyCode, number>>(() =>
-    readJson<Record<CurrencyCode, number>>(
+  const [toCode, setToCode] = useState<CurrencyCode>('CAD');
+  const [rates, setRates] = useState<Record<CurrencyCode, number>>(() => {
+    const saved = readJson<Partial<Record<CurrencyCode, number>>>(
       STORAGE_KEYS.FINANCE_RATES,
-      DEFAULT_RATES_PER_USD
-    )
-  );
+      {}
+    );
+    return {
+      ...DEFAULT_RATES_PER_USD,
+      ...saved,
+      USD: 1,
+    };
+  });
 
   useEffect(() => {
     writeJson(STORAGE_KEYS.FINANCE_RATES, rates);
@@ -48,14 +57,17 @@ export const CurrencyConverterTool: React.FC = () => {
   const toMeta = CURRENCIES.find((c) => c.code === toCode) || CURRENCIES[1];
 
   const convertedAmount = useMemo(() => {
-    const usdAmount = amount / Math.max(0.0001, rates[fromCode]);
-    return usdAmount * rates[toCode];
+    const fromRate = Math.max(0.0001, rates[fromCode] || DEFAULT_RATES_PER_USD[fromCode]);
+    const toRate = Math.max(0.0001, rates[toCode] || DEFAULT_RATES_PER_USD[toCode]);
+    const usdAmount = amount / fromRate;
+    return usdAmount * toRate;
   }, [amount, fromCode, toCode, rates]);
 
-  const crossRate = useMemo(
-    () => rates[toCode] / Math.max(0.0001, rates[fromCode]),
-    [rates, fromCode, toCode]
-  );
+  const crossRate = useMemo(() => {
+    const fromRate = Math.max(0.0001, rates[fromCode] || DEFAULT_RATES_PER_USD[fromCode]);
+    const toRate = Math.max(0.0001, rates[toCode] || DEFAULT_RATES_PER_USD[toCode]);
+    return toRate / fromRate;
+  }, [rates, fromCode, toCode]);
 
   const handleSwap = () => {
     setFromCode(toCode);
@@ -88,6 +100,7 @@ export const CurrencyConverterTool: React.FC = () => {
               type="number"
               min={0}
               step="any"
+              placeholder="1250.00"
               value={amount}
               onChange={(e) => setAmount(Math.max(0, Number(e.target.value)))}
               className="mt-1.5 h-12 w-full rounded-xl border border-slate-200 bg-white px-3.5 font-mono text-base font-bold text-slate-900 tabular-nums focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
@@ -124,8 +137,8 @@ export const CurrencyConverterTool: React.FC = () => {
             <div className="mt-1.5 flex h-12 w-full items-center rounded-xl border border-emerald-200 bg-emerald-50/80 px-3.5 font-mono text-base font-bold text-emerald-700 tabular-nums">
               {toMeta.symbol}
               {convertedAmount.toLocaleString(undefined, {
-                minimumFractionDigits: toCode === 'JPY' ? 0 : 2,
-                maximumFractionDigits: toCode === 'JPY' ? 0 : 2,
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
               })}
             </div>
             <select

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   BrainCircuit,
   Check,
@@ -14,8 +14,17 @@ import {
   Search,
   Sliders,
 } from 'lucide-react';
-import { AdBanner } from '../AdBanner';
 import { BrandAvatar, getCompanyMark } from '../BrandAvatar';
+import { PromptSnippetVault } from '../PromptSnippetVault';
+
+export type AIAssistantViewMode = 'directory' | 'workbench' | 'vault';
+
+interface AIAssistantsTabProps {
+  externalModeTrigger?: {
+    mode: AIAssistantViewMode;
+    nonce: number;
+  } | null;
+}
 
 type AssistantCategory =
   | 'All'
@@ -326,8 +335,24 @@ async function safeCopyToClipboard(text: string): Promise<boolean> {
   }
 }
 
-export const AIAssistantsTab: React.FC = () => {
-  const [viewMode, setViewMode] = useState<'directory' | 'workbench'>('directory');
+export const AIAssistantsTab: React.FC<AIAssistantsTabProps> = ({
+  externalModeTrigger,
+}) => {
+  const [viewMode, setViewMode] = useState<AIAssistantViewMode>(
+    externalModeTrigger?.mode || 'directory'
+  );
+
+  useEffect(() => {
+    if (!externalModeTrigger?.mode) return;
+    setViewMode(externalModeTrigger.mode);
+    if (externalModeTrigger.mode === 'vault' && typeof document !== 'undefined') {
+      window.setTimeout(() => {
+        document
+          .getElementById('prompt-snippet-vault')
+          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+  }, [externalModeTrigger?.nonce, externalModeTrigger?.mode]);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<AssistantCategory>('All');
 
@@ -428,15 +453,15 @@ export const AIAssistantsTab: React.FC = () => {
           <div
             role="tablist"
             aria-label="AI Assistants view mode"
-            className="grid w-full grid-cols-2 gap-2.5 rounded-2xl border border-slate-200 bg-slate-100/90 p-1.5 sm:w-auto shrink-0"
+            className="grid w-full grid-cols-3 gap-2 rounded-2xl border border-slate-200 bg-slate-100/90 p-1.5 sm:w-auto shrink-0"
           >
             <button
               type="button"
               role="tab"
-              aria-selected={!isWorkbench}
+              aria-selected={viewMode === 'directory'}
               onClick={() => setViewMode('directory')}
               className={`min-h-[42px] rounded-xl px-3.5 py-2 text-center text-xs font-semibold leading-snug transition-colors ${
-                !isWorkbench
+                viewMode === 'directory'
                   ? 'bg-[#1D4ED8] text-white shadow-xs'
                   : 'text-slate-600 hover:bg-white/70 hover:text-slate-900'
               }`}
@@ -446,21 +471,36 @@ export const AIAssistantsTab: React.FC = () => {
             <button
               type="button"
               role="tab"
-              aria-selected={isWorkbench}
+              aria-selected={viewMode === 'workbench'}
               onClick={() => setViewMode('workbench')}
               className={`min-h-[42px] rounded-xl px-3.5 py-2 text-center text-xs font-semibold leading-snug transition-colors ${
-                isWorkbench
+                viewMode === 'workbench'
                   ? 'bg-[#1D4ED8] text-white shadow-xs'
                   : 'text-slate-600 hover:bg-white/70 hover:text-slate-900'
               }`}
             >
               API Bench
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'vault'}
+              onClick={() => setViewMode('vault')}
+              className={`min-h-[42px] rounded-xl px-3.5 py-2 text-center text-xs font-semibold leading-snug transition-colors ${
+                viewMode === 'vault'
+                  ? 'bg-[#1D4ED8] text-white shadow-xs'
+                  : 'text-slate-600 hover:bg-white/70 hover:text-slate-900'
+              }`}
+            >
+              Prompt Vault
+            </button>
           </div>
         </div>
       </div>
 
-      {!isWorkbench ? (
+      {viewMode === 'vault' ? (
+        <PromptSnippetVault />
+      ) : !isWorkbench ? (
         <div className="space-y-6">
           {/* Search & Category Grid */}
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -875,8 +915,6 @@ export const AIAssistantsTab: React.FC = () => {
           </div>
         </div>
       )}
-
-      <AdBanner />
     </section>
   );
 };

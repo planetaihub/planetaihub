@@ -1,8 +1,17 @@
-import type { ExpenseEntry, UserNote, VitalEntry } from '../types';
+import type {
+  ExpenseEntry,
+  TrackedJobEntry,
+  UserNote,
+  VitalEntry,
+} from '../types';
 
 const KEYS = {
   SAVED_JOBS: 'workdeck_saved_jobs_v1',
   JOB_NOTES: 'workdeck_job_notes_v1',
+  APPLICATION_PIPELINE: 'workdeck_application_pipeline_v1',
+  SHIFT_TIMER: 'workdeck_shift_timer_v1',
+  SHIFT_LOG: 'planetai_shift_log_v1',
+  PROMPT_VAULT: 'workdeck_prompt_vault_v1',
   NOTES: 'workdeck_notes_v1',
   EXPENSES: 'workdeck_expenses_v1',
   VITALS: 'workdeck_vitals_v1',
@@ -19,6 +28,8 @@ const KEYS = {
   PRODUCTIVITY_POMODORO: 'workdeck_pomodoro_v1',
   HEALTH_WATER: 'workdeck_water_v1',
   HEALTH_WEATHER_CACHE: 'workdeck_weather_cache_v1',
+  HEALTH_BREAK_TIMER: 'planetai_health_breaks_v1',
+  FINANCE_QUICK_TAX_INVOICE: 'planetai_quick_tax_invoice_v1',
   POSTED_JOBS: 'workdeck_posted_jobs_v1',
   SPOTLIGHT_VIDEO: 'workdeck_spotlight_video_v1',
 } as const;
@@ -65,6 +76,15 @@ export function saveJobNote(jobId: string, note: string): Record<string, string>
   }
   writeJson(KEYS.JOB_NOTES, updated);
   return updated;
+}
+
+export function loadTrackedJobs(): TrackedJobEntry[] {
+  const parsed = readJson<TrackedJobEntry[]>(KEYS.APPLICATION_PIPELINE, []);
+  return Array.isArray(parsed) ? parsed : [];
+}
+
+export function saveTrackedJobs(entries: TrackedJobEntry[]): void {
+  writeJson(KEYS.APPLICATION_PIPELINE, entries);
 }
 
 export function loadUserNotes(): UserNote[] {
@@ -126,3 +146,4 @@ export function saveCareerState<T>(
 }
 
 export { KEYS as STORAGE_KEYS };
+

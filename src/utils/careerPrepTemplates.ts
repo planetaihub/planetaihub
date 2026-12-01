@@ -1,4 +1,5 @@
-import type { JobListing } from '../types';
+import type { JobListing, JobPrepVideo } from '../types';
+import { resolvePrepVideoForJob } from '../data/jobs';
 import { REFERRAL_URLS, resolveApplyUrl } from './referralLinks';
 import { inferRoleBundleFromJob, type RoleBundleId } from './roleBundles';
 
@@ -7,7 +8,8 @@ export type CareerToolId =
   | 'resume'
   | 'interview'
   | 'email'
-  | 'rubric-voice';
+  | 'rubric-voice'
+  | 'tracker';
 
 export type InterviewRoleTrack =
   | 'Frontend & Full-Stack'
@@ -70,6 +72,7 @@ export interface CareerPrepPayload {
   applyUrl?: string;
   payBand?: string;
   customVideoUrl?: string;
+  prepVideo?: JobPrepVideo;
   jobMeta?: CareerPrepJobMeta;
   resume?: {
     targetTitle: string;
@@ -232,6 +235,7 @@ export function buildJobPrepPayload(
     : 'Data & AI';
   const questionId = isTech ? 'fe-2' : 'da-1';
   const resolvedUrl = resolveApplyUrl(job.company, job.applyUrl);
+  const prepVideo = job.prepVideo || resolvePrepVideoForJob(job);
 
   return {
     nonce: Date.now(),
@@ -241,6 +245,7 @@ export function buildJobPrepPayload(
     companyDomain: job.companyDomain,
     applyUrl: resolvedUrl,
     payBand: job.payRange,
+    prepVideo,
     jobMeta: {
       title: job.title,
       company: job.company,

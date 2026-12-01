@@ -8,6 +8,13 @@ import {
   Trash2,
 } from 'lucide-react';
 import { readJson, STORAGE_KEYS, writeJson } from '../../../utils/storage';
+import { DailyTakeHomeTaxBar } from './DailyTakeHomeTaxBar';
+import {
+  DEFAULT_PAYOUT_METHOD_ID,
+  GLOBAL_PAYOUT_METHODS,
+  getPayoutMethodById,
+  type PayoutMethodId,
+} from './payoutMethods';
 
 interface LineItem {
   id: string;
@@ -31,17 +38,20 @@ interface InvoiceState {
   taxRatePct: number;
   discountEnabled: boolean;
   discountPct: number;
+  payoutMethod: PayoutMethodId;
   notes: string;
   items: LineItem[];
 }
 
 const INVOICE_CURRENCIES = [
-  { code: 'USD', symbol: '$' },
-  { code: 'PHP', symbol: '₱' },
-  { code: 'EUR', symbol: '€' },
-  { code: 'GBP', symbol: '£' },
-  { code: 'CAD', symbol: '$' },
-  { code: 'AUD', symbol: '$' },
+  { code: 'USD', symbol: '$', name: 'US Dollar' },
+  { code: 'CAD', symbol: 'C$', name: 'Canadian Dollar' },
+  { code: 'GBP', symbol: '£', name: 'British Pound' },
+  { code: 'EUR', symbol: '€', name: 'Euro' },
+  { code: 'AUD', symbol: 'A$', name: 'Australian Dollar' },
+  { code: 'PHP', symbol: '₱', name: 'Philippine Peso' },
+  { code: 'INR', symbol: '₹', name: 'Indian Rupee' },
+  { code: 'BRL', symbol: 'R$', name: 'Brazilian Real' },
 ];
 
 const EMPTY_INVOICE: InvoiceState = {
@@ -59,6 +69,7 @@ const EMPTY_INVOICE: InvoiceState = {
   taxRatePct: 10,
   discountEnabled: false,
   discountPct: 5,
+  payoutMethod: DEFAULT_PAYOUT_METHOD_ID,
   notes: '',
   items: [
     {
@@ -100,12 +111,16 @@ function loadInitialInvoice(): InvoiceState {
         }))
       : EMPTY_INVOICE.items;
 
+  const matchedCurrency =
+    INVOICE_CURRENCIES.find((c) => c.code === saved.currencyCode) ||
+    INVOICE_CURRENCIES[0];
+
   return {
     ...EMPTY_INVOICE,
     ...saved,
     docKind: saved.docKind === 'Quote' ? 'Quote' : 'Invoice',
-    currencySymbol: saved.currencySymbol || '$',
-    currencyCode: saved.currencyCode || 'USD',
+    currencySymbol: matchedCurrency.symbol,
+    currencyCode: matchedCurrency.code,
     docNumber: typeof saved.docNumber === 'string' ? saved.docNumber : '',
     issueDate:
       typeof saved.issueDate === 'string'
@@ -116,6 +131,7 @@ function loadInitialInvoice(): InvoiceState {
     fromDetails: typeof saved.fromDetails === 'string' ? saved.fromDetails : '',
     toName: typeof saved.toName === 'string' ? saved.toName : '',
     toDetails: typeof saved.toDetails === 'string' ? saved.toDetails : '',
+    payoutMethod: getPayoutMethodById(saved.payoutMethod).id,
     notes: typeof saved.notes === 'string' ? saved.notes : '',
     items: normalizedItems,
   };
@@ -128,6 +144,7 @@ function toNum(value: string): number {
 
 export const InvoiceGeneratorTool: React.FC = () => {
   const [inv, setInv] = useState<InvoiceState>(loadInitialInvoice);
+  const activePayoutMethod = getPayoutMethodById(inv.payoutMethod);
 
   useEffect(() => {
     writeJson(STORAGE_KEYS.FINANCE_INVOICE, inv);
@@ -248,6 +265,7 @@ export const InvoiceGeneratorTool: React.FC = () => {
         ? [[`Tax (${inv.taxRatePct}%)`, '', '', totals.taxAmount.toFixed(2)]]
         : []),
       ['Total', '', '', `${inv.currencyCode} ${totals.total.toFixed(2)}`],
+      ['Payout Method', activePayoutMethod.label],
     ];
 
     const csv = rows.map((r) => r.map(escapeCsv).join(',')).join('\n');
@@ -322,9 +340,10 @@ export const InvoiceGeneratorTool: React.FC = () => {
   <h2 style="text-align:right;">Total (${inv.currencyCode}): ${fmt(
       totals.total
     )}</h2>
+  <p style="margin-top:20px;color:#334155;font-size:13px;"><strong>Payout Method:</strong> ${activePayoutMethod.label}</p>
   ${
     inv.notes
-      ? `<p style="margin-top:24px;color:#475569;font-size:13px;">${inv.notes}</p>`
+      ? `<p style="margin-top:8px;color:#475569;font-size:13px;">${inv.notes}</p>`
       : ''
   }
 </body>
@@ -346,6 +365,8 @@ export const InvoiceGeneratorTool: React.FC = () => {
 
   return (
     <div className="space-y-5">
+      <DailyTakeHomeTaxBar />
+
       {/* Studio Toolbar */}
       <div className="no-print flex flex-col gap-3 rounded-2xl border border-slate-200 bg-slate-50/80 px-4 py-2.5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
@@ -383,7 +404,7 @@ export const InvoiceGeneratorTool: React.FC = () => {
           >
             {INVOICE_CURRENCIES.map((c) => (
               <option key={c.code} value={c.code} className="bg-white text-slate-900">
-                {c.code} ({c.symbol})
+                {c.code} ({c.symbol}) — {c.name}
               </option>
             ))}
           </select>
@@ -553,7 +574,7 @@ export const InvoiceGeneratorTool: React.FC = () => {
                     onChange={(e) =>
                       updateItem(item.id, 'quantity', e.target.value)
                     }
-                    placeholder="Qty"
+                    placeholder="e.g. 10"
                     className="col-span-2 h-10 rounded-lg border border-slate-200 bg-white px-2 font-mono text-xs text-slate-900 placeholder:text-slate-400 tabular-nums focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
                   />
                   <input
@@ -565,7 +586,7 @@ export const InvoiceGeneratorTool: React.FC = () => {
                     onChange={(e) =>
                       updateItem(item.id, 'rate', e.target.value)
                     }
-                    placeholder="Rate"
+                    placeholder="e.g. 85.00"
                     className="col-span-3 h-10 rounded-lg border border-slate-200 bg-white px-2 font-mono text-xs text-slate-900 placeholder:text-slate-400 tabular-nums focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
                   />
                   <button
@@ -644,12 +665,39 @@ export const InvoiceGeneratorTool: React.FC = () => {
             </div>
 
             <div>
+              <label htmlFor="invoice-payout-method" className={labelClass}>
+                Payout / Payment Method
+              </label>
+              <select
+                id="invoice-payout-method"
+                value={inv.payoutMethod}
+                onChange={(e) =>
+                  setInv((p) => ({
+                    ...p,
+                    payoutMethod: getPayoutMethodById(e.target.value).id,
+                  }))
+                }
+                className="mt-1.5 h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-900 transition-colors focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
+              >
+                {GLOBAL_PAYOUT_METHODS.map((method) => (
+                  <option
+                    key={method.id}
+                    value={method.id}
+                    className="bg-white text-slate-900"
+                  >
+                    {method.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
               <label className={labelClass}>Payment Terms / Notes</label>
               <textarea
                 rows={2}
                 value={inv.notes}
                 onChange={(e) => setInv((p) => ({ ...p, notes: e.target.value }))}
-                placeholder="e.g. Payment via bank transfer or Wise within 14 days."
+                placeholder="e.g. Payment via ACH / Direct Deposit or Wise within 14 days."
                 className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
               />
             </div>
@@ -811,11 +859,15 @@ export const InvoiceGeneratorTool: React.FC = () => {
               </div>
             </div>
 
-            {inv.notes.trim() && (
-              <p className="mt-6 border-t border-slate-200 pt-4 text-xs leading-relaxed text-slate-500">
-                {inv.notes}
+            <div className="mt-6 border-t border-slate-200 pt-4 text-xs leading-relaxed text-slate-600 space-y-1">
+              <p>
+                <span className="font-semibold text-slate-800">Payout Method:</span>{' '}
+                {activePayoutMethod.label}
               </p>
-            )}
+              {inv.notes.trim() && (
+                <p className="text-slate-500">{inv.notes}</p>
+              )}
+            </div>
           </div>
         </div>
       </div>

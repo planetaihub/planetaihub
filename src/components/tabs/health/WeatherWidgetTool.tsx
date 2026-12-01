@@ -10,6 +10,7 @@ import {
   Search,
   Sun,
   Wind,
+  Zap,
 } from 'lucide-react';
 import { readJson, STORAGE_KEYS, writeJson } from '../../../utils/storage';
 
@@ -85,6 +86,42 @@ function WeatherGlyph({
   if (kind === 'storm')
     return <CloudLightning className={className} aria-hidden="true" />;
   return <Cloud className={className} aria-hidden="true" />;
+}
+
+function getHomeOfficeAdvisory(
+  kind: 'sun' | 'partly' | 'cloud' | 'rain' | 'storm',
+  tempC: number,
+  windKmh: number,
+  formattedTemp: string
+): { badge: string; tip: string } {
+  if (kind === 'storm' || kind === 'rain' || windKmh >= 35) {
+    return {
+      badge: 'Power & Backup Ready',
+      tip: 'Rain or high wind detected: keep your laptop charged, power bank topped up, and mobile hotspot ready before client calls.',
+    };
+  }
+  if (tempC >= 30) {
+    return {
+      badge: `Cooling & Hydration (${formattedTemp})`,
+      tip: 'Warm conditions ahead: keep water at your desk, elevate your laptop for airflow, and schedule screen breaks away from direct sun.',
+    };
+  }
+  if (tempC <= 10) {
+    return {
+      badge: `Cold-Weather Comfort (${formattedTemp})`,
+      tip: 'Cooler conditions today: keep your home workspace warm and loosen your wrists and shoulders before long typing blocks.',
+    };
+  }
+  if (kind === 'sun') {
+    return {
+      badge: `Daylight & Glare Check (${formattedTemp})`,
+      tip: 'Bright clear skies: angle your monitor perpendicular to windows to minimize eye-straining screen glare on calls.',
+    };
+  }
+  return {
+    badge: `Steady Desk Conditions (${formattedTemp})`,
+    tip: 'Calm weather outside: ideal window for deep focus sprints—pair soft desk bias lighting with your 20-20-20 break timer.',
+  };
 }
 
 export const WeatherWidgetTool: React.FC = () => {
@@ -304,14 +341,16 @@ export const WeatherWidgetTool: React.FC = () => {
           </div>
         )}
 
-        {/* Quick City Presets */}
-        <div className="flex w-full min-w-0 max-w-full items-center gap-1.5 overflow-x-auto scroll-smooth snap-x no-scrollbar mobile-scroll-fade scroll-touch px-1 pr-6 pt-1">
-          {QUICK_CITIES.map((city) => (
+        {/* Quick City Presets Grid */}
+        <div className="grid grid-cols-2 gap-2 pt-1 sm:flex sm:flex-wrap sm:items-center">
+          {QUICK_CITIES.map((city, idx) => (
             <button
               key={city.name}
               type="button"
               onClick={() => fetchForecast(city)}
-              className="min-h-[36px] shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-[#1D4ED8] whitespace-nowrap"
+              className={`flex min-h-[38px] items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-center text-xs font-semibold text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-[#1D4ED8] ${
+                idx === 0 ? 'col-span-2 sm:col-span-1' : ''
+              }`}
             >
               {city.name}
             </button>
@@ -434,6 +473,38 @@ export const WeatherWidgetTool: React.FC = () => {
               })}
             </div>
           </div>
+
+          {/* Compact 1-Row Home Office & Power Readiness Advisory */}
+          {(() => {
+            const advisory = getHomeOfficeAdvisory(
+              currentDesc.kind,
+              weather.current.tempC,
+              weather.current.windKmh,
+              formatTemp(weather.current.tempC)
+            );
+            return (
+              <div className="lg:col-span-12 flex flex-col gap-2.5 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-start gap-3 sm:items-center">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-[#1D4ED8]">
+                    <Zap className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="font-display text-sm font-bold text-slate-900">
+                        Home Office &amp; Power Readiness
+                      </h3>
+                      <span className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#1D4ED8]">
+                        {advisory.badge}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                      {advisory.tip}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
         </div>
       ) : (
         <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-600 shadow-sm">

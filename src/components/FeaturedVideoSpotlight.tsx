@@ -11,6 +11,7 @@ import type { SpotlightVideoConfig } from '../types';
 import { REFERRAL_URLS, resolveApplyUrl } from '../utils/referralLinks';
 import { parsePlayableVideoSource } from '../utils/videoUrl';
 import { BrandTile } from './BrandAvatar';
+import { ContainedVideoPlayer } from './ContainedVideoPlayer';
 import { PartnerSpotlightFrame } from './PartnerSpotlightFrame';
 
 interface FeaturedVideoSpotlightProps {
@@ -77,26 +78,12 @@ export const FeaturedVideoSpotlight: React.FC<FeaturedVideoSpotlightProps> = ({
 
           {customPlayable ? (
             <>
-              <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-900 shadow-sm">
-                {customPlayable.kind === 'html5' ? (
-                  <video
-                    key={customPlayable.src}
-                    src={customPlayable.src}
-                    controls
-                    playsInline
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <iframe
-                    key={customPlayable.embedUrl}
-                    src={customPlayable.embedUrl}
-                    title={`${activeCompany.company} Commercial Video Spotlight`}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    className="h-full w-full border-0"
-                  />
-                )}
-              </div>
+              <ContainedVideoPlayer
+                youtubeId="jPKTo1iGQiE"
+                title={`${activeCompany.company} Commercial Video Spotlight`}
+                customVideoUrl={spotlightConfig?.videoUrl}
+                resetKey={`featured-${activeCompany.company}-${spotlightConfig?.videoUrl || ''}`}
+              />
 
               <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[11px] text-slate-500">
                 <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
@@ -112,6 +99,9 @@ export const FeaturedVideoSpotlight: React.FC<FeaturedVideoSpotlightProps> = ({
               roleTitle={activeCompany.tagline}
               payBand={activeCompany.payRange}
               applyUrl={partnerApplyHref}
+              youtubeId="jPKTo1iGQiE"
+              videoTitle="Technical AI Engineering & Coding Interview Walkthrough"
+              resetKey={`featured-${activeCompany.company}`}
             />
           )}
         </div>
