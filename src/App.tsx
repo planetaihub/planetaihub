@@ -18,6 +18,7 @@ import { EditorialBriefings } from './components/EditorialBriefings';
 import { FocusedPrepWorkspace } from './components/FocusedPrepWorkspace';
 import { Footer, type LegalModalType } from './components/Footer';
 import { HeroSpotlightShowcase } from './components/HeroSpotlightShowcase';
+import { HilltopBanner } from './components/HilltopBanner';
 import { InstallAppModal } from './components/InstallAppModal';
 import { Navigation, TABS } from './components/Navigation';
 import { OfflineIndicator } from './components/OfflineIndicator';
@@ -1362,9 +1363,19 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* 6. PARTNER 300x250 DISPLAY BANNER ABOVE FOOTER */}
+        <section
+          aria-label="Advertisement"
+          className="no-print border-t border-slate-200 bg-[#F8FAFC] py-4"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <HilltopBanner />
+          </div>
+        </section>
       </main>
 
-      {/* 6. CORPORATE LIGHT-SLATE FOOTER */}
+      {/* 7. CORPORATE LIGHT-SLATE FOOTER */}
       <Footer
         onSelectTab={(tab) => handleSelectTab(tab)}
         onScrollToBriefings={handleScrollToBriefings}
