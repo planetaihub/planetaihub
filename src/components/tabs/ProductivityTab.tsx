@@ -8,6 +8,7 @@ import {
   Headphones,
   Timer,
 } from 'lucide-react';
+import { HilltopBanner } from '../HilltopBanner';
 import { Tier1TeamClocksStrip } from '../Tier1TeamClocksStrip';
 import { AmbientSoundTool } from './productivity/AmbientSoundTool';
 import { CalculatorTool } from './productivity/CalculatorTool';
@@ -131,6 +132,7 @@ export const ProductivityTab: React.FC<ProductivityTabProps> = ({
         {activeTool === 'calculator' && <CalculatorTool />}
       </div>
 
+      <HilltopBanner scriptSrc="//massivesalad.com/b.XTVlsKdaGvlA0oYMWGcR/ye/mo9PuPZ_U/l/kQPuTAcS2UO/DOEr4/OWD/E/tmNKzyYe4GMaTegB4fNTQK" />
     </section>
   );
 };
