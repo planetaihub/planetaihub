@@ -284,17 +284,17 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/60 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-hidden bg-slate-950/60 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="post-job-title"
       onClick={handleResetAndClose}
     >
       <div
-        className="h-full max-h-screen w-full max-w-2xl overflow-y-auto rounded-none border border-slate-200 bg-white p-6 text-slate-900 shadow-2xl sm:h-auto sm:max-h-[90vh] sm:rounded-2xl sm:p-8"
+        className="flex h-full max-h-screen w-full max-w-2xl flex-col overflow-hidden rounded-none border border-slate-200 bg-white text-slate-900 shadow-2xl sm:h-auto sm:max-h-[90vh] sm:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 -mx-6 -mt-6 flex items-start justify-between gap-4 border-b border-slate-200 bg-white px-6 pt-6 pb-4 sm:-mx-8 sm:-mt-8 sm:rounded-t-2xl sm:px-8 sm:pt-8">
+        <div className="sticky top-0 z-10 flex shrink-0 items-start justify-between gap-4 border-b border-gray-100 bg-white px-6 pt-6 pb-4 sm:px-8 sm:pt-8">
           <div>
             <div className="flex flex-col gap-0.5 text-xs font-semibold text-[#1D4ED8] sm:flex-row sm:items-center sm:gap-1.5">
               <span className="uppercase tracking-wider">For Employers</span>
@@ -325,8 +325,9 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
           </button>
         </div>
 
-        {submittedTier ? (
-          <div className="mt-6 space-y-5 rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center">
+        <div className="min-h-0 flex-1 overflow-y-auto px-6 pt-4 pb-6 sm:px-8 sm:pb-8">
+          {submittedTier ? (
+            <div className="space-y-5 rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
               <CheckCircle2 className="h-6 w-6" />
             </div>
@@ -397,7 +398,7 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4">
             {error && (
               <p className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
                 {error}
@@ -768,6 +769,7 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
             </a>
           </form>
         )}
+        </div>
       </div>
     </div>
   );
