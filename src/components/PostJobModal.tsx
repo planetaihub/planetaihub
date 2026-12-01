@@ -284,17 +284,17 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/60 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/60 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="post-job-title"
       onClick={handleResetAndClose}
     >
       <div
-        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-slate-200 bg-white p-6 text-slate-900 shadow-2xl sm:rounded-2xl sm:p-8"
+        className="h-full max-h-screen w-full max-w-2xl overflow-y-auto rounded-none border border-slate-200 bg-white p-6 text-slate-900 shadow-2xl sm:h-auto sm:max-h-[90vh] sm:rounded-2xl sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
+        <div className="sticky top-0 z-10 -mx-6 -mt-6 flex items-start justify-between gap-4 border-b border-slate-200 bg-white px-6 pt-6 pb-4 sm:-mx-8 sm:-mt-8 sm:rounded-t-2xl sm:px-8 sm:pt-8">
           <div>
             <div className="flex flex-col gap-0.5 text-xs font-semibold text-[#1D4ED8] sm:flex-row sm:items-center sm:gap-1.5">
               <span className="uppercase tracking-wider">For Employers</span>
