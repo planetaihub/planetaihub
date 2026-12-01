@@ -4,29 +4,43 @@ interface HilltopScriptElement extends HTMLScriptElement {
   settings?: Record<string, unknown>;
 }
 
-const HILLTOP_BANNER_SRC =
+const DEFAULT_HILLTOP_BANNER_SRC =
   '//massivesalad.com/b/XTV.szdgG/lS0/YqWpco/se/mH9/u/ZoUWlkkmPHTFco2lO/D/EU1nNGDUUntvNYzMYS4YMxT-U/0nOOQc';
 
-export const HilltopBanner: React.FC = () => {
+export interface HilltopBannerProps {
+  scriptSrc?: string;
+}
+
+export const HilltopBanner: React.FC<HilltopBannerProps> = ({
+  scriptSrc = DEFAULT_HILLTOP_BANNER_SRC,
+}) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const injectedRef = useRef(false);
+  const injectedSrcRef = useRef<string | null>(null);
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container || injectedRef.current) return;
-    if (container.querySelector('script[data-hilltop-banner="true"]')) return;
+    if (!container || injectedSrcRef.current === scriptSrc) return;
+    const alreadyInjected = Array.from(
+      container.querySelectorAll('script[data-hilltop-src]')
+    ).some((el) => el.getAttribute('data-hilltop-src') === scriptSrc);
+    if (alreadyInjected) {
+      injectedSrcRef.current = scriptSrc;
+      return;
+    }
 
-    injectedRef.current = true;
+    container.innerHTML = '';
+    injectedSrcRef.current = scriptSrc;
 
     const s = document.createElement('script') as HilltopScriptElement;
     s.settings = {};
-    s.src = HILLTOP_BANNER_SRC;
+    s.src = scriptSrc;
     s.async = true;
     s.referrerPolicy = 'no-referrer-when-downgrade';
     s.setAttribute('data-hilltop-banner', 'true');
+    s.setAttribute('data-hilltop-src', scriptSrc);
 
     container.appendChild(s);
-  }, []);
+  }, [scriptSrc]);
 
   return (
     <div className="no-print my-6 flex w-full flex-col items-center justify-center">
