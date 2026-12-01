@@ -1,5 +1,6 @@
 import React from 'react';
 import { BookOpen, CheckCircle2, Compass, HelpCircle } from 'lucide-react';
+import { HilltopBanner } from './HilltopBanner';
 
 export type PublisherGuideId =
   | 'dev-tools'
@@ -381,10 +382,11 @@ export const PublisherReferenceGuide: React.FC<PublisherReferenceGuideProps> = (
   const guide = PUBLISHER_GUIDES[guideId];
 
   return (
-    <article
-      aria-labelledby={`publisher-guide-${guideId}-heading`}
-      className="no-print rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8 space-y-8"
-    >
+    <div className="no-print space-y-6">
+      <article
+        aria-labelledby={`publisher-guide-${guideId}-heading`}
+        className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8 space-y-8"
+      >
       {/* Header */}
       <header className="border-b border-slate-100 pb-6 space-y-2.5">
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
@@ -468,6 +470,10 @@ export const PublisherReferenceGuide: React.FC<PublisherReferenceGuideProps> = (
           ))}
         </div>
       </section>
-    </article>
+      </article>
+
+      {/* Bottom Partner 300x250 Display Banner */}
+      <HilltopBanner scriptSrc="//massivesalad.com/bLXjVLsFd.GklS0kYlWVc-/zeUm/9muaZXU_lkkfPuTbcy2eO/D/EL5VMnDTURthN/z/Ym4UMITykNwIO/QB" />
+    </div>
   );
 };
