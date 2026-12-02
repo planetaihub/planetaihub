@@ -210,3 +210,16 @@ body > *:not(#root):not(script):not(style) {
   opacity: 0 !important;
   pointer-events: none !important;
 }
+
+/* Offset floating top-right Monetag In-Page Push notifications below sticky header */
+body > div[style*="position: fixed"][style*="right"][style*="top"]:not(#root):not([id^="google_"]):not([id^="aswift_"]):not([class*="adsbygoogle"]),
+body > div[id*="monetag"][style*="position: fixed"],
+body > div[class*="monetag"][style*="position: fixed"],
+html > div[style*="position: fixed"][style*="right"][style*="top"]:not(body),
+div[data-zone="12395736"],
+iframe[src*="nap5k.com"][style*="position: fixed"] {
+  top: 90px !important;
+  right: 16px !important;
+  z-index: 40 !important;
+}
+
