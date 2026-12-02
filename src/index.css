@@ -217,7 +217,7 @@ netlify-badge,
     position: fixed !important;
     bottom: 80px !important;
     right: 16px !important;
-    z-index: 999 !important;
+    z-index: 9999 !important;
   }
 
   aside[aria-label="Zaragosa AI Site Copilot"] {
@@ -228,6 +228,6 @@ netlify-badge,
     width: auto !important;
     border-radius: 16px !important;
     max-height: 55vh !important;
-    z-index: 999 !important;
+    z-index: 9999 !important;
   }
 }
