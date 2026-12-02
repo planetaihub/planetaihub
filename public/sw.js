@@ -1,5 +1,5 @@
-const STATIC_CACHE = 'planetai-static-v9';
-const DATA_CACHE = 'planetai-data-v9';
+const STATIC_CACHE = 'planetai-static-v10';
+const DATA_CACHE = 'planetai-data-v10';
 
 const APP_SHELL_ASSETS = [
   '/',
@@ -102,7 +102,7 @@ self.addEventListener('fetch', (event) => {
     url.pathname === '/index.html'
   ) {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-store' })
         .then((networkResponse) => {
           if (networkResponse && networkResponse.status === 200) {
             const copy = networkResponse.clone();
