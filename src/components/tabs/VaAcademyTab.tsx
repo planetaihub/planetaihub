@@ -1338,6 +1338,8 @@ export const VaAcademyTab: React.FC<VaAcademyTabProps> = ({
           })}
         </div>
 
+        <HilltopBanner scriptSrc="//massivesalad.com/b.XTVlsKdaGvlA0oYMWGcR/ye/mo9PuPZ_U/l/kQPuTAcS2UO/DOEr4/OWD/E/tmNKzyYe4GMaTegB4fNTQK" />
+
         {/* Main Active Video Theatre Layout */}
         <div
           id="va-video-theatre"
@@ -1928,9 +1930,6 @@ export const VaAcademyTab: React.FC<VaAcademyTabProps> = ({
           ))}
         </div>
       </div>
-
-      {/* Bottom Partner 300x250 Display Banner */}
-      <HilltopBanner scriptSrc="//massivesalad.com/b.XTVlsKdaGvlA0oYMWGcR/ye/mo9PuPZ_U/l/kQPuTAcS2UO/DOEr4/OWD/E/tmNKzyYe4GMaTegB4fNTQK" />
 
       {/* Full Article Reader Modal */}
       {activeGuide && (
