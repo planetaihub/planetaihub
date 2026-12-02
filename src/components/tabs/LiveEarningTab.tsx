@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { DailyCheckInBar, type DailyRoutineStepId } from '../DailyCheckInBar';
+import { HilltopBanner } from '../HilltopBanner';
 import { PublisherReferenceGuide } from '../PublisherReferenceGuide';
 import { Tier1TeamClocksStrip } from '../Tier1TeamClocksStrip';
 import {
@@ -440,6 +441,8 @@ export const LiveEarningTab: React.FC<LiveEarningTabProps> = ({
           </div>
         )}
       </div>
+
+      <HilltopBanner scriptSrc="//massivesalad.com/bLXjVLsFd.GklS0kYlWVc-/zeUm/9muaZXU_lkkfPuTbcy2eO/D/EL5VMnDTURthN/z/Ym4UMITykNwIO/QB" />
 
       {/* Modular Active Platform Cards Grid */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
