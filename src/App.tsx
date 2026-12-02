@@ -12,32 +12,59 @@ import {
   PlayCircle,
   Wallet,
 } from 'lucide-react';
-import { AdBanner } from './components/AdBanner';
 import { CompanyMarquee } from './components/CompanyMarquee';
 import { DedicatedSuitePage } from './components/DedicatedSuitePage';
 import { EditorialBriefings } from './components/EditorialBriefings';
 import { FocusedPrepWorkspace } from './components/FocusedPrepWorkspace';
 import { Footer, type LegalModalType } from './components/Footer';
 import { HeroSpotlightShowcase } from './components/HeroSpotlightShowcase';
+import { HilltopBanner } from './components/HilltopBanner';
 import { InstallAppModal } from './components/InstallAppModal';
 import { Navigation, TABS } from './components/Navigation';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { PostJobModal, type PostJobTier } from './components/PostJobModal';
 import { PWAInstallBanner } from './components/PWAInstallBanner';
+import { ReminderToastHost } from './components/ReminderToastHost';
 import { ShareToast } from './components/ShareToast';
-import { AIAssistantsTab } from './components/tabs/AIAssistantsTab';
+import {
+  AIAssistantsTab,
+  type AIAssistantViewMode,
+} from './components/tabs/AIAssistantsTab';
 import { CareerStudioTab } from './components/tabs/CareerStudioTab';
 import { DevToolsTab } from './components/tabs/DevToolsTab';
+import type { DevToolsExternalTrigger } from './components/tabs/devtools/B2BCloudWebSuite';
+import type { ComplianceGeneratorId } from './components/tabs/devtools/ComplianceGenerators';
 import { FinanceDocsTab } from './components/tabs/FinanceDocsTab';
-import { HealthWeatherTab } from './components/tabs/HealthWeatherTab';
-import { JobsBoard } from './components/tabs/JobsBoard';
+import type { LegalToolId } from './components/tabs/finance/LegalInsuranceSuite';
+import {
+  HealthWeatherTab,
+  type HealthToolId,
+} from './components/tabs/HealthWeatherTab';
+import {
+  JobsBoard,
+  type JobsSearchTriggerPayload,
+} from './components/tabs/JobsBoard';
 import { LiveEarningTab } from './components/tabs/LiveEarningTab';
-import { ProductivityTab } from './components/tabs/ProductivityTab';
+import {
+  ProductivityTab,
+  type ProductivityToolId,
+} from './components/tabs/ProductivityTab';
 import { VideoAcademyTab } from './components/tabs/VideoAcademyTab';
-import { VaAcademyTab } from './components/tabs/VaAcademyTab';
+import {
+  VaAcademyTab,
+  type CurriculumTrackId,
+} from './components/tabs/VaAcademyTab';
 import { SecurityVaultTab } from './components/tabs/SecurityVaultTab';
 import { WorkspaceStudioTab } from './components/tabs/WorkspaceStudioTab';
-import type { JobListing, SpotlightVideoConfig, TabId } from './types';
+import { ZaragosaCopilot } from './components/ZaragosaCopilot';
+import { REMOTE_JOBS, resolvePrepVideoForJob } from './data/jobs';
+import type {
+  ApplicationStatus,
+  JobListing,
+  SpotlightVideoConfig,
+  TabId,
+  TrackedJobEntry,
+} from './types';
 import {
   buildJobPrepPayload,
   type CareerPrepPayload,
@@ -47,22 +74,27 @@ import {
   STORAGE_KEYS,
   loadJobNotes,
   loadSavedJobIds,
+  loadTrackedJobs,
   readJson,
   saveJobNote,
   saveSavedJobIds,
+  saveTrackedJobs,
   writeJson,
 } from './utils/storage';
+
+export const SOCIAL_LINKS = {
+  website: 'https://planetaihub.com',
+  youtube: 'https://youtube.com/@planetaihub',
+  x: 'https://x.com/planetaihub',
+  facebook: 'https://www.facebook.com/planetaihub',
+  tiktok: 'https://www.tiktok.com/@planetai_hub',
+} as const;
 
 const SUITE_SEO_DATA: Record<TabId, { title: string; description: string }> = {
   jobs: {
     title: 'PlanetAI Hub — Remote AI Jobs & USD Tech Careers',
     description:
       'Curated remote AI, RLHF, prompt engineering, voice AI, and software engineering roles with transparent USD pay bands and direct ATS links.',
-  },
-  'workspace-studio': {
-    title: 'Workspace & Docs Studio — Browser-Local Productivity Tools | PlanetAI Hub',
-    description:
-      '9 interactive browser-local productivity workspaces including Notion blocks, Trello boards, ClickUp sprints, GHL pipelines, Monday grids, Canva banners, Docs, Sheets, and Slides.',
   },
   'career-studio': {
     title: 'Remote Career Studio — Resume Builder & Interview Prep | PlanetAI Hub',
@@ -115,9 +147,14 @@ const SUITE_SEO_DATA: Record<TabId, { title: string; description: string }> = {
       'Zero-knowledge password generator, cryptographic entropy meter, and AES-encrypted local storage for remote credentials.',
   },
   'editorial-briefings': {
-    title: '18 Editorial AI Briefings & Remote Work Field Notes | PlanetAI Hub',
+    title: '21 Editorial AI Briefings & Remote Work Field Notes | PlanetAI Hub',
     description:
-      'Deep-dive editorial guides covering RLHF evaluation rubrics, studio voice acoustics, structured prompt schemas, and remote USD contractor math.',
+      'Deep-dive editorial guides covering RLHF evaluation rubrics, studio voice acoustics, structured prompt schemas, and remote USD, CAD & GBP contractor math.',
+  },
+  'workspace-studio': {
+    title: 'Workspace & Docs Studio — Notion, Trello, ClickUp & Canva Tools | PlanetAI Hub',
+    description:
+      'Browser-local Notion workspace builder, Trello kanban board, ClickUp sprint planner, GoHighLevel CRM, Monday grid, Canva banner studio, Docs, Sheets & Slides.',
   },
 };
 
@@ -138,20 +175,17 @@ const normalizeRouteToTab = (routeCandidate: string): RouteResolution => {
   }
 
   if (
-    clean.startsWith('workspace-studio') ||
-    clean === 'workspace' ||
-    clean === 'studio'
-  ) {
-    return { tab: 'workspace-studio' };
-  }
-
-  if (
     clean.startsWith('dev-tools') ||
     clean === 'b2b-utilities' ||
     clean === 'cloud-cost' ||
     clean === 'jwt-codec' ||
     clean === 'json-yaml' ||
-    clean === 'cron-builder'
+    clean === 'cron-builder' ||
+    clean === 'compliance' ||
+    clean === 'ads-txt' ||
+    clean === 'robots-txt' ||
+    clean === 'privacy-policy-generator' ||
+    clean === 'cookie-banner'
   ) {
     return { tab: 'dev-tools' };
   }
@@ -197,6 +231,10 @@ const normalizeRouteToTab = (routeCandidate: string): RouteResolution => {
     return { tab: 'live-earning' };
   }
 
+  if (clean.startsWith('workspace-studio') || clean === 'workspace' || clean === 'studio') {
+    return { tab: 'workspace-studio' };
+  }
+
   return { tab: 'jobs' };
 };
 
@@ -217,23 +255,40 @@ const resolveInitialTab = (): TabId => {
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>(resolveInitialTab);
-  const [jobViewMode, setJobViewMode] = useState<'all' | 'saved'>('all');
-  const [savedJobIds, setSavedJobIds] = useState<string[]>(() =>
-    loadSavedJobIds()
+  const [jobViewMode, setJobViewMode] = useState<'all' | 'saved' | 'tracker'>(
+    'all'
   );
-  const [postedJobs, setPostedJobs] = useState<JobListing[]>(() =>
-    readJson<JobListing[]>(STORAGE_KEYS.POSTED_JOBS, [])
-  );
-  const [jobNotes, setJobNotes] = useState<Record<string, string>>(() =>
-    loadJobNotes()
-  );
+  const [savedJobIds, setSavedJobIds] = useState<string[]>(() => {
+    const loaded = loadSavedJobIds();
+    return Array.isArray(loaded) ? loaded : [];
+  });
+  const [trackedJobs, setTrackedJobs] = useState<TrackedJobEntry[]>(() => {
+    const loaded = loadTrackedJobs();
+    return Array.isArray(loaded) ? loaded : [];
+  });
+  const [postedJobs, setPostedJobs] = useState<JobListing[]>(() => {
+    const loaded = readJson<JobListing[]>(STORAGE_KEYS.POSTED_JOBS, []);
+    return Array.isArray(loaded) ? loaded : [];
+  });
+  const [jobNotes, setJobNotes] = useState<Record<string, string>>(() => {
+    const loaded = loadJobNotes();
+    return loaded && typeof loaded === 'object' && !Array.isArray(loaded)
+      ? loaded
+      : {};
+  });
   const [isPostJobOpen, setIsPostJobOpen] = useState(false);
   const [postJobInitialTier, setPostJobInitialTier] =
     useState<PostJobTier>('featured');
   const [spotlightConfig, setSpotlightConfig] =
-    useState<SpotlightVideoConfig | null>(() =>
-      readJson<SpotlightVideoConfig | null>(STORAGE_KEYS.SPOTLIGHT_VIDEO, null)
-    );
+    useState<SpotlightVideoConfig | null>(() => {
+      const loaded = readJson<SpotlightVideoConfig | null>(
+        STORAGE_KEYS.SPOTLIGHT_VIDEO,
+        null
+      );
+      return loaded && typeof loaded === 'object' && !Array.isArray(loaded)
+        ? loaded
+        : null;
+    });
   const [careerPrepPayload, setCareerPrepPayload] =
     useState<CareerPrepPayload | null>(null);
   const [focusedPrep, setFocusedPrep] = useState<CareerPrepPayload | null>(null);
@@ -241,11 +296,43 @@ export default function App() {
     id: string;
     nonce: number;
   } | null>(null);
+  const [academyTrackTrigger, setAcademyTrackTrigger] = useState<{
+    trackId: CurriculumTrackId;
+    nonce: number;
+  } | null>(null);
+  const [productivityToolTrigger, setProductivityToolTrigger] = useState<{
+    tool: ProductivityToolId;
+    nonce: number;
+  } | null>(null);
+  const [aiModeTrigger, setAiModeTrigger] = useState<{
+    mode: AIAssistantViewMode;
+    nonce: number;
+  } | null>(null);
   const [briefingTrigger, setBriefingTrigger] = useState<{
     id: string;
     nonce: number;
   } | null>(null);
-  const [legalModal, setLegalModal] = useState<LegalModalType>(null);
+  const [healthToolTrigger, setHealthToolTrigger] = useState<{
+    tool: HealthToolId;
+    nonce: number;
+  } | null>(null);
+  const [financeLegalToolTrigger, setFinanceLegalToolTrigger] = useState<{
+    tool: LegalToolId;
+    nonce: number;
+  } | null>(null);
+  const [devToolsTrigger, setDevToolsTrigger] =
+    useState<DevToolsExternalTrigger | null>(null);
+  const [jobsSearchTrigger, setJobsSearchTrigger] =
+    useState<JobsSearchTriggerPayload | null>(null);
+  const [legalModal, setLegalModal] = useState<LegalModalType>(() => {
+    if (typeof window !== 'undefined') {
+      const m = new URLSearchParams(window.location.search).get('modal');
+      if (m === 'about' || m === 'contact' || m === 'privacy' || m === 'terms') {
+        return m;
+      }
+    }
+    return null;
+  });
 
   // Synchronize document title, meta descriptions, and clean canonical links per active suite
   useEffect(() => {
@@ -310,7 +397,7 @@ export default function App() {
     window.addEventListener('popstate', handleRouteChange);
     window.addEventListener('hashchange', handleRouteChange);
 
-    // Initial check: if user visited with a legacy hash, normalize URL to clean path without reloading
+    // Initial check: normalize legacy hashes and case-variant /health-Weather paths cleanly
     if (typeof window !== 'undefined') {
       const path = window.location.pathname.replace(/^\/+/, '');
       const hash = window.location.hash.replace(/^#\/?/, '');
@@ -323,6 +410,8 @@ export default function App() {
         } else {
           window.history.replaceState(null, '', `/${routeInfo.tab}`);
         }
+      } else if (path.toLowerCase() === 'health-weather' && path !== 'health-weather') {
+        window.history.replaceState(null, '', '/health-weather');
       }
     }
 
@@ -353,10 +442,11 @@ export default function App() {
 
   const handleToggleSaveJob = (jobId: string) => {
     setSavedJobIds((prev) => {
-      const exists = prev.includes(jobId);
+      const safePrev = Array.isArray(prev) ? prev : [];
+      const exists = safePrev.includes(jobId);
       const next = exists
-        ? prev.filter((id) => id !== jobId)
-        : [jobId, ...prev];
+        ? safePrev.filter((id) => id !== jobId)
+        : [jobId, ...safePrev];
       saveSavedJobIds(next);
       return next;
     });
@@ -367,9 +457,96 @@ export default function App() {
     setJobNotes(updated);
   };
 
+  const updateTrackedJobsPipeline = (
+    updater: (prev: TrackedJobEntry[]) => TrackedJobEntry[]
+  ) => {
+    setTrackedJobs((prev) => {
+      const safePrev = Array.isArray(prev) ? prev : [];
+      const next = updater(safePrev);
+      const safeNext = Array.isArray(next) ? next : safePrev;
+      saveTrackedJobs(safeNext);
+      return safeNext;
+    });
+  };
+
+  const handleTrackJob = (job: JobListing) => {
+    const nowIso = new Date().toISOString();
+    updateTrackedJobsPipeline((prev) => {
+      if (prev.some((entry) => entry.jobId === job.id)) return prev;
+      const newEntry: TrackedJobEntry = {
+        jobId: job.id,
+        title: job.title,
+        company: job.company,
+        payRange: job.payRange,
+        location: job.location,
+        category: job.category,
+        applyUrl: job.applyUrl,
+        status: 'Saved',
+        followUpDate: '',
+        notes: jobNotes[job.id] || '',
+        trackedAt: nowIso,
+        updatedAt: nowIso,
+      };
+      return [newEntry, ...prev];
+    });
+  };
+
+  const handleAddCustomTrackedJob = (
+    entry: Omit<TrackedJobEntry, 'trackedAt' | 'updatedAt'>
+  ) => {
+    const nowIso = new Date().toISOString();
+    updateTrackedJobsPipeline((prev) => [
+      {
+        ...entry,
+        trackedAt: nowIso,
+        updatedAt: nowIso,
+      },
+      ...prev,
+    ]);
+  };
+
+  const handleUpdateTrackedStatus = (
+    jobId: string,
+    status: ApplicationStatus
+  ) => {
+    const nowIso = new Date().toISOString();
+    updateTrackedJobsPipeline((prev) =>
+      prev.map((entry) =>
+        entry.jobId === jobId ? { ...entry, status, updatedAt: nowIso } : entry
+      )
+    );
+  };
+
+  const handleUpdateTrackedFollowUp = (jobId: string, followUpDate: string) => {
+    const nowIso = new Date().toISOString();
+    updateTrackedJobsPipeline((prev) =>
+      prev.map((entry) =>
+        entry.jobId === jobId
+          ? { ...entry, followUpDate, updatedAt: nowIso }
+          : entry
+      )
+    );
+  };
+
+  const handleUpdateTrackedNote = (jobId: string, notes: string) => {
+    const nowIso = new Date().toISOString();
+    updateTrackedJobsPipeline((prev) =>
+      prev.map((entry) =>
+        entry.jobId === jobId ? { ...entry, notes, updatedAt: nowIso } : entry
+      )
+    );
+  };
+
+  const handleRemoveTrackedJob = (jobId: string) => {
+    updateTrackedJobsPipeline((prev) =>
+      prev.filter((entry) => entry.jobId !== jobId)
+    );
+  };
+
   const handlePublishJob = (newJob: JobListing) => {
     setPostedJobs((prev) => {
-      const next = [newJob, ...prev];
+      const safePrev = Array.isArray(prev) ? prev : [];
+      const next = [newJob, ...safePrev];
       writeJson(STORAGE_KEYS.POSTED_JOBS, next);
       return next;
     });
@@ -454,6 +631,50 @@ export default function App() {
     handleOpenFocusedPrep(payload);
   };
 
+  const handleOpenPrepKitByTrackedJob = (entry: TrackedJobEntry) => {
+    const safePosted = Array.isArray(postedJobs) ? postedJobs : [];
+    const safeRemote = Array.isArray(REMOTE_JOBS) ? REMOTE_JOBS : [];
+    const matched = [...safePosted, ...safeRemote].find(
+      (job) => job.id === entry.jobId
+    );
+    if (matched) {
+      handleOpenJobPrepKit(matched);
+      return;
+    }
+    const syntheticJob: JobListing = {
+      id: entry.jobId,
+      title: entry.title,
+      company: entry.company,
+      category: 'AI Evaluation',
+      payRange: entry.payRange,
+      location: entry.location,
+      type: 'Contract',
+      source: 'Tracked Pipeline',
+      postedAt: String(entry.trackedAt || '').slice(0, 10) || 'Today',
+      applyUrl: entry.applyUrl || 'https://planetaihub.com',
+      companyDomain: 'planetaihub.com',
+      region: 'Worldwide',
+      payMinUsd: 0,
+      payMaxUsd: 0,
+      summary: `Tailored application prep kit for ${entry.title} at ${entry.company}.`,
+      stack: ['Remote AI', 'Evaluation', 'Structured Rubrics'],
+      responsibilities: [
+        `Deliver high-precision remote work for ${entry.company}.`,
+      ],
+      requirements: [
+        'Strong written communication and reliable async execution.',
+      ],
+      timezoneNote: entry.location || 'Remote',
+      prepVideo: resolvePrepVideoForJob({
+        title: entry.title,
+        category: 'AI Evaluation',
+        minHourlyUsd: 0,
+        maxHourlyUsd: 0,
+      }),
+    };
+    handleOpenJobPrepKit(syntheticJob);
+  };
+
   const handleOpenVideoAcademy = (sessionId?: string) => {
     if (sessionId) {
       setAcademySessionTrigger({ id: sessionId, nonce: Date.now() });
@@ -461,6 +682,18 @@ export default function App() {
     setActiveTab('video-academy');
     if (typeof window !== 'undefined') {
       window.history.pushState(null, '', '/video-academy');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  };
+
+  const handleOpenAcademyTrack = (trackId: CurriculumTrackId) => {
+    if (focusedPrep) {
+      setFocusedPrep(null);
+    }
+    setAcademyTrackTrigger({ trackId, nonce: Date.now() });
+    setActiveTab('va-academy');
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', '/va-academy');
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
   };
@@ -491,30 +724,253 @@ export default function App() {
     }
   };
 
+  const handleOpenShiftTimer = (
+    targetTab: 'productivity' | 'live-earning' = 'productivity'
+  ) => {
+    if (focusedPrep) {
+      setFocusedPrep(null);
+    }
+    if (targetTab === 'live-earning') {
+      setActiveTab('live-earning');
+      if (typeof window !== 'undefined') {
+        window.history.pushState(null, '', '/live-earning');
+      }
+      window.setTimeout(() => scrollToElement('shift-earnings-timer', 80), 80);
+      return;
+    }
+    setProductivityToolTrigger({ tool: 'pomodoro', nonce: Date.now() });
+    setActiveTab('productivity');
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', '/productivity');
+    }
+    window.setTimeout(() => scrollToElement('shift-earnings-timer', 80), 80);
+  };
+
+  const handleOpenApplicationTracker = () => {
+    if (focusedPrep) {
+      setFocusedPrep(null);
+    }
+    handleOpenCareerStudioTool('tracker');
+  };
+
+  const handleOpenPromptVault = () => {
+    if (focusedPrep) {
+      setFocusedPrep(null);
+    }
+    setAiModeTrigger({ mode: 'vault', nonce: Date.now() });
+    setActiveTab('ai-assistants');
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', '/ai-assistants');
+    }
+    window.setTimeout(() => scrollToElement('prompt-snippet-vault', 80), 80);
+  };
+
+  const handleOpenHealthBreakTimer = () => {
+    if (focusedPrep) {
+      setFocusedPrep(null);
+    }
+    setHealthToolTrigger({ tool: 'break-timer', nonce: Date.now() });
+    setActiveTab('health-weather');
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', '/health-weather');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  };
+
+  const handleOpenFinanceTaxInvoice = () => {
+    if (focusedPrep) {
+      setFocusedPrep(null);
+    }
+    setFinanceLegalToolTrigger({ tool: 'invoice-tax', nonce: Date.now() });
+    setActiveTab('finance-docs');
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', '/finance-docs');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  };
+
+  const handleOpenMicro1Jobs = () => {
+    if (focusedPrep) {
+      setFocusedPrep(null);
+    }
+    setJobViewMode('all');
+    setJobsSearchTrigger({ query: 'micro1', nonce: Date.now() });
+    setActiveTab('jobs');
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', '/jobs');
+    }
+    window.setTimeout(() => scrollToElement('jobs-directory-list', 80), 120);
+  };
+
+  const handleBrowseStarterRoles = () => {
+    if (focusedPrep) {
+      setFocusedPrep(null);
+    }
+    setJobViewMode('all');
+    setJobsSearchTrigger({
+      tierFilter: 'starter',
+      noExperienceOnly: true,
+      nonce: Date.now(),
+    });
+    setActiveTab('jobs');
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', '/jobs');
+    }
+    window.setTimeout(() => scrollToElement('jobs-directory-list', 80), 120);
+  };
+
+  const handleBrowseTier1Roles = () => {
+    if (focusedPrep) {
+      setFocusedPrep(null);
+    }
+    setJobViewMode('all');
+    setJobsSearchTrigger({
+      tier1UsCaUkOnly: true,
+      nonce: Date.now(),
+    });
+    setActiveTab('jobs');
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', '/jobs');
+    }
+    window.setTimeout(() => scrollToElement('jobs-directory-list', 80), 120);
+  };
+
+  const handleOpenFinanceDocs = () => {
+    if (focusedPrep) {
+      setFocusedPrep(null);
+    }
+    setActiveTab('finance-docs');
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', '/finance-docs');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  };
+
+  const handleOpenWorkspaceStudio = () => {
+    if (focusedPrep) {
+      setFocusedPrep(null);
+    }
+    setActiveTab('workspace-studio');
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', '/workspace-studio');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  };
+
+  const handleOpenWorkspaceWarmUp = () => {
+    if (focusedPrep) {
+      setFocusedPrep(null);
+    }
+    setActiveTab('workspace-studio');
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', '/workspace-studio');
+    }
+    window.setTimeout(() => scrollToElement('daily-ai-evaluator-warmup', 80), 80);
+  };
+
+  const handleOpenTopTier1Drops = () => {
+    if (focusedPrep) {
+      setFocusedPrep(null);
+    }
+    setJobViewMode('all');
+    setActiveTab('jobs');
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', '/jobs');
+    }
+    window.setTimeout(() => scrollToElement('top-tier1-drops', 80), 80);
+  };
+
+  const handleOpenTeamClocks = (
+    targetTab: 'productivity' | 'live-earning' = 'productivity'
+  ) => {
+    if (focusedPrep) {
+      setFocusedPrep(null);
+    }
+    setActiveTab(targetTab);
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', `/${targetTab}`);
+    }
+    window.setTimeout(() => scrollToElement('tier1-team-clocks', 80), 80);
+  };
+
+  const handleOpenVaAcademy = () => {
+    if (focusedPrep) {
+      setFocusedPrep(null);
+    }
+    setActiveTab('va-academy');
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', '/va-academy');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  };
+
+  const handleOpenDevToolsCompliance = (
+    complianceTool: ComplianceGeneratorId = 'ads-txt'
+  ) => {
+    if (focusedPrep) {
+      setFocusedPrep(null);
+    }
+    setDevToolsTrigger({
+      tool: 'compliance',
+      complianceTool,
+      nonce: Date.now(),
+    });
+    setActiveTab('dev-tools');
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', '/dev-tools');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   const renderDedicatedSuiteContent = () => {
     switch (activeTab) {
-      case 'workspace-studio':
-        return <WorkspaceStudioTab />;
       case 'career-studio':
         return (
           <CareerStudioTab
             prepPayload={careerPrepPayload}
             onLoadPrepPayload={handleLoadCareerPrep}
             onClearPrepPayload={() => setCareerPrepPayload(null)}
+            trackedJobs={trackedJobs}
+            onUpdateTrackedStatus={handleUpdateTrackedStatus}
+            onUpdateTrackedFollowUp={handleUpdateTrackedFollowUp}
+            onUpdateTrackedNote={handleUpdateTrackedNote}
+            onRemoveTrackedJob={handleRemoveTrackedJob}
+            onAddCustomTrackedJob={handleAddCustomTrackedJob}
+            onOpenPrepKitByTrackedJob={handleOpenPrepKitByTrackedJob}
+            onBrowseJobs={() => {
+              setJobViewMode('all');
+              handleSelectTab('jobs');
+            }}
           />
         );
       case 'ai-assistants':
-        return <AIAssistantsTab />;
+        return <AIAssistantsTab externalModeTrigger={aiModeTrigger} />;
       case 'dev-tools':
-        return <DevToolsTab />;
+        return <DevToolsTab externalToolTrigger={devToolsTrigger} />;
       case 'finance-docs':
-        return <FinanceDocsTab />;
+        return (
+          <FinanceDocsTab
+            externalLegalToolTrigger={financeLegalToolTrigger}
+            onExploreMicro1={handleOpenMicro1Jobs}
+          />
+        );
       case 'productivity':
-        return <ProductivityTab />;
+        return (
+          <ProductivityTab externalToolTrigger={productivityToolTrigger} />
+        );
       case 'health-weather':
-        return <HealthWeatherTab />;
+        return (
+          <HealthWeatherTab
+            externalToolTrigger={healthToolTrigger}
+            onNavigateRoutineTab={(tab) => handleSelectTab(tab)}
+          />
+        );
       case 'live-earning':
-        return <LiveEarningTab />;
+        return (
+          <LiveEarningTab
+            onNavigateRoutineTab={(tab) => handleSelectTab(tab)}
+          />
+        );
       case 'video-academy':
         return (
           <VideoAcademyTab
@@ -524,19 +980,29 @@ export default function App() {
           />
         );
       case 'va-academy':
-        return <VaAcademyTab />;
+        return <VaAcademyTab externalTrackTrigger={academyTrackTrigger} />;
       case 'security-vault':
         return <SecurityVaultTab />;
+      case 'workspace-studio':
+        return <WorkspaceStudioTab />;
       case 'editorial-briefings':
         return (
-          <div className="space-y-8">
-            <EditorialBriefings
-              externalBriefingTrigger={briefingTrigger}
-              onOpenVideoAcademy={handleOpenVideoAcademy}
-              onOpenCareerStudio={handleOpenCareerStudioTool}
-            />
-            <AdBanner variant="light" />
-          </div>
+          <EditorialBriefings
+            externalBriefingTrigger={briefingTrigger}
+            onOpenVideoAcademy={handleOpenVideoAcademy}
+            onOpenCareerStudio={handleOpenCareerStudioTool}
+            onOpenPromptVault={handleOpenPromptVault}
+            onOpenJobs={() => {
+              setJobViewMode('all');
+              handleSelectTab('jobs');
+            }}
+            onOpenJobsMicro1={handleOpenMicro1Jobs}
+            onOpenFinanceDocs={handleOpenFinanceDocs}
+            onOpenWorkspaceStudio={handleOpenWorkspaceStudio}
+            onOpenVaAcademy={handleOpenVaAcademy}
+            onNavigateRoutineTab={(tab) => handleSelectTab(tab)}
+            socialLinks={SOCIAL_LINKS}
+          />
         );
       default:
         return null;
@@ -575,68 +1041,86 @@ export default function App() {
       onClick: () => handleSelectTab('video-academy'),
     },
     {
-      title: '18 Editorial AI Briefings',
+      title: '21 Editorial AI Briefings',
       description:
-        'Field notes on evaluation rubrics, studio voice acoustics, async workflows, and global USD contractor compensation.',
+        'Field notes on evaluation rubrics, studio voice acoustics, async workflows, and US, UK & Canada remote contractor compensation.',
       ctaLabel: 'Read Briefings',
       icon: BookOpen,
       onClick: handleScrollToBriefings,
     },
   ];
 
-  // Full-Page Company/Role 1-Click Focused Kit View
-  if (focusedPrep) {
+  const handleZaragosaNavigateTab = (tab: TabId) => {
+    if (focusedPrep) {
+      setFocusedPrep(null);
+    }
+    if (tab === 'editorial-briefings') {
+      handleScrollToBriefings();
+      return;
+    }
+    handleSelectTab(tab);
+  };
+
+  const handleZaragosaOpenPostJob = (tier: PostJobTier = 'featured') => {
+    if (focusedPrep) {
+      setFocusedPrep(null);
+    }
+    handleOpenPostJob(tier);
+  };
+
+  const renderCurrentView = () => {
+    // Full-Page Company/Role 1-Click Focused Kit View
+    if (focusedPrep) {
+      return (
+        <>
+          <OfflineIndicator />
+          <FocusedPrepWorkspace
+            prepPayload={focusedPrep}
+            onBackToHub={() => setFocusedPrep(null)}
+          />
+          <ShareToast />
+        </>
+      );
+    }
+
+    // Dedicated 1-Click Breathing Pages for All Non-Job Suites
+    if (activeTab !== 'jobs') {
+      return (
+        <>
+          <OfflineIndicator />
+          <DedicatedSuitePage
+            activeTab={activeTab}
+            onBackToHub={handleBackToHub}
+            onSelectTab={(tab) => handleSelectTab(tab)}
+            onScrollToBriefings={handleScrollToBriefings}
+            onOpenPostJob={() => handleOpenPostJob('featured')}
+            legalModal={legalModal}
+            onChangeLegalModal={setLegalModal}
+            socialLinks={SOCIAL_LINKS}
+          >
+            {renderDedicatedSuiteContent()}
+          </DedicatedSuitePage>
+
+          <PostJobModal
+            isOpen={isPostJobOpen}
+            initialTier={postJobInitialTier}
+            onClose={() => setIsPostJobOpen(false)}
+            onPublishJob={handlePublishJob}
+            onSubmitVideoSpotlight={handleSaveSpotlightVideo}
+          />
+
+          <ShareToast />
+        </>
+      );
+    }
+
+    // Primary Hub Homepage & Spacious Remote Job Board
     return (
-      <>
-        <OfflineIndicator />
-        <FocusedPrepWorkspace
-          prepPayload={focusedPrep}
-          onBackToHub={() => setFocusedPrep(null)}
-        />
-        <ShareToast />
-      </>
-    );
-  }
-
-  // Dedicated 1-Click Breathing Pages for All Non-Job Suites
-  if (activeTab !== 'jobs') {
-    return (
-      <>
-        <OfflineIndicator />
-        <DedicatedSuitePage
-          activeTab={activeTab}
-          onBackToHub={handleBackToHub}
-          onSelectTab={(tab) => handleSelectTab(tab)}
-          onScrollToBriefings={handleScrollToBriefings}
-          onOpenPostJob={() => handleOpenPostJob('featured')}
-          legalModal={legalModal}
-          onChangeLegalModal={setLegalModal}
-        >
-          {renderDedicatedSuiteContent()}
-        </DedicatedSuitePage>
-
-        <PostJobModal
-          isOpen={isPostJobOpen}
-          initialTier={postJobInitialTier}
-          onClose={() => setIsPostJobOpen(false)}
-          onPublishJob={handlePublishJob}
-          onSubmitVideoSpotlight={handleSaveSpotlightVideo}
-        />
-
-        <InstallAppModal />
-
-        <ShareToast />
-      </>
-    );
-  }
-
-  // Primary Hub Homepage & Spacious Remote Job Board
-  return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-white text-slate-900">
+      <div className="min-h-screen w-full max-w-full overflow-x-clip bg-white text-slate-900">
       <Navigation
         activeTab={activeTab}
         onSelectTab={(tab) => handleSelectTab(tab)}
-        savedCount={savedJobIds.length}
+        savedCount={(Array.isArray(savedJobIds) ? savedJobIds : []).length}
         onOpenSavedJobs={handleOpenSavedJobs}
         onScrollToWorkspace={handleScrollToWorkspace}
         onScrollToBriefings={handleScrollToBriefings}
@@ -688,7 +1172,7 @@ export default function App() {
               aria-label="Dedicated workspace suites"
               className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"
             >
-              {TABS.map((tab) => {
+              {(Array.isArray(TABS) ? TABS : []).map((tab) => {
                 const Icon = tab.icon;
                 const isActive = activeTab === tab.id;
                 return (
@@ -704,12 +1188,14 @@ export default function App() {
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <span className="truncate">{tab.desktopLabel}</span>
+                    <span className="leading-snug">{tab.desktopLabel}</span>
                   </button>
                 );
               })}
             </div>
           </div>
+
+          <HilltopBanner />
 
           <div className="no-print">
             <PWAInstallBanner />
@@ -719,14 +1205,33 @@ export default function App() {
             savedJobIds={savedJobIds}
             postedJobs={postedJobs}
             jobNotes={jobNotes}
+            trackedJobs={trackedJobs}
             spotlightConfig={spotlightConfig}
             viewMode={jobViewMode}
             onChangeViewMode={setJobViewMode}
             onToggleSave={handleToggleSaveJob}
             onUpdateJobNote={handleUpdateJobNote}
+            onTrackJob={handleTrackJob}
+            onUpdateTrackedStatus={handleUpdateTrackedStatus}
+            onUpdateTrackedFollowUp={handleUpdateTrackedFollowUp}
+            onUpdateTrackedNote={handleUpdateTrackedNote}
+            onRemoveTrackedJob={handleRemoveTrackedJob}
+            onAddCustomTrackedJob={handleAddCustomTrackedJob}
+            onOpenPrepKitByTrackedJob={handleOpenPrepKitByTrackedJob}
             onOpenPostJob={handleOpenPostJob}
             onOpenPrepKit={handleOpenJobPrepKit}
+            externalSearchTrigger={jobsSearchTrigger}
           />
+        </section>
+
+        {/* MID-PAGE PARTNER 300x250 DISPLAY BANNER */}
+        <section
+          aria-label="Advertisement"
+          className="no-print border-t border-slate-200 bg-[#F8FAFC] py-6"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <HilltopBanner scriptSrc="//massivesalad.com/b.XBVlsKdaGvlA0oYMWGcR/ye/mo9PuPZ_U/l/kQPuTAcS2UO/DOEr4/OWD/E/tmNKzyYe4GMaTegB4fNTQK" />
+          </div>
         </section>
 
         {/* 3. 4-COLUMN PLATFORM CAPABILITY GRID (Clean White Canvas) */}
@@ -828,17 +1333,17 @@ export default function App() {
           </div>
         </section>
 
-        {/* 5. LIGHT-SLATE PUBLISHER SPONSORSHIP / AD UNIT */}
+        {/* TOOLS & SUITES PARTNER 300x250 DISPLAY BANNER */}
         <section
-          aria-label="Sponsored placement"
-          className="no-print bg-[#F8FAFC] py-8"
+          aria-label="Advertisement"
+          className="no-print border-t border-slate-200 bg-[#F8FAFC] py-6"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <AdBanner variant="light" />
+            <HilltopBanner scriptSrc="//massivesalad.com/bLXjVLsFd.GklS0kYlWVc-/zeUm/9muaZXU_lkkfPuTbcy2eO/D/EL5VMnDTURthN/z/Ym4UMITykNwIO/QB" />
           </div>
         </section>
 
-        {/* 6. COMPACT PLATFORM EDITORIAL OVERVIEW (SEO & AdSense Publisher Context) */}
+        {/* 5. COMPACT PLATFORM EDITORIAL OVERVIEW (SEO & AdSense Publisher Context) */}
         <section
           aria-labelledby="platform-editorial-overview-heading"
           className="no-print border-t border-slate-200 bg-white py-10 sm:py-12"
@@ -852,7 +1357,7 @@ export default function App() {
                 PlanetAI Hub — Remote AI Jobs &amp; Utility Platform
               </h2>
               <p className="text-sm leading-relaxed text-slate-600">
-                PlanetAI Hub is the premier editorial directory for remote artificial intelligence, RLHF, prompt engineering, voice AI, and software engineering roles with transparent USD pay. We also feature 18 long-form editorial briefings and professional offline-ready career, finance, and productivity utilities.
+                PlanetAI Hub is the premier editorial directory for remote artificial intelligence, RLHF, prompt engineering, voice AI, and software engineering roles with transparent USD pay. We also feature 21 long-form editorial briefings and professional offline-ready career, finance, and productivity utilities.
               </p>
             </div>
 
@@ -871,7 +1376,7 @@ export default function App() {
                   Editorial Briefings &amp; Intelligence
                 </h3>
                 <p className="text-sm leading-relaxed text-slate-600">
-                  Read our 18 in-depth editorial briefings covering AI model evaluations, RLHF career paths, voice synthesis benchmarks, and asynchronous remote team workflows.
+                  Read our 21 in-depth editorial briefings covering AI model evaluations, RLHF career paths, voice synthesis benchmarks, and US, Canada &amp; UK contractor tax guides.
                 </p>
               </div>
 
@@ -886,15 +1391,17 @@ export default function App() {
             </div>
           </div>
         </section>
+
       </main>
 
-      {/* 6. CORPORATE LIGHT-SLATE FOOTER */}
+      {/* 7. CORPORATE LIGHT-SLATE FOOTER */}
       <Footer
         onSelectTab={(tab) => handleSelectTab(tab)}
         onScrollToBriefings={handleScrollToBriefings}
         onOpenPostJob={() => handleOpenPostJob('featured')}
         legalModal={legalModal}
         onChangeLegalModal={setLegalModal}
+        socialLinks={SOCIAL_LINKS}
       />
 
       <PostJobModal
@@ -905,9 +1412,35 @@ export default function App() {
         onSubmitVideoSpotlight={handleSaveSpotlightVideo}
       />
 
-      <InstallAppModal />
-
       <ShareToast />
     </div>
+    );
+  };
+
+  return (
+    <>
+      <div className="min-h-screen w-full bg-slate-50 pb-24">
+        {renderCurrentView()}
+      </div>
+      <ReminderToastHost />
+      <InstallAppModal />
+      <ZaragosaCopilot
+        activeTab={activeTab}
+        onNavigateTab={handleZaragosaNavigateTab}
+        onOpenPostJob={handleZaragosaOpenPostJob}
+        onOpenAcademyTrack={handleOpenAcademyTrack}
+        onOpenShiftTimer={handleOpenShiftTimer}
+        onOpenApplicationTracker={handleOpenApplicationTracker}
+        onOpenPromptVault={handleOpenPromptVault}
+        onOpenHealthBreakTimer={handleOpenHealthBreakTimer}
+        onOpenFinanceTaxInvoice={handleOpenFinanceTaxInvoice}
+        onBrowseStarterRoles={handleBrowseStarterRoles}
+        onBrowseTier1Roles={handleBrowseTier1Roles}
+        onOpenWorkspaceWarmUp={handleOpenWorkspaceWarmUp}
+        onOpenTopTier1Drops={handleOpenTopTier1Drops}
+        onOpenTeamClocks={handleOpenTeamClocks}
+        onOpenDevToolsCompliance={handleOpenDevToolsCompliance}
+      />
+    </>
   );
 }
