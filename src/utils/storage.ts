@@ -39,7 +39,16 @@ export function readJson<T>(key: string, fallback: T): T {
   try {
     const raw = window.localStorage.getItem(key);
     if (!raw) return fallback;
-    return JSON.parse(raw) as T;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(fallback)) {
+      return (Array.isArray(parsed) ? parsed : fallback) as T;
+    }
+    if (fallback !== null && typeof fallback === 'object') {
+      return (parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed)
+        ? parsed
+        : fallback) as T;
+    }
+    return (parsed ?? fallback) as T;
   } catch {
     return fallback;
   }
@@ -55,15 +64,19 @@ export function writeJson<T>(key: string, value: T): void {
 }
 
 export function loadSavedJobIds(): string[] {
-  return readJson<string[]>(KEYS.SAVED_JOBS, []);
+  const parsed = readJson<string[]>(KEYS.SAVED_JOBS, []);
+  return Array.isArray(parsed) ? parsed : [];
 }
 
 export function saveSavedJobIds(ids: string[]): void {
-  writeJson(KEYS.SAVED_JOBS, ids);
+  writeJson(KEYS.SAVED_JOBS, Array.isArray(ids) ? ids : []);
 }
 
 export function loadJobNotes(): Record<string, string> {
-  return readJson<Record<string, string>>(KEYS.JOB_NOTES, {});
+  const parsed = readJson<Record<string, string>>(KEYS.JOB_NOTES, {});
+  return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+    ? parsed
+    : {};
 }
 
 export function saveJobNote(jobId: string, note: string): Record<string, string> {
@@ -84,31 +97,34 @@ export function loadTrackedJobs(): TrackedJobEntry[] {
 }
 
 export function saveTrackedJobs(entries: TrackedJobEntry[]): void {
-  writeJson(KEYS.APPLICATION_PIPELINE, entries);
+  writeJson(KEYS.APPLICATION_PIPELINE, Array.isArray(entries) ? entries : []);
 }
 
 export function loadUserNotes(): UserNote[] {
-  return readJson<UserNote[]>(KEYS.NOTES, []);
+  const parsed = readJson<UserNote[]>(KEYS.NOTES, []);
+  return Array.isArray(parsed) ? parsed : [];
 }
 
 export function saveUserNotes(notes: UserNote[]): void {
-  writeJson(KEYS.NOTES, notes);
+  writeJson(KEYS.NOTES, Array.isArray(notes) ? notes : []);
 }
 
 export function loadExpenses(): ExpenseEntry[] {
-  return readJson<ExpenseEntry[]>(KEYS.EXPENSES, []);
+  const parsed = readJson<ExpenseEntry[]>(KEYS.EXPENSES, []);
+  return Array.isArray(parsed) ? parsed : [];
 }
 
 export function saveExpenses(expenses: ExpenseEntry[]): void {
-  writeJson(KEYS.EXPENSES, expenses);
+  writeJson(KEYS.EXPENSES, Array.isArray(expenses) ? expenses : []);
 }
 
 export function loadVitals(): VitalEntry[] {
-  return readJson<VitalEntry[]>(KEYS.VITALS, []);
+  const parsed = readJson<VitalEntry[]>(KEYS.VITALS, []);
+  return Array.isArray(parsed) ? parsed : [];
 }
 
 export function saveVitals(vitals: VitalEntry[]): void {
-  writeJson(KEYS.VITALS, vitals);
+  writeJson(KEYS.VITALS, Array.isArray(vitals) ? vitals : []);
 }
 
 export function isPWABannerDismissed(): boolean {
