@@ -360,6 +360,10 @@ export const SecurityVaultTab: React.FC = () => {
         })}
       </div>
 
+      {!isFullScreen && (
+        <HilltopBanner scriptSrc="//massivesalad.com/bLXjVLsFd.GklS0kYlWVc-/zeUm/9muaZXU_lkkfPuTbcy2eO/D/EL5VMnDTURthN/z/Ym4UMITykNwIO/QB" />
+      )}
+
       {/* Tool 1: Password & Diceware Passphrase Studio */}
       {activeTool === 'password' && (
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
@@ -779,9 +783,6 @@ export const SecurityVaultTab: React.FC = () => {
             </p>
           </div>
         </div>
-      )}
-      {!isFullScreen && (
-        <HilltopBanner scriptSrc="//massivesalad.com/bLXjVLsFd.GklS0kYlWVc-/zeUm/9muaZXU_lkkfPuTbcy2eO/D/EL5VMnDTURthN/z/Ym4UMITykNwIO/QB" />
       )}
     </section>
   );
