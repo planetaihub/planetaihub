@@ -19,25 +19,28 @@ export const HilltopBanner: React.FC<HilltopBannerProps> = ({
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container || injectedSrcRef.current === scriptSrc) return;
+    const normalizedSrc = scriptSrc.startsWith('//')
+      ? `https:${scriptSrc}`
+      : scriptSrc;
+    if (!container || injectedSrcRef.current === normalizedSrc) return;
     const alreadyInjected = Array.from(
       container.querySelectorAll('script[data-hilltop-src]')
-    ).some((el) => el.getAttribute('data-hilltop-src') === scriptSrc);
+    ).some((el) => el.getAttribute('data-hilltop-src') === normalizedSrc);
     if (alreadyInjected) {
-      injectedSrcRef.current = scriptSrc;
+      injectedSrcRef.current = normalizedSrc;
       return;
     }
 
     container.innerHTML = '';
-    injectedSrcRef.current = scriptSrc;
+    injectedSrcRef.current = normalizedSrc;
 
     const s = document.createElement('script') as HilltopScriptElement;
     s.settings = {};
-    s.src = scriptSrc;
+    s.src = normalizedSrc;
     s.async = true;
     s.referrerPolicy = 'no-referrer-when-downgrade';
     s.setAttribute('data-hilltop-banner', 'true');
-    s.setAttribute('data-hilltop-src', scriptSrc);
+    s.setAttribute('data-hilltop-src', normalizedSrc);
 
     container.appendChild(s);
   }, [scriptSrc]);
