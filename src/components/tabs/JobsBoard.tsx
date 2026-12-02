@@ -27,6 +27,7 @@ import { AdBanner } from '../AdBanner';
 import { ApplicationTrackerPanel } from '../ApplicationTrackerPanel';
 import { BrandTile, resolveBrandDomain, getCompanyMark, getCompanyTheme } from '../BrandAvatar';
 import { FeaturedVideoSpotlight } from '../FeaturedVideoSpotlight';
+import { HilltopBanner } from '../HilltopBanner';
 import { JobDetailModal } from '../JobDetailModal';
 import type { PostJobTier } from '../PostJobModal';
 import { getLocalDateKey } from '../DailyCheckInBar';
@@ -1577,9 +1578,12 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
                   })}
                 </div>
 
-                {/* Manual AdSense banner cleanly positioned strictly after card #9 when >= 9 jobs are shown */}
+                {/* Inline AdSense & HilltopAds banners cleanly positioned after card #9 when >= 9 jobs are shown */}
                 {sliceIdx === 0 && filteredJobs.length >= 6 && firstNineJobs.length >= 9 && (
-                  <AdBanner />
+                  <>
+                    <AdBanner />
+                    <HilltopBanner scriptSrc="//massivesalad.com/b.XTVlsKdaGvlA0oYMWGcR/ye/mo9PuPZ_U/l/kQPuTAcS2UO/DOEr4/OWD/E/tmNKzyYe4GMaTegB4fNTQK" />
+                  </>
                 )}
               </React.Fragment>
             );
@@ -1626,6 +1630,9 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
               </button>
             </nav>
           )}
+
+          {/* Inline HilltopAds banner near the bottom of the job list above the footer */}
+          <HilltopBanner />
         </div>
       )}
 
