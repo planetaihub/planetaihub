@@ -218,12 +218,14 @@ export const PromptSnippetVault: React.FC = () => {
   };
 
   const pinnedSet = useMemo(
-    () => new Set(vaultState.pinnedIds),
+    () => new Set(Array.isArray(vaultState.pinnedIds) ? vaultState.pinnedIds : []),
     [vaultState.pinnedIds]
   );
 
   const visibleItems = useMemo(() => {
-    const allItems = [...vaultState.customSnippets, ...BUILTIN_PROMPTS];
+    const safeCustom = Array.isArray(vaultState.customSnippets) ? vaultState.customSnippets : [];
+    const safeBuiltIn = Array.isArray(BUILTIN_PROMPTS) ? BUILTIN_PROMPTS : [];
+    const allItems = [...safeCustom, ...safeBuiltIn];
     const q = searchQuery.trim().toLowerCase();
 
     const filtered = allItems.filter((item) => {
@@ -238,7 +240,7 @@ export const PromptSnippetVault: React.FC = () => {
     });
 
     // Sort pinned items cleanly to the top while preserving relative order
-    return [...filtered].sort((a, b) => {
+    return [...(Array.isArray(filtered) ? filtered : [])].sort((a, b) => {
       const aPinned = pinnedSet.has(a.id) ? 1 : 0;
       const bPinned = pinnedSet.has(b.id) ? 1 : 0;
       return bPinned - aPinned;
