@@ -371,7 +371,8 @@ export function resolveCompanyKitProfile(
       `${contractType} · Async portfolio & structured role evaluation rubric`,
     rubricExpectations:
       matchedSeed?.rubricExpectations ||
-      (payload.jobMeta?.requirements.length
+      (Array.isArray(payload.jobMeta?.requirements) &&
+      payload.jobMeta.requirements.length > 0
         ? payload.jobMeta.requirements
         : bundle.requirements),
     video: selectVideoForProfile(
