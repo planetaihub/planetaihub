@@ -2194,7 +2194,17 @@ export const ZaragosaCopilot: React.FC<ZaragosaCopilotProps> = ({
 
           {/* Messages Body */}
           <div className="min-h-[88px] max-h-[150px] flex-1 space-y-3 overflow-y-auto bg-white px-3.5 pt-3.5 pb-3">
-            {messages.map((msg) => (
+            {(Array.isArray(messages) ? messages : []).map((msg) => {
+              const safeReminders = Array.isArray(activeReminders)
+                ? activeReminders
+                : [];
+              const msgChips =
+                Array.isArray(msg.suggestions) && msg.suggestions.length > 0
+                  ? msg.suggestions
+                  : msg.suggestion
+                  ? [msg.suggestion]
+                  : [];
+              return (
               <div
                 key={msg.id}
                 className={`flex flex-col ${
@@ -2216,9 +2226,9 @@ export const ZaragosaCopilot: React.FC<ZaragosaCopilotProps> = ({
                     <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-1.5">
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-800">
                         <Bell className="h-3 w-3 text-[#2563EB]" aria-hidden="true" />
-                        Active Reminders ({activeReminders.length})
+                        Active Reminders ({safeReminders.length})
                       </span>
-                      {activeReminders.length > 0 && (
+                      {safeReminders.length > 0 && (
                         <button
                           type="button"
                           onClick={() => {
@@ -2241,13 +2251,13 @@ export const ZaragosaCopilot: React.FC<ZaragosaCopilotProps> = ({
                       )}
                     </div>
 
-                    {activeReminders.length === 0 ? (
+                    {safeReminders.length === 0 ? (
                       <p className="text-[11px] text-slate-500">
                         No pending reminders scheduled.
                       </p>
                     ) : (
                       <ul className="space-y-1.5">
-                        {activeReminders.map((rem) => (
+                        {safeReminders.map((rem) => (
                           <li
                             key={rem.id}
                             className="flex items-center justify-between gap-2 rounded-lg border border-slate-100 bg-slate-50 px-2.5 py-1.5"
@@ -2276,19 +2286,9 @@ export const ZaragosaCopilot: React.FC<ZaragosaCopilotProps> = ({
                   </div>
                 )}
 
-                {(msg.suggestions?.length
-                  ? msg.suggestions
-                  : msg.suggestion
-                  ? [msg.suggestion]
-                  : []
-                ).length > 0 && (
+                {msgChips.length > 0 && (
                   <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                    {(msg.suggestions?.length
-                      ? msg.suggestions
-                      : msg.suggestion
-                      ? [msg.suggestion]
-                      : []
-                    ).map((chip, idx) => (
+                    {msgChips.map((chip, idx) => (
                       <button
                         key={`${msg.id}-chip-${idx}`}
                         type="button"
@@ -2301,7 +2301,8 @@ export const ZaragosaCopilot: React.FC<ZaragosaCopilotProps> = ({
                   </div>
                 )}
               </div>
-            ))}
+              );
+            })}
 
             {isThinking && (
               <div className="flex items-start">
