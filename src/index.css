@@ -249,3 +249,48 @@ div[data-zone="12395736"] {
     z-index: 30 !important;
   }
 }
+
+/* Mobile Zaragosa Copilot positioning & Monetag stacking order */
+@media (max-width: 768px) {
+  div:has(> button[aria-label="Open Zaragosa AI Site Copilot"]),
+  button[aria-label="Open Zaragosa AI Site Copilot"] {
+    position: fixed !important;
+    bottom: 16px !important;
+    right: 16px !important;
+    z-index: 999 !important;
+  }
+
+  aside[aria-label="Zaragosa AI Site Copilot"] {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: calc(100vh - 165px) !important;
+    margin: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    z-index: 999 !important;
+  }
+
+  div[id*="monetag"],
+  div[class*="monetag"],
+  iframe[src*="monetag"],
+  iframe[src*="nap5k"],
+  iframe[id*="pf-"],
+  div[id*="pf-"],
+  div[class*="pf-"],
+  body > div[id*="monetag"][style*="position: fixed"],
+  body > div[class*="monetag"][style*="position: fixed"],
+  body > div[style*="position: fixed"][style*="right"][style*="top"]:not(#root):not([id^="google_"]):not([id^="aswift_"]):not([class*="adsbygoogle"]),
+  body > iframe[style*="position: fixed"][style*="right"][style*="top"]:not([id^="google_"]):not([id^="aswift_"]):not([src*="googlesyndication"]):not([src*="doubleclick"]),
+  html > div[style*="position: fixed"][style*="right"][style*="top"]:not(body),
+  body > div[style*="position: fixed"][style*="top"]:not(#root):not([id^="google_"]):not([id^="aswift_"]):not([class*="adsbygoogle"]),
+  body > iframe[style*="position: fixed"][style*="top"]:not([id^="google_"]):not([id^="aswift_"]):not([src*="googlesyndication"]):not([src*="doubleclick"]),
+  html > div[style*="position: fixed"][style*="top"]:not(body),
+  div[data-zone="12395736"] {
+    z-index: 99999 !important;
+  }
+}
+
