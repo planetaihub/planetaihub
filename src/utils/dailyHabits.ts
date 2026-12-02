@@ -255,8 +255,10 @@ export function getTodaysTopTier1Drops(
   jobs: JobListing[],
   dateKey: string = getLocalDateKey()
 ): JobListing[] {
-  const eligible = jobs.filter((job) => {
-    const loc = `${job.location} ${job.region}`.toLowerCase();
+  const safeJobs = Array.isArray(jobs) ? jobs : [];
+  const eligible = safeJobs.filter((job) => {
+    if (!job || typeof job !== 'object') return false;
+    const loc = `${job.location || ''} ${job.region || ''}`.toLowerCase();
     const isTier1 =
       loc.includes('us, ca & uk') ||
       loc.includes('us & global') ||
@@ -268,7 +270,7 @@ export function getTodaysTopTier1Drops(
     return isTier1 && ceiling >= 35;
   });
 
-  const pool = eligible.length >= 3 ? eligible : jobs;
+  const pool = eligible.length >= 3 ? eligible : safeJobs;
   if (pool.length === 0) return [];
 
   const seed = getDateSeedNumber(dateKey);
