@@ -334,6 +334,145 @@ export default function App() {
     (document.body || document.head).appendChild(script);
   }, []);
 
+  // Keep dynamically styled Monetag In-Page Push containers anchored in the bottom-right corner
+  useEffect(() => {
+    if (typeof document === 'undefined' || typeof window === 'undefined') return;
+
+    const MONETAG_SELECTOR =
+      'iframe[src*="monetag"], iframe[src*="nap5k"], iframe[id*="pf-"], div[id*="pf-"], div[class*="pf-"], div[data-zone="12395736"]';
+
+    const isProtectedElement = (el: HTMLElement): boolean => {
+      const id = el.id || '';
+      if (
+        id === 'root' ||
+        id.startsWith('google_') ||
+        id.startsWith('aswift_') ||
+        id.startsWith('gpt_')
+      ) {
+        return true;
+      }
+      const cls = typeof el.className === 'string' ? el.className : '';
+      if (cls.includes('adsbygoogle')) {
+        return true;
+      }
+      if (el instanceof HTMLIFrameElement) {
+        const src = el.src || '';
+        if (
+          src.includes('googlesyndication') ||
+          src.includes('doubleclick') ||
+          src.includes('googleadservices') ||
+          src.includes('adtrafficquality') ||
+          src.includes('massivesalad')
+        ) {
+          return true;
+        }
+      }
+      if (el.closest('.adsbygoogle, [aria-label="Advertisement"]')) {
+        return true;
+      }
+      if (el.closest('#root') && !el.matches(MONETAG_SELECTOR)) {
+        return true;
+      }
+      return false;
+    };
+
+    const applyBottomRightPosition = (el: HTMLElement) => {
+      const targetStyles: Array<[string, string]> = [
+        ['top', 'auto'],
+        ['bottom', '20px'],
+        ['right', '16px'],
+        ['z-index', '40'],
+      ];
+      for (const [prop, val] of targetStyles) {
+        if (
+          el.style.getPropertyValue(prop) !== val ||
+          el.style.getPropertyPriority(prop) !== 'important'
+        ) {
+          el.style.setProperty(prop, val, 'important');
+        }
+      }
+    };
+
+    const inspectAndRepositionElement = (el: Element) => {
+      if (!(el instanceof HTMLElement)) return;
+      if (isProtectedElement(el)) return;
+
+      const isExplicitMonetag = el.matches(MONETAG_SELECTOR);
+      const computed = window.getComputedStyle(el);
+      if (computed.position !== 'fixed') return;
+
+      if (isExplicitMonetag) {
+        applyBottomRightPosition(el);
+        return;
+      }
+
+      if (
+        el.parentElement === document.body ||
+        el.parentElement === document.documentElement
+      ) {
+        const topVal = parseFloat(computed.top);
+        const rightVal = parseFloat(computed.right);
+        const rect = el.getBoundingClientRect();
+        const isNearTopRight =
+          ((!Number.isNaN(topVal) && topVal >= 0 && topVal < 160) ||
+            (rect.top >= 0 && rect.top < 160)) &&
+          ((!Number.isNaN(rightVal) && rightVal >= 0 && rightVal < 220) ||
+            rect.right > window.innerWidth - 460) &&
+          rect.width > 0 &&
+          rect.width < window.innerWidth * 0.9 &&
+          rect.height > 0 &&
+          rect.height < 420;
+
+        if (isNearTopRight) {
+          applyBottomRightPosition(el);
+        }
+      }
+    };
+
+    const scanSubtree = (node: Node) => {
+      if (!(node instanceof HTMLElement)) return;
+      if (node.id !== 'root' && (!node.closest('#root') || node.matches(MONETAG_SELECTOR))) {
+        inspectAndRepositionElement(node);
+      }
+      node.querySelectorAll(MONETAG_SELECTOR).forEach(inspectAndRepositionElement);
+    };
+
+    if (document.body) {
+      Array.from(document.body.children).forEach(scanSubtree);
+    }
+    Array.from(document.documentElement.children).forEach((child) => {
+      if (child !== document.body && child !== document.head) {
+        scanSubtree(child);
+      }
+    });
+
+    const observer = new MutationObserver((mutations) => {
+      for (const mutation of mutations) {
+        if (mutation.type === 'childList') {
+          mutation.addedNodes.forEach(scanSubtree);
+        } else if (mutation.type === 'attributes') {
+          const target = mutation.target;
+          if (
+            target instanceof HTMLElement &&
+            target.id !== 'root' &&
+            (!target.closest('#root') || target.matches(MONETAG_SELECTOR))
+          ) {
+            inspectAndRepositionElement(target);
+          }
+        }
+      }
+    });
+
+    observer.observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['style', 'class'],
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
   // Synchronize document title, meta descriptions, and clean canonical links per active suite
   useEffect(() => {
     const seo = SUITE_SEO_DATA[activeTab];
