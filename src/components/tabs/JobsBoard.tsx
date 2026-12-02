@@ -259,7 +259,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
             url: string;
           }>;
         };
-        for (const item of (data.jobs || []).slice(0, 6)) {
+        for (const item of (Array.isArray(data.jobs) ? data.jobs : []).slice(0, 6)) {
           const pay = item.salary?.trim() || 'USD Salary (ATS)';
           synced.push({
             id: `remotive-${item.id}`,
@@ -305,7 +305,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
             url: string;
           }>;
         };
-        for (const item of (data.jobs || []).slice(0, 6)) {
+        for (const item of (Array.isArray(data.jobs) ? data.jobs : []).slice(0, 6)) {
           const minNum = Number(item.annualSalaryMin || 0);
           const maxNum = Number(item.annualSalaryMax || 0);
           const hasPay = minNum > 0 || maxNum > 0;
@@ -368,7 +368,11 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
   ]);
 
   const allJobs = useMemo(
-    () => [...postedJobs, ...REMOTE_JOBS, ...liveAtsJobs],
+    () => [
+      ...(Array.isArray(postedJobs) ? postedJobs : []),
+      ...(Array.isArray(REMOTE_JOBS) ? REMOTE_JOBS : []),
+      ...(Array.isArray(liveAtsJobs) ? liveAtsJobs : []),
+    ],
     [postedJobs, liveAtsJobs]
   );
 
@@ -377,21 +381,23 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
     if (typeof window === 'undefined') return;
     const sharedJobId = new URLSearchParams(window.location.search).get('job');
     if (!sharedJobId) return;
-    const matched = allJobs.find((j) => j.id === sharedJobId);
+    const matched = (Array.isArray(allJobs) ? allJobs : []).find((j) => j.id === sharedJobId);
     if (matched) {
       setActiveJob(matched);
     }
   }, [allJobs]);
 
   const featuredJobs = useMemo(() => {
-    const picks: JobListing[] = [...postedJobs.slice(0, 2)];
-    for (const job of REMOTE_JOBS) {
+    const safePosted = Array.isArray(postedJobs) ? postedJobs : [];
+    const safeRemote = Array.isArray(REMOTE_JOBS) ? REMOTE_JOBS : [];
+    const picks: JobListing[] = [...safePosted.slice(0, 2)];
+    for (const job of safeRemote) {
       if (job.featured && !picks.some((p) => p.id === job.id)) {
         picks.push(job);
       }
       if (picks.length >= 4) break;
     }
-    for (const job of REMOTE_JOBS) {
+    for (const job of safeRemote) {
       if (picks.length >= 4) break;
       if (!picks.some((p) => p.id === job.id)) {
         picks.push(job);
@@ -401,7 +407,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
   }, [postedJobs]);
 
   const todaysTier1Drops = useMemo(
-    () => getTodaysTopTier1Drops(REMOTE_JOBS, getLocalDateKey()),
+    () => getTodaysTopTier1Drops(Array.isArray(REMOTE_JOBS) ? REMOTE_JOBS : [], getLocalDateKey()),
     []
   );
 
@@ -416,10 +422,13 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
     }
   }, []);
 
-  const savedSet = useMemo(() => new Set(savedJobIds), [savedJobIds]);
+  const savedSet = useMemo(
+    () => new Set(Array.isArray(savedJobIds) ? savedJobIds : []),
+    [savedJobIds]
+  );
   const trackedById = useMemo(() => {
     const map = new Map<string, TrackedJobEntry>();
-    for (const item of trackedJobs) {
+    for (const item of Array.isArray(trackedJobs) ? trackedJobs : []) {
       map.set(item.jobId, item);
     }
     return map;
@@ -427,8 +436,9 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
 
   const filteredJobs = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
+    const safeAllJobs = Array.isArray(allJobs) ? allJobs : [];
 
-    const matched = allJobs.filter((job) => {
+    const matched = safeAllJobs.filter((job) => {
       if (viewMode === 'saved' && !savedSet.has(job.id)) {
         return false;
       }
@@ -454,8 +464,8 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
         const isStarterFriendly =
           job.experienceLevel === 'Starter / No Experience' ||
           job.tier === 'starter' ||
-          (job.tags || []).some((t) =>
-            t.toLowerCase().includes('no experience')
+          (Array.isArray(job.tags) ? job.tags : []).some((t) =>
+            String(t).toLowerCase().includes('no experience')
           );
         if (!isStarterFriendly) return false;
       }
@@ -488,8 +498,8 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
           job.experienceLevel || '',
           job.summary,
           job.source,
-          ...(job.tags || []),
-          ...job.stack,
+          ...(Array.isArray(job.tags) ? job.tags : []),
+          ...(Array.isArray(job.stack) ? job.stack : []),
         ]
           .join(' ')
           .toLowerCase();
@@ -500,21 +510,22 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
       return true;
     });
 
+    const safeMatched = Array.isArray(matched) ? matched : [];
     if (sortBy === 'highest-pay') {
-      return [...matched].sort(
+      return [...safeMatched].sort(
         (a, b) =>
           resolveHourlyCeiling(b) - resolveHourlyCeiling(a) ||
           resolveHourlyFloor(b) - resolveHourlyFloor(a)
       );
     }
     if (sortBy === 'lowest-pay') {
-      return [...matched].sort(
+      return [...safeMatched].sort(
         (a, b) =>
           resolveHourlyFloor(a) - resolveHourlyFloor(b) ||
           resolveHourlyCeiling(a) - resolveHourlyCeiling(b)
       );
     }
-    return matched;
+    return safeMatched;
   }, [
     allJobs,
     searchQuery,
@@ -604,16 +615,17 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
   const safeCurrentPage = Math.min(currentPage, totalPages);
 
   const visibleJobs = useMemo(() => {
+    const safeFiltered = Array.isArray(filteredJobs) ? filteredJobs : [];
     const startIdx = (safeCurrentPage - 1) * JOBS_PER_PAGE;
-    return filteredJobs.slice(startIdx, startIdx + JOBS_PER_PAGE);
+    return safeFiltered.slice(startIdx, startIdx + JOBS_PER_PAGE);
   }, [filteredJobs, safeCurrentPage]);
 
   const firstNineJobs = useMemo(
-    () => visibleJobs.slice(0, AD_BANNER_AFTER_CARD_COUNT),
+    () => (Array.isArray(visibleJobs) ? visibleJobs : []).slice(0, AD_BANNER_AFTER_CARD_COUNT),
     [visibleJobs]
   );
   const remainingSixJobs = useMemo(
-    () => visibleJobs.slice(AD_BANNER_AFTER_CARD_COUNT),
+    () => (Array.isArray(visibleJobs) ? visibleJobs : []).slice(AD_BANNER_AFTER_CARD_COUNT),
     [visibleJobs]
   );
 
