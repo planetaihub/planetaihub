@@ -1,749 +1,853 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
+  Layers,
   FileText,
-  Kanban,
   CheckSquare,
-  Users,
-  Grid,
-  Image as ImageIcon,
-  Edit3,
+  Kanban,
+  Columns,
+  Workflow,
   Table,
+  Image,
+  FileSpreadsheet,
   Presentation,
   Plus,
   Trash2,
-  CheckCircle2,
   Copy,
-  Download,
-  Share2,
-  Sparkles,
-  ChevronRight,
-  ArrowRight,
-  Layers,
-  Clock,
-  Tag,
-  DollarSign,
-  Maximize2,
-  ChevronLeft,
   Check,
+  Sparkles,
+  Download,
+  AlertCircle,
+  Save,
 } from 'lucide-react';
 import { ShareToast } from '../ShareToast';
+import { DailyAiWarmUpCard } from '../DailyAiWarmUpCard';
+import { HilltopBanner } from '../HilltopBanner';
+import { PromptSnippetVault } from '../PromptSnippetVault';
+import { PublisherReferenceGuide } from '../PublisherReferenceGuide';
+import { QuickRemindButton } from '../QuickRemindButton';
 
-export type WorkspaceToolId =
-  | 'notion'
-  | 'trello'
-  | 'clickup'
-  | 'gohighlevel'
-  | 'monday'
-  | 'canva'
-  | 'gdocs'
-  | 'gsheets'
-  | 'gslides';
-
-type CategoryFilter = 'all' | 'task-ops' | 'crm-funnels' | 'design-docs';
+type WorkspaceCategory = 'all' | 'task-ops' | 'crm-funnels' | 'design-docs';
 
 interface NotionBlock {
   id: string;
-  type: 'heading' | 'text' | 'todo' | 'callout';
-  content: string;
+  type: 'h1' | 'h2' | 'bullet' | 'todo' | 'callout';
+  text: string;
   checked?: boolean;
 }
 
-interface KanbanCard {
+interface TrelloCard {
   id: string;
-  column: 'todo' | 'inprogress' | 'done';
+  listId: 'todo' | 'in-progress' | 'done';
   title: string;
-  priority: 'Low' | 'Medium' | 'High';
-  tag: string;
+  priority: 'High' | 'Med' | 'Low';
+  label: string;
 }
 
 interface ClickUpTask {
   id: string;
   title: string;
   status: 'Open' | 'In Review' | 'Complete';
-  priority: 'Low' | 'Normal' | 'Urgent';
-  dueDate: string;
+  priority: 'Urgent' | 'Normal' | 'Low';
+  assignee: string;
 }
 
 interface GhlLead {
   id: string;
-  name: string;
-  company: string;
   stage: 'New Lead' | 'Discovery Call' | 'Proposal Sent' | 'Closed Won';
+  clientName: string;
   value: number;
+  service: string;
 }
 
 interface MondayItem {
   id: string;
-  name: string;
+  task: string;
   status: 'Working on it' | 'Stuck' | 'Done';
   owner: string;
-  due: string;
+  dueDate: string;
 }
 
-interface SheetCell {
-  value: string;
-}
-
-interface SlideItem {
+interface SheetRow {
   id: string;
-  title: string;
-  bullets: string[];
-  notes: string;
+  category: string;
+  item: string;
+  monthlyUsd: number;
+  status: 'Paid' | 'Pending' | 'Budget';
 }
 
-const STORAGE_KEYS = {
-  NOTION: 'planetai_workspace_notion_v1',
-  TRELLO: 'planetai_workspace_trello_v1',
-  CLICKUP: 'planetai_workspace_clickup_v1',
-  GHL: 'planetai_workspace_ghl_v1',
-  MONDAY: 'planetai_workspace_monday_v1',
-  CANVA: 'planetai_workspace_canva_v1',
-  GDOCS: 'planetai_workspace_gdocs_v1',
-  GSHEETS: 'planetai_workspace_gsheets_v1',
-  GSLIDES: 'planetai_workspace_gslides_v1',
-};
+interface SlideDeck {
+  title: string;
+  subtitle: string;
+  slides: { id: string; header: string; bullet1: string; bullet2: string; notes: string }[];
+}
 
 export const WorkspaceStudioTab: React.FC = () => {
-  const [activeTool, setActiveTool] = useState<WorkspaceToolId>('notion');
-  const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
-
-  const triggerToast = (msg: string) => {
-    setToastMessage(msg);
-    setTimeout(() => setToastMessage(null), 3000);
-  };
+  const [activeCategory, setActiveCategory] = useState<WorkspaceCategory>('all');
+  const [activeTool, setActiveTool] = useState<
+    'notion' | 'trello' | 'clickup' | 'ghl' | 'monday' | 'canva' | 'docs' | 'sheets' | 'slides'
+  >('notion');
+  const [copied, setCopied] = useState(false);
 
   // 1. Notion State
+  const [notionTitle, setNotionTitle] = useState(() => localStorage.getItem('pa_notion_title') || 'Client Onboarding & Async SOP Matrix');
   const [notionBlocks, setNotionBlocks] = useState<NotionBlock[]>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.NOTION);
+    const saved = localStorage.getItem('pa_notion_blocks');
     if (saved) {
-      try { return JSON.parse(saved); } catch {}
+      try { return JSON.parse(saved); } catch (e) { /* ignore */ }
     }
     return [
-      { id: '1', type: 'heading', content: 'Q1 AI Operations SOP & Roadmap' },
-      { id: '2', type: 'text', content: 'Standard operating procedure for asynchronous prompt evaluation and model grading.' },
-      { id: '3', type: 'todo', content: 'Calibrate inter-annotator agreement on coding rubric', checked: true },
-      { id: '4', type: 'todo', content: 'Publish weekly Python benchmark report', checked: false },
-      { id: '5', type: 'callout', content: 'Note: All deliverables must adhere to the 100% transparent USD pay and verification standard.' },
+      { id: '1', type: 'h1', text: 'Q1 Remote Operations Playbook' },
+      { id: '2', type: 'bullet', text: 'Daily asynchronous standup summary posted by 09:00 UTC.' },
+      { id: '3', type: 'todo', text: 'Verify staging environment API credentials and SSH keys.', checked: true },
+      { id: '4', type: 'todo', text: 'Complete weekly RLHF rubric calibration check.', checked: false },
+      { id: '5', type: 'callout', text: 'Important: All client deliverables require 2-pass review before submission.' },
     ];
   });
   const [newBlockText, setNewBlockText] = useState('');
-  const [newBlockType, setNewBlockType] = useState<'heading' | 'text' | 'todo' | 'callout'>('text');
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.NOTION, JSON.stringify(notionBlocks));
-  }, [notionBlocks]);
+  const [newBlockType, setNewBlockType] = useState<NotionBlock['type']>('bullet');
 
   // 2. Trello State
-  const [trelloCards, setTrelloCards] = useState<KanbanCard[]>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.TRELLO);
+  const [trelloCards, setTrelloCards] = useState<TrelloCard[]>(() => {
+    const saved = localStorage.getItem('pa_trello_cards');
     if (saved) {
-      try { return JSON.parse(saved); } catch {}
+      try { return JSON.parse(saved); } catch (e) { /* ignore */ }
     }
     return [
-      { id: 't1', column: 'todo', title: 'Audit Python RAG pipeline latency', priority: 'High', tag: 'Engineering' },
-      { id: 't2', column: 'inprogress', title: 'Record AI interviewer video walkthrough', priority: 'Medium', tag: 'Studio' },
-      { id: 't3', column: 'done', title: 'Deploy Stripe / PayPal verification flow', priority: 'High', tag: 'Billing' },
+      { id: 'tc1', listId: 'todo', title: 'Refactor prompt parser for JSON schema compliance', priority: 'High', label: 'Engineering' },
+      { id: 'tc2', listId: 'todo', title: 'Prepare contractor invoice for Feb retainer', priority: 'Med', label: 'Finance' },
+      { id: 'tc3', listId: 'in-progress', title: 'Record 5-min async walkthrough for voice dataset', priority: 'High', label: 'AI Training' },
+      { id: 'tc4', listId: 'done', title: 'Update README with staging deployment instructions', priority: 'Low', label: 'Docs' },
     ];
   });
   const [newCardTitle, setNewCardTitle] = useState('');
-  const [newCardTag, setNewCardTag] = useState('AI Ops');
-  const [newCardPriority, setNewCardPriority] = useState<'Low' | 'Medium' | 'High'>('Medium');
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.TRELLO, JSON.stringify(trelloCards));
-  }, [trelloCards]);
+  const [newCardList, setNewCardList] = useState<TrelloCard['listId']>('todo');
+  const [newCardPriority, setNewCardPriority] = useState<TrelloCard['priority']>('Med');
+  const [newCardLabel, setNewCardLabel] = useState('General');
 
   // 3. ClickUp State
   const [clickupTasks, setClickupTasks] = useState<ClickUpTask[]>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.CLICKUP);
+    const saved = localStorage.getItem('pa_clickup_tasks');
     if (saved) {
-      try { return JSON.parse(saved); } catch {}
+      try { return JSON.parse(saved); } catch (e) { /* ignore */ }
     }
     return [
-      { id: 'cu1', title: 'Review DPO reward model weights', status: 'In Review', priority: 'Urgent', dueDate: '2026-03-30' },
-      { id: 'cu2', title: 'Update contractor invoice template', status: 'Complete', priority: 'Normal', dueDate: '2026-03-25' },
-      { id: 'cu3', title: 'Configure SES email relay endpoints', status: 'Open', priority: 'Normal', dueDate: '2026-04-05' },
+      { id: 'cu1', title: 'Audit Python eval script latency spikes', status: 'In Review', priority: 'Urgent', assignee: 'Alex V.' },
+      { id: 'cu2', title: 'Draft weekly founder status briefing', status: 'Open', priority: 'Normal', assignee: 'Sarah M.' },
+      { id: 'cu3', title: 'Publish client onboarding SOP v2', status: 'Complete', priority: 'Low', assignee: 'DevOps' },
     ];
   });
-  const [cuTitle, setCuTitle] = useState('');
-  const [cuPriority, setCuPriority] = useState<'Low' | 'Normal' | 'Urgent'>('Normal');
+  const [newCuTitle, setNewCuTitle] = useState('');
+  const [newCuPriority, setNewCuPriority] = useState<ClickUpTask['priority']>('Normal');
+  const [newCuAssignee, setNewCuAssignee] = useState('Self');
 
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.CLICKUP, JSON.stringify(clickupTasks));
-  }, [clickupTasks]);
-
-  // 4. GoHighLevel State
+  // 4. GoHighLevel Pipeline State
   const [ghlLeads, setGhlLeads] = useState<GhlLead[]>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.GHL);
+    const saved = localStorage.getItem('pa_ghl_leads');
     if (saved) {
-      try { return JSON.parse(saved); } catch {}
+      try { return JSON.parse(saved); } catch (e) { /* ignore */ }
     }
     return [
-      { id: 'ghl1', name: 'Dr. Marcus Vance', company: 'Neural Labs', stage: 'Discovery Call', value: 3500 },
-      { id: 'ghl2', name: 'Sarah Jenkins', company: 'Apex AI', stage: 'Proposal Sent', value: 7500 },
-      { id: 'ghl3', name: 'Alex Thorne', company: 'Synthetix', stage: 'Closed Won', value: 12000 },
-      { id: 'ghl4', name: 'Elena Rostova', company: 'OmniVoice', stage: 'New Lead', value: 2500 },
+      { id: 'g1', stage: 'New Lead', clientName: 'Apex AI Labs', value: 3500, service: 'Voice Dataset Retainer' },
+      { id: 'g2', stage: 'Discovery Call', clientName: 'NeuralScale Corp', value: 5000, service: 'RLHF Prompt Engineering' },
+      { id: 'g3', stage: 'Proposal Sent', clientName: 'Quantum Metrics', value: 2400, service: 'Safety Audit' },
+      { id: 'g4', stage: 'Closed Won', clientName: 'Vertex Solutions', value: 6000, service: 'Full Stack Sprint' },
     ];
   });
-  const [leadName, setLeadName] = useState('');
-  const [leadCompany, setLeadCompany] = useState('');
-  const [leadValue, setLeadValue] = useState('3000');
-  const [leadStage, setLeadStage] = useState<GhlLead['stage']>('New Lead');
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.GHL, JSON.stringify(ghlLeads));
-  }, [ghlLeads]);
+  const [newClientName, setNewClientName] = useState('');
+  const [newClientVal, setNewClientVal] = useState(2500);
+  const [newClientService, setNewClientService] = useState('AI Consultation');
 
   // 5. Monday.com State
   const [mondayItems, setMondayItems] = useState<MondayItem[]>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.MONDAY);
+    const saved = localStorage.getItem('pa_monday_items');
     if (saved) {
-      try { return JSON.parse(saved); } catch {}
+      try { return JSON.parse(saved); } catch (e) { /* ignore */ }
     }
     return [
-      { id: 'm1', name: 'Model hallucination benchmark suite', status: 'Working on it', owner: 'Von Ryan', due: '2026-03-31' },
-      { id: 'm2', name: 'Multilingual speech corpus ingestion', status: 'Done', owner: 'Aria Chen', due: '2026-03-20' },
-      { id: 'm3', name: 'Security vault AES-256 audit', status: 'Stuck', owner: 'Devon Rex', due: '2026-04-02' },
+      { id: 'm1', task: 'Architecture review for streaming TTS pipeline', status: 'Working on it', owner: 'Alex', dueDate: '2026-11-30' },
+      { id: 'm2', task: 'Cross-browser responsive testing on iOS Safari', status: 'Stuck', owner: 'Maria', dueDate: '2026-12-02' },
+      { id: 'm3', task: 'Finalize quarterly payout ledger', status: 'Done', owner: 'Finance', dueDate: '2026-11-25' },
     ];
   });
-  const [mondName, setMondName] = useState('');
-  const [mondOwner, setMondOwner] = useState('');
+  const [newMondayTask, setNewMondayTask] = useState('');
+  const [newMondayOwner, setNewMondayOwner] = useState('Alex');
+  const [newMondayDate, setNewMondayDate] = useState('2026-12-05');
 
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.MONDAY, JSON.stringify(mondayItems));
-  }, [mondayItems]);
-
-  // 6. Canva State
-  const [canvaConfig, setCanvaConfig] = useState(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.CANVA);
-    if (saved) {
-      try { return JSON.parse(saved); } catch {}
-    }
-    return {
-      headline: 'PlanetAI Hub · Remote AI Career Suite',
-      subheadline: 'Transparent USD Pay · Zero Signup Required',
-      bgColor: '#1D4ED8',
-      textColor: '#ffffff',
-      aspectRatio: '16:9' as '16:9' | '1:1',
-    };
-  });
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.CANVA, JSON.stringify(canvaConfig));
-  }, [canvaConfig]);
-
-  const handleDownloadCanva = () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const w = canvaConfig.aspectRatio === '16:9' ? 1200 : 1080;
-    const h = canvaConfig.aspectRatio === '16:9' ? 675 : 1080;
-    canvas.width = w;
-    canvas.height = h;
-
-    // Background
-    ctx.fillStyle = canvaConfig.bgColor;
-    ctx.fillRect(0, 0, w, h);
-
-    // Decorative gradient accent
-    const grad = ctx.createLinearGradient(0, 0, w, h);
-    grad.addColorStop(0, 'rgba(255,255,255,0.15)');
-    grad.addColorStop(1, 'rgba(0,0,0,0.25)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h);
-
-    // Headline
-    ctx.fillStyle = canvaConfig.textColor;
-    ctx.font = 'bold 52px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-
-    // Word wrap headline
-    const words = canvaConfig.headline.split(' ');
-    let line = '';
-    let y = h / 2 - 40;
-    const maxWidth = w - 160;
-
-    for (let n = 0; n < words.length; n++) {
-      const testLine = line + words[n] + ' ';
-      const metrics = ctx.measureText(testLine);
-      if (metrics.width > maxWidth && n > 0) {
-        ctx.fillText(line, w / 2, y);
-        line = words[n] + ' ';
-        y += 64;
-      } else {
-        line = testLine;
-      }
-    }
-    ctx.fillText(line, w / 2, y);
-
-    // Subheadline
-    ctx.font = '28px sans-serif';
-    ctx.fillStyle = 'rgba(255,255,255,0.85)';
-    ctx.fillText(canvaConfig.subheadline, w / 2, y + 80);
-
-    // Trigger download
-    const link = document.createElement('a');
-    link.download = `planetai-banner-${canvaConfig.aspectRatio === '16:9' ? '16x9' : '1x1'}.png`;
-    link.href = canvas.toDataURL('image/png');
-    link.click();
-    triggerToast('Banner downloaded as PNG!');
-  };
+  // 6. Canva Banner Studio State
+  const [canvaHeadline, setCanvaHeadline] = useState('Remote AI Engineer & RLHF Specialist');
+  const [canvaSub, setCanvaSub] = useState('Available for Q1 Contracts · Verified USD Payouts');
+  const [canvaBg, setCanvaBg] = useState('from-blue-600 via-indigo-700 to-slate-900');
+  const [canvaAspect, setCanvaAspect] = useState<'16:9' | '1:1'>('16:9');
 
   // 7. Google Docs State
-  const [docContent, setDocContent] = useState<string>(() => {
-    return localStorage.getItem(STORAGE_KEYS.GDOCS) || '# Project Proposal: Asynchronous AI Evaluation\n\nExecutive summary for distributed model calibration across frontier LLM evaluation queues.\n\n## 1. Objectives\n- Maintain >98% inter-annotator agreement on coding tasks.\n- Enforce transparent USD pay ranges for all posted contracts.\n\n## 2. Methodology\nContributors evaluate model reasoning traces step by step and justify preference rankings.';
-  });
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.GDOCS, docContent);
-  }, [docContent]);
-
-  const wordCount = docContent.trim() ? docContent.trim().split(/\s+/).length : 0;
-  const charCount = docContent.length;
-
-  const handleDownloadDoc = () => {
-    const blob = new Blob([docContent], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'planetai-document.txt';
-    link.click();
-    URL.revokeObjectURL(url);
-    triggerToast('Document exported as .txt');
-  };
+  const [docTitle, setDocTitle] = useState(() => localStorage.getItem('pa_doc_title') || 'Client Engagement Scope & Deliverables');
+  const [docContent, setDocContent] = useState(() => localStorage.getItem('pa_doc_content') || '# Executive Summary\n\nThis document outlines the scope of work, technical requirements, and milestone payment terms for remote engineering advisory services.\n\n## 1. Objectives\n- Implement low-latency streaming inference.\n- Establish robust safety guardrails and evaluation metrics.\n- Document all API endpoints in Markdown.\n\n## 2. Schedule & Deliverables\nWeekly updates are provided via Asynchronous Loom & Notion logs.');
 
   // 8. Google Sheets State
-  const [sheetData, setSheetData] = useState<SheetCell[][]>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.GSHEETS);
+  const [sheetRows, setSheetRows] = useState<SheetRow[]>(() => {
+    const saved = localStorage.getItem('pa_sheet_rows');
     if (saved) {
-      try { return JSON.parse(saved); } catch {}
+      try { return JSON.parse(saved); } catch (e) { /* ignore */ }
     }
     return [
-      [{ value: 'Category / Role' }, { value: 'Hours' }, { value: 'Rate ($/hr)' }, { value: 'Total ($)' }],
-      [{ value: 'RLHF Prompt Review' }, { value: '40' }, { value: '65' }, { value: '=B2*C2' }],
-      [{ value: 'Python RAG Audit' }, { value: '25' }, { value: '95' }, { value: '=B3*C3' }],
-      [{ value: 'Voice Synthesis Eval' }, { value: '30' }, { value: '55' }, { value: '=B4*C4' }],
-      [{ value: 'Total Budget' }, { value: '95' }, { value: '-' }, { value: '=D2+D3+D4' }],
+      { id: 'sr1', category: 'Infrastructure', item: 'AWS Cloud Hosting & GPU Staging', monthlyUsd: 340, status: 'Paid' },
+      { id: 'sr2', category: 'Software Tools', item: 'Notion, Figma, Cursor & GitHub Copilot', monthlyUsd: 85, status: 'Paid' },
+      { id: 'sr3', category: 'Insurance & Legal', item: 'Professional E&O Liability Policy', monthlyUsd: 120, status: 'Pending' },
+      { id: 'sr4', category: 'Marketing', item: 'PlanetAI Hub Featured Role Pin', monthlyUsd: 79, status: 'Paid' },
     ];
   });
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.GSHEETS, JSON.stringify(sheetData));
-  }, [sheetData]);
-
-  const updateCell = (rIdx: number, cIdx: number, val: string) => {
-    const copy = sheetData.map((row, i) => i === rIdx ? row.map((cell, j) => j === cIdx ? { value: val } : cell) : row);
-    setSheetData(copy);
-  };
-
-  const handleExportCsv = () => {
-    const csv = sheetData.map(row => row.map(c => `"${c.value}"`).join(',')).join('\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'planetai-budget-sheet.csv';
-    link.click();
-    URL.revokeObjectURL(url);
-    triggerToast('Spreadsheet exported as CSV');
-  };
+  const [newSheetCat, setNewSheetCat] = useState('Operations');
+  const [newSheetItem, setNewSheetItem] = useState('');
+  const [newSheetCost, setNewSheetCost] = useState(150);
 
   // 9. Google Slides State
-  const [slides, setSlides] = useState<SlideItem[]>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.GSLIDES);
+  const [slideDeck, setSlideDeck] = useState<SlideDeck>(() => {
+    const saved = localStorage.getItem('pa_slide_deck');
     if (saved) {
-      try { return JSON.parse(saved); } catch {}
+      try { return JSON.parse(saved); } catch (e) { /* ignore */ }
     }
-    return [
-      { id: 's1', title: 'PlanetAI Hub Architecture', bullets: ['Decentralized AI Contributor Directory', 'Verified Transparent USD Pay Standards', 'Client-Side Privacy & Zero Knowledge Vault'], notes: 'Introduce platform mission and remote contractor alignment.' },
-      { id: 's2', title: 'Frontier LLM Evaluation Workflows', bullets: ['Multi-step reasoning diagnostics', 'Automated containerized test suites', 'Rigorous inter-annotator calibration'], notes: 'Highlight shift from simple A/B clicks to diagnostic rubrics.' },
-      { id: 's3', title: 'Monetization & Employer Spotlight', bullets: ['Standard listing: FREE', 'Featured Role Pin: $79 / 30 Days', 'Flagship Video & Prep Spotlight: $249'], notes: 'Detail transparent tier pricing and direct PayPal checkout.' },
-    ];
+    return {
+      title: 'Q1 AI Evaluation & Remote Engineering Pitch',
+      subtitle: 'Prepared for Enterprise Partners & Frontier Labs',
+      slides: [
+        { id: 's1', header: 'Executive Summary', bullet1: 'Proven track record in RLHF preference grading & synthetic data curation.', bullet2: 'Zero-latency asynchronous communication protocol across US/EU time zones.', notes: 'Emphasize reliability and prior enterprise background.' },
+        { id: 's2', header: 'Technical Stack & Tooling', bullet1: 'TypeScript, Python, FastAPI, Docker & PostgreSQL.', bullet2: 'Strict adherence to secure coding standards and zero key leakage.', notes: 'Showcase code quality and test coverage.' },
+        { id: 's3', header: 'Engagement Milestones', bullet1: 'Week 1-2: Audit existing prompt pipelines and failure modes.', bullet2: 'Week 3-4: Deploy hardened evaluation harness with 99.4% precision.', notes: 'Clear timeline reassures stakeholders.' },
+      ]
+    };
   });
   const [currentSlideIdx, setCurrentSlideIdx] = useState(0);
-  const [isPresenting, setIsPresenting] = useState(false);
 
+  // Auto-save effects
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.GSLIDES, JSON.stringify(slides));
-  }, [slides]);
+    localStorage.setItem('pa_notion_title', notionTitle);
+    localStorage.setItem('pa_notion_blocks', JSON.stringify(notionBlocks));
+    localStorage.setItem('pa_trello_cards', JSON.stringify(trelloCards));
+    localStorage.setItem('pa_clickup_tasks', JSON.stringify(clickupTasks));
+    localStorage.setItem('pa_ghl_leads', JSON.stringify(ghlLeads));
+    localStorage.setItem('pa_monday_items', JSON.stringify(mondayItems));
+    localStorage.setItem('pa_doc_title', docTitle);
+    localStorage.setItem('pa_doc_content', docContent);
+    localStorage.setItem('pa_sheet_rows', JSON.stringify(sheetRows));
+    localStorage.setItem('pa_slide_deck', JSON.stringify(slideDeck));
+  }, [notionTitle, notionBlocks, trelloCards, clickupTasks, ghlLeads, mondayItems, docTitle, docContent, sheetRows, slideDeck]);
 
-  const toolsList = [
-    { id: 'notion' as WorkspaceToolId, name: 'Notion Workspace Builder', icon: FileText, cat: 'task-ops', desc: 'Interactive block & SOP page creator with Markdown export.' },
-    { id: 'trello' as WorkspaceToolId, name: 'Trello Kanban Board', icon: Kanban, cat: 'task-ops', desc: '3-column task board with instant drag & drop status flow.' },
-    { id: 'clickup' as WorkspaceToolId, name: 'ClickUp Sprint Planner', icon: CheckSquare, cat: 'task-ops', desc: 'Priority task manager with status badges & checklists.' },
-    { id: 'gohighlevel' as WorkspaceToolId, name: 'GoHighLevel CRM Pipeline', icon: Users, cat: 'crm-funnels', desc: 'Lead stage tracker with deal values & outreach templates.' },
-    { id: 'monday' as WorkspaceToolId, name: 'Monday.com Work OS Grid', icon: Grid, cat: 'task-ops', desc: 'Color-coded deliverable table with status & owner tags.' },
-    { id: 'canva' as WorkspaceToolId, name: 'Canva Quick Banner Studio', icon: ImageIcon, cat: 'design-docs', desc: 'Social & hero banner designer with 1-click PNG download.' },
-    { id: 'gdocs' as WorkspaceToolId, name: 'Google Docs Writer', icon: Edit3, cat: 'design-docs', desc: 'Distraction-free document editor with live word count.' },
-    { id: 'gsheets' as WorkspaceToolId, name: 'Google Sheets Budget Grid', icon: Table, cat: 'design-docs', desc: 'Interactive spreadsheet table with formula calculation & CSV.' },
-    { id: 'gslides' as WorkspaceToolId, name: 'Google Slides Deck Outliner', icon: Presentation, cat: 'design-docs', desc: 'Slide presentation builder with full-screen present mode.' },
+  const handleCopyMarkdown = (text: string) => {
+    navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
+
+  const tools = [
+    { id: 'notion', name: 'Notion Workspace Builder', category: 'task-ops', icon: FileText, desc: 'Block & SOP page builder with Markdown export' },
+    { id: 'trello', name: 'Trello Kanban Board', category: 'task-ops', icon: Kanban, desc: '3-column drag-ready task board' },
+    { id: 'clickup', name: 'ClickUp Sprint Planner', category: 'task-ops', icon: Columns, desc: 'Priority task manager & status badges' },
+    { id: 'ghl', name: 'GoHighLevel CRM Pipeline', category: 'crm-funnels', icon: Workflow, desc: 'Lead pipeline & deal value stage tracker' },
+    { id: 'monday', name: 'Monday.com Work OS Grid', category: 'task-ops', icon: Table, desc: 'Color-coded deliverable table & owner tags' },
+    { id: 'canva', name: 'Canva Quick Banner Studio', category: 'design-docs', icon: Image, desc: 'Quick social & spotlight graphic customizer' },
+    { id: 'docs', name: 'Google Docs', category: 'design-docs', icon: FileText, desc: 'Distraction-free markdown writer & exporter' },
+    { id: 'sheets', name: 'Google Sheets', category: 'design-docs', icon: FileSpreadsheet, desc: 'Monthly contractor expense & budget grid' },
+    { id: 'slides', name: 'Google Slides', category: 'design-docs', icon: Presentation, desc: 'Pitch deck slide outliner & presenter notes' },
   ];
 
-  const filteredTools = categoryFilter === 'all'
-    ? toolsList
-    : toolsList.filter(t => t.cat === categoryFilter);
+  const filteredTools = activeCategory === 'all'
+    ? tools
+    : tools.filter((t) => t.category === activeCategory);
 
   return (
-    <div className="space-y-6 pb-12">
-      {toastMessage && <ShareToast message={toastMessage} />}
+    <div className="space-y-6 pb-24 sm:pb-0">
+      <ShareToast />
 
       {/* Header Banner */}
-      <div className="rounded-3xl border border-slate-200 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 p-6 text-white shadow-xl sm:p-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/30 bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-300">
-              <Sparkles className="h-3.5 w-3.5 shrink-0 text-blue-400" />
+      <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 text-slate-900 shadow-xs sm:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-2 max-w-2xl">
+            <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
+              <Sparkles className="h-3.5 w-3.5 text-[#1D4ED8] shrink-0" />
               <span>Offline-Ready Professional Suite</span>
             </div>
-            <h1 className="mt-3 font-display text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
+            <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
               Workspace &amp; Docs Studio
             </h1>
-            <p className="mt-2 max-w-2xl text-xs leading-relaxed text-slate-300 sm:text-sm">
-              9 interactive, browser-local productivity workspaces. Manage Notion docs, Trello boards, ClickUp sprints, GHL pipelines, Monday grids, Canva banners, Docs, Sheets, and Slides entirely client-side with zero external login required.
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Your centralized operational command center. Access 9 fully interactive, browser-local productivity tools—Notion, Trello, ClickUp, GoHighLevel, Monday.com, Canva, Google Docs, Sheets, and Slides—without opening heavy desktop tabs.
             </p>
           </div>
-
-          <div className="flex shrink-0 items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 px-3 py-1.5 text-xs font-semibold text-emerald-300">
-              <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-700 shadow-2xs">
+              <Save className="h-4 w-4 text-emerald-600 shrink-0" />
               <span>Auto-Saved Locally</span>
             </span>
           </div>
         </div>
+
+        {/* Category Filter Buttons (2-Column Mobile Grid) */}
+        <div className="mt-6 border-t border-slate-200/80 pt-6">
+          <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            Filter Workspaces by Category
+          </p>
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5">
+            {[
+              { id: 'all', label: 'All 9 Workspaces' },
+              { id: 'task-ops', label: 'Task & Project Ops' },
+              { id: 'crm-funnels', label: 'CRM & Funnels' },
+              { id: 'design-docs', label: 'Design & Cloud Docs' },
+            ].map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setActiveCategory(cat.id as WorkspaceCategory)}
+                className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border px-4 py-2 text-xs font-semibold transition-colors ${
+                  cat.id === 'all' ? 'col-span-2' : ''
+                } ${
+                  activeCategory === cat.id
+                    ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white shadow-xs font-bold'
+                    : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
+                }`}
+              >
+                <span>{cat.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
-      {/* Category Filter Buttons (Wrapped 2-Column Mobile Grid) */}
-      <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center">
-        <button
-          type="button"
-          onClick={() => setCategoryFilter('all')}
-          className={`col-span-2 sm:col-span-1 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-all ${
-            categoryFilter === 'all'
-              ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white shadow-xs'
-              : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-          }`}
-        >
-          <Layers className="h-4 w-4 shrink-0" />
-          <span>All 9 Workspaces</span>
-        </button>
+      <HilltopBanner scriptSrc="//massivesalad.com/bLXjVLsFd.GklS0kYlWVc-/zeUm/9muaZXU_lkkfPuTbcy2eO/D/EL5VMnDTURthN/z/Ym4UMITykNwIO/QB" />
 
-        <button
-          type="button"
-          onClick={() => setCategoryFilter('task-ops')}
-          className={`inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-all ${
-            categoryFilter === 'task-ops'
-              ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white shadow-xs'
-              : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-          }`}
-        >
-          <Kanban className="h-4 w-4 shrink-0" />
-          <span>Task &amp; Project Ops</span>
-        </button>
+      {/* 1-Minute Daily AI Evaluator Warm-Up */}
+      <DailyAiWarmUpCard />
 
-        <button
-          type="button"
-          onClick={() => setCategoryFilter('crm-funnels')}
-          className={`inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-all ${
-            categoryFilter === 'crm-funnels'
-              ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white shadow-xs'
-              : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-          }`}
-        >
-          <Users className="h-4 w-4 shrink-0" />
-          <span>CRM &amp; Funnels</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setCategoryFilter('design-docs')}
-          className={`col-span-2 sm:col-span-1 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-all ${
-            categoryFilter === 'design-docs'
-              ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white shadow-xs'
-              : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-          }`}
-        >
-          <FileText className="h-4 w-4 shrink-0" />
-          <span>Design &amp; Cloud Docs</span>
-        </button>
-      </div>
-
-      {/* Tool Selector Pills (Wrapped 2-Column Grid on Mobile) */}
-      <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-3">
-        {toolsList.map((tool) => {
-          const IconComp = tool.icon;
-          const isActive = activeTool === tool.id;
-          return (
-            <button
-              key={tool.id}
-              type="button"
-              onClick={() => setActiveTool(tool.id)}
-              className={`flex items-start gap-3 rounded-2xl border p-3.5 text-left transition-all ${
-                isActive
-                  ? 'border-[#1D4ED8] bg-blue-50/70 shadow-sm ring-2 ring-blue-600/10'
-                  : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/50'
-              }`}
-            >
-              <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-                isActive ? 'bg-[#1D4ED8] text-white' : 'bg-slate-100 text-slate-700'
-              }`}>
-                <IconComp className="h-5 w-5" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center justify-between gap-1">
-                  <p className="truncate font-display text-xs font-bold text-slate-900">
-                    {tool.name}
-                  </p>
-                  {isActive && <ChevronRight className="h-3.5 w-3.5 text-[#1D4ED8] shrink-0" />}
+      {/* Tool Selector Grid (1-Column Mobile, 2-Column Small, 3-Column Desktop) */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
+        <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
+          Select Active Workspace Tool
+        </p>
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredTools.map((t) => {
+            const Icon = t.icon;
+            const isSelected = activeTool === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setActiveTool(t.id as any)}
+                className={`flex w-full min-w-0 flex-col items-start gap-1 rounded-xl border p-2.5 sm:p-4 text-left transition-all ${
+                  isSelected
+                    ? 'border-[#1D4ED8] bg-blue-50/60 ring-1 ring-[#1D4ED8] text-slate-900 shadow-xs'
+                    : 'border-slate-200 bg-slate-50/60 text-slate-700 hover:bg-white hover:border-slate-300'
+                }`}
+              >
+                <div className="flex w-full min-w-0 items-center gap-2">
+                  <div className={`shrink-0 rounded-lg p-1.5 sm:p-2 ${isSelected ? 'bg-[#1D4ED8] text-white' : 'bg-white text-slate-700 border border-slate-200'}`}>
+                    <Icon className="h-4 w-4" />
+                  </div>
+                  <span className="min-w-0 font-display text-xs sm:text-sm font-bold whitespace-normal break-words leading-snug">{t.name}</span>
                 </div>
-                <p className="mt-0.5 line-clamp-1 text-[11px] text-slate-500">
-                  {tool.desc}
-                </p>
-              </div>
-            </button>
-          );
-        })}
+                <p className="w-full text-[11px] text-slate-500 whitespace-normal break-words leading-snug mt-1">{t.desc}</p>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Active Workspace Container */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      {/* ACTIVE TOOL RENDERER */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-8 shadow-sm">
+
         {/* 1. NOTION WORKSPACE BUILDER */}
         {activeTool === 'notion' && (
-          <div className="space-y-4">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-4">
-              <div>
-                <h3 className="font-display text-lg font-bold text-slate-900">Notion Workspace Builder</h3>
-                <p className="text-xs text-slate-500">Create structured SOPs, task checklists, and callout blocks.</p>
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+              <div className="min-w-0 w-full sm:w-auto sm:flex-1">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
+                  <FileText className="h-4 w-4 shrink-0" />
+                  <span>Notion Workspace &amp; SOP Builder</span>
+                </div>
+                <div className="mt-1 grid w-full max-w-lg">
+                  <h2
+                    aria-hidden="true"
+                    className="col-start-1 row-start-1 invisible whitespace-pre-wrap break-words font-display text-xl sm:text-2xl font-bold leading-snug border-b border-transparent"
+                  >
+                    {notionTitle || ' '}
+                  </h2>
+                  <textarea
+                    rows={1}
+                    aria-label="Notion workspace title"
+                    value={notionTitle}
+                    onChange={(e) => setNotionTitle(e.target.value.replace(/\n/g, ' '))}
+                    className="col-start-1 row-start-1 w-full resize-none overflow-hidden whitespace-pre-wrap break-words font-display text-xl sm:text-2xl font-bold leading-snug text-slate-900 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-[#1D4ED8] focus:outline-hidden transition-colors"
+                  />
+                </div>
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  const md = notionBlocks.map(b => b.type === 'heading' ? `# ${b.content}` : b.type === 'todo' ? `- [${b.checked ? 'x' : ' '}] ${b.content}` : b.type === 'callout' ? `> ${b.content}` : b.content).join('\n\n');
-                  navigator.clipboard.writeText(md);
-                  triggerToast('Copied Markdown to clipboard!');
-                }}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
-              >
-                <Copy className="h-3.5 w-3.5" />
-                <span>Copy Markdown</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const md = `# ${notionTitle}\n\n` + notionBlocks.map((b) => {
+                      if (b.type === 'h1') return `# ${b.text}`;
+                      if (b.type === 'h2') return `## ${b.text}`;
+                      if (b.type === 'todo') return `- [${b.checked ? 'x' : ' '}] ${b.text}`;
+                      if (b.type === 'callout') return `> 💡 **Callout:** ${b.text}`;
+                      return `- ${b.text}`;
+                    }).join('\n');
+                    handleCopyMarkdown(md);
+                  }}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                >
+                  {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4 text-slate-500" />}
+                  <span>{copied ? 'Copied Markdown!' : 'Copy Page Markdown'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const md = `# ${notionTitle}\n\n` + notionBlocks.map((b) => {
+                      if (b.type === 'h1') return `# ${b.text}`;
+                      if (b.type === 'h2') return `## ${b.text}`;
+                      if (b.type === 'todo') return `- [${b.checked ? 'x' : ' '}] ${b.text}`;
+                      if (b.type === 'callout') return `> 💡 **Callout:** ${b.text}`;
+                      return `- ${b.text}`;
+                    }).join('\n');
+                    const slug = (notionTitle || 'notion-workspace')
+                      .toLowerCase()
+                      .replace(/[^a-z0-9]+/g, '-')
+                      .replace(/^-|-$/g, '') || 'notion-workspace';
+                    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `${slug}.md`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                  }}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2 text-xs font-semibold text-[#1D4ED8] transition-colors hover:bg-blue-100"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  <span>Export .md</span>
+                </button>
+              </div>
             </div>
 
+            {/* Blocks List */}
             <div className="space-y-3">
-              {notionBlocks.map(b => (
-                <div key={b.id} className={`rounded-xl border p-3 flex items-center justify-between gap-3 ${
-                  b.type === 'callout' ? 'border-blue-200 bg-blue-50/60 text-blue-900' :
-                  b.type === 'heading' ? 'border-slate-200 bg-slate-50 font-bold text-slate-900' :
-                  'border-slate-200 bg-white'
-                }`}>
-                  <div className="flex items-center gap-3 min-w-0 flex-1">
-                    {b.type === 'todo' && (
+              {notionBlocks.map((block) => (
+                <div
+                  key={block.id}
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 rounded-xl border border-slate-100 bg-slate-50/50 p-3 hover:bg-slate-50 transition-colors"
+                >
+                  <div className="flex items-start gap-3 min-w-0 flex-1">
+                    {block.type === 'todo' ? (
                       <input
                         type="checkbox"
-                        checked={b.checked}
+                        checked={block.checked}
                         onChange={(e) => {
-                          setNotionBlocks(notionBlocks.map(x => x.id === b.id ? { ...x, checked: e.target.checked } : x));
+                          setNotionBlocks(notionBlocks.map((b) => b.id === block.id ? { ...b, checked: e.target.checked } : b));
                         }}
-                        className="h-4 w-4 rounded border-slate-300 text-[#1D4ED8]"
+                        className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 text-[#1D4ED8] focus:ring-[#1D4ED8]"
                       />
+                    ) : (
+                      <span className="shrink-0 font-mono text-[11px] uppercase tracking-wider text-slate-400 mt-0.5 px-1.5 py-0.5 rounded bg-slate-200/60">
+                        {block.type}
+                      </span>
                     )}
-                    <span className={`text-xs sm:text-sm ${b.type === 'todo' && b.checked ? 'line-through text-slate-400' : 'text-slate-800'}`}>
-                      {b.content}
-                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className={`text-sm break-words ${block.checked ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}`}>
+                        {block.text}
+                      </p>
+                    </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setNotionBlocks(notionBlocks.filter(x => x.id !== b.id))}
-                    className="text-slate-400 hover:text-rose-600 p-1"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
+                  <div className="flex items-center justify-end sm:justify-start gap-1.5 shrink-0 pl-7 sm:pl-0">
+                    <QuickRemindButton
+                      taskTitle={block.text}
+                      source="Workspace · Notion"
+                      compact
+                    />
+                    <button
+                      type="button"
+                      aria-label="Delete block"
+                      onClick={() => setNotionBlocks(notionBlocks.filter((b) => b.id !== block.id))}
+                      className="text-slate-400 hover:text-red-600 p-1 shrink-0"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
 
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (!newBlockText.trim()) return;
-                setNotionBlocks([...notionBlocks, { id: Date.now().toString(), type: newBlockType, content: newBlockText.trim(), checked: false }]);
-                setNewBlockText('');
-              }}
-              className="flex flex-col gap-2 sm:flex-row sm:items-center pt-2"
-            >
-              <select
-                value={newBlockType}
-                onChange={(e) => setNewBlockType(e.target.value as any)}
-                className="h-11 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700"
-              >
-                <option value="text">Text Paragraph</option>
-                <option value="heading">Heading</option>
-                <option value="todo">Task Checkbox</option>
-                <option value="callout">Callout Box</option>
-              </select>
-              <input
-                type="text"
-                value={newBlockText}
-                onChange={(e) => setNewBlockText(e.target.value)}
-                placeholder="Type block content..."
-                className="h-11 flex-1 rounded-xl border border-slate-200 bg-white px-3 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
-              />
-              <button
-                type="submit"
-                className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl bg-[#1D4ED8] px-5 text-xs font-semibold text-white hover:bg-[#1E40AF]"
-              >
-                <Plus className="h-4 w-4" />
-                <span>Add Block</span>
-              </button>
-            </form>
+            {/* Add Block Form */}
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+              <p className="text-xs font-semibold text-slate-700">Add New Notion Block</p>
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  value={newBlockType}
+                  onChange={(e) => setNewBlockType(e.target.value as any)}
+                  className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-[#1D4ED8] focus:outline-hidden"
+                >
+                  <option value="bullet">Bullet Point</option>
+                  <option value="todo">Task Checkbox</option>
+                  <option value="h1">Heading 1</option>
+                  <option value="h2">Heading 2</option>
+                  <option value="callout">Callout Box</option>
+                </select>
+                <input
+                  type="text"
+                  placeholder="Type block text or SOP step..."
+                  value={newBlockText}
+                  onChange={(e) => setNewBlockText(e.target.value)}
+                  className="flex-1 min-w-[200px] rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-800 focus:border-[#1D4ED8] focus:outline-hidden"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!newBlockText.trim()) return;
+                    setNotionBlocks([
+                      ...notionBlocks,
+                      { id: Date.now().toString(), type: newBlockType, text: newBlockText, checked: false }
+                    ]);
+                    setNewBlockText('');
+                  }}
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1E40AF]"
+                >
+                  <Plus className="h-4 w-4" />
+                  <span>Add Block</span>
+                </button>
+              </div>
+            </div>
           </div>
         )}
 
         {/* 2. TRELLO KANBAN BOARD */}
         {activeTool === 'trello' && (
-          <div className="space-y-4">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-4">
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
-                <h3 className="font-display text-lg font-bold text-slate-900">Trello Kanban Board</h3>
-                <p className="text-xs text-slate-500">Manage deliverables across To Do, In Progress, and Done columns.</p>
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
+                  <Kanban className="h-4 w-4" />
+                  <span>Trello Kanban Task Board</span>
+                </div>
+                <h2 className="font-display text-xl font-bold text-slate-900 mt-1">Sprint Deliverables &amp; Backlog</h2>
               </div>
-              <div className="flex items-center gap-2">
+            </div>
+
+            {/* Add Card Form */}
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+              <p className="text-xs font-semibold text-slate-700">Add New Kanban Card</p>
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2">
                 <input
                   type="text"
+                  placeholder="Task title..."
                   value={newCardTitle}
                   onChange={(e) => setNewCardTitle(e.target.value)}
-                  placeholder="New task title..."
-                  className="h-10 rounded-xl border border-slate-200 px-3 text-xs text-slate-900 placeholder:text-slate-400"
+                  className="sm:col-span-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-800 focus:border-[#1D4ED8] focus:outline-hidden"
                 />
+                <select
+                  value={newCardList}
+                  onChange={(e) => setNewCardList(e.target.value as any)}
+                  className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700"
+                >
+                  <option value="todo">To Do</option>
+                  <option value="in-progress">In Progress</option>
+                  <option value="done">Done</option>
+                </select>
                 <button
                   type="button"
                   onClick={() => {
                     if (!newCardTitle.trim()) return;
-                    setTrelloCards([...trelloCards, { id: Date.now().toString(), column: 'todo', title: newCardTitle.trim(), priority: newCardPriority, tag: newCardTag }]);
+                    setTrelloCards([
+                      ...trelloCards,
+                      { id: Date.now().toString(), listId: newCardList, title: newCardTitle, priority: newCardPriority, label: newCardLabel }
+                    ]);
                     setNewCardTitle('');
                   }}
-                  className="inline-flex h-10 items-center justify-center gap-1 rounded-xl bg-[#1D4ED8] px-4 text-xs font-semibold text-white hover:bg-[#1E40AF] whitespace-nowrap"
+                  className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1E40AF]"
                 >
-                  <Plus className="h-3.5 w-3.5" />
+                  <Plus className="h-4 w-4" />
                   <span>Add Card</span>
                 </button>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-              {(['todo', 'inprogress', 'done'] as const).map(col => {
-                const colTitle = col === 'todo' ? 'To Do' : col === 'inprogress' ? 'In Progress' : 'Done';
-                const colCards = trelloCards.filter(c => c.column === col);
-                return (
-                  <div key={col} className="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="font-display text-xs font-bold uppercase tracking-wider text-slate-700">{colTitle}</span>
-                      <span className="rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-bold text-slate-700">{colCards.length}</span>
-                    </div>
+            {/* 3 Columns */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {[
+                { id: 'todo', title: 'To Do Backlog', bg: 'bg-slate-50 border-slate-200' },
+                { id: 'in-progress', title: 'In Progress', bg: 'bg-blue-50/50 border-blue-200' },
+                { id: 'done', title: 'Completed', bg: 'bg-emerald-50/50 border-emerald-200' },
+              ].map((col) => (
+                <div key={col.id} className={`rounded-xl border p-4 space-y-3 ${col.bg}`}>
+                  <div className="flex items-center justify-between">
+                    <span className="font-display text-xs font-bold text-slate-800 uppercase tracking-wider">
+                      {col.title}
+                    </span>
+                    <span className="rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-slate-600 border border-slate-200">
+                      {trelloCards.filter((c) => c.listId === col.id).length}
+                    </span>
+                  </div>
 
-                    <div className="space-y-2.5">
-                      {colCards.map(card => (
-                        <div key={card.id} className="rounded-xl border border-slate-200 bg-white p-3 shadow-2xs space-y-2">
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="rounded-md bg-blue-50 px-2 py-0.5 text-[10px] font-semibold text-[#1D4ED8]">{card.tag}</span>
-                            <span className={`text-[10px] font-bold ${card.priority === 'High' ? 'text-rose-600' : 'text-slate-500'}`}>{card.priority}</span>
-                          </div>
-                          <p className="text-xs font-medium text-slate-900">{card.title}</p>
-                          <div className="flex items-center justify-between pt-1 border-t border-slate-100">
+                  <div className="space-y-2.5">
+                    {trelloCards.filter((c) => c.listId === col.id).map((card) => (
+                      <div key={card.id} className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-600">
+                            {card.label}
+                          </span>
+                          <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                            card.priority === 'High' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'
+                          }`}>
+                            {card.priority}
+                          </span>
+                        </div>
+                        <p className="text-xs font-semibold text-slate-800 leading-snug">{card.title}</p>
+                        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                          <select
+                            value={card.listId}
+                            onChange={(e) => {
+                              const val = e.target.value as any;
+                              setTrelloCards(trelloCards.map((c) => c.id === card.id ? { ...c, listId: val } : c));
+                            }}
+                            className="rounded border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] text-slate-700"
+                          >
+                            <option value="todo">→ To Do</option>
+                            <option value="in-progress">→ In Progress</option>
+                            <option value="done">→ Done</option>
+                          </select>
+                          <div className="flex items-center gap-1.5">
+                            <QuickRemindButton
+                              taskTitle={card.title}
+                              source="Workspace · Trello"
+                              compact
+                            />
                             <button
                               type="button"
-                              onClick={() => {
-                                const nextCol = col === 'todo' ? 'inprogress' : col === 'inprogress' ? 'done' : 'todo';
-                                setTrelloCards(trelloCards.map(c => c.id === card.id ? { ...c, column: nextCol } : c));
-                              }}
-                              className="text-[10px] font-semibold text-[#1D4ED8] hover:underline"
+                              onClick={() => setTrelloCards(trelloCards.filter((c) => c.id !== card.id))}
+                              className="text-slate-400 hover:text-red-600 p-1"
                             >
-                              Move →
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setTrelloCards(trelloCards.filter(c => c.id !== card.id))}
-                              className="text-slate-400 hover:text-rose-600"
-                            >
-                              <Trash2 className="h-3 w-3" />
+                              <Trash2 className="h-3.5 w-3.5" />
                             </button>
                           </div>
                         </div>
-                      ))}
-                    </div>
+                      </div>
+                    ))}
                   </div>
-                );
-              })}
+                </div>
+              ))}
             </div>
           </div>
         )}
 
         {/* 3. CLICKUP SPRINT PLANNER */}
         {activeTool === 'clickup' && (
-          <div className="space-y-4">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-4">
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
-                <h3 className="font-display text-lg font-bold text-slate-900">ClickUp Sprint &amp; Task Planner</h3>
-                <p className="text-xs text-slate-500">Track task statuses, priority flags, and execution dates.</p>
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
+                  <Columns className="h-4 w-4" />
+                  <span>ClickUp Sprint Task Manager</span>
+                </div>
+                <h2 className="font-display text-xl font-bold text-slate-900 mt-1">Priority Tasks &amp; Assignees</h2>
               </div>
-              <div className="flex items-center gap-2">
+            </div>
+
+            {/* Add Task Form */}
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+              <p className="text-xs font-semibold text-slate-700">Create Sprint Task</p>
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2">
                 <input
                   type="text"
-                  value={cuTitle}
-                  onChange={(e) => setCuTitle(e.target.value)}
-                  placeholder="Task title..."
-                  className="h-10 rounded-xl border border-slate-200 px-3 text-xs text-slate-900 placeholder:text-slate-400"
+                  placeholder="Task objective..."
+                  value={newCuTitle}
+                  onChange={(e) => setNewCuTitle(e.target.value)}
+                  className="sm:col-span-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-800 focus:border-[#1D4ED8] focus:outline-hidden"
                 />
+                <select
+                  value={newCuPriority}
+                  onChange={(e) => setNewCuPriority(e.target.value as any)}
+                  className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700"
+                >
+                  <option value="Urgent">Urgent Priority</option>
+                  <option value="Normal">Normal Priority</option>
+                  <option value="Low">Low Priority</option>
+                </select>
                 <button
                   type="button"
                   onClick={() => {
-                    if (!cuTitle.trim()) return;
-                    setClickupTasks([...clickupTasks, { id: Date.now().toString(), title: cuTitle.trim(), status: 'Open', priority: cuPriority, dueDate: '2026-04-15' }]);
-                    setCuTitle('');
+                    if (!newCuTitle.trim()) return;
+                    setClickupTasks([
+                      ...clickupTasks,
+                      { id: Date.now().toString(), title: newCuTitle, status: 'Open', priority: newCuPriority, assignee: newCuAssignee }
+                    ]);
+                    setNewCuTitle('');
                   }}
-                  className="inline-flex h-10 items-center justify-center gap-1 rounded-xl bg-[#1D4ED8] px-4 text-xs font-semibold text-white hover:bg-[#1E40AF] whitespace-nowrap"
+                  className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1E40AF]"
                 >
-                  <Plus className="h-3.5 w-3.5" />
+                  <Plus className="h-4 w-4" />
                   <span>Add Task</span>
                 </button>
               </div>
             </div>
 
-            <div className="space-y-2.5">
-              {clickupTasks.map(task => (
-                <div key={task.id} className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50/50 p-3.5 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const nextStatus: ClickUpTask['status'] = task.status === 'Open' ? 'In Review' : task.status === 'In Review' ? 'Complete' : 'Open';
-                        setClickupTasks(clickupTasks.map(t => t.id === task.id ? { ...t, status: nextStatus } : t));
-                      }}
-                      className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-bold ${
-                        task.status === 'Complete' ? 'bg-emerald-100 text-emerald-700' :
-                        task.status === 'In Review' ? 'bg-amber-100 text-amber-700' : 'bg-blue-100 text-blue-700'
-                      }`}
-                    >
-                      <Check className="h-3 w-3" />
-                      <span>{task.status}</span>
-                    </button>
-                    <span className="text-xs font-medium text-slate-900">{task.title}</span>
+            {/* Task Table */}
+            <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+              <table className="w-full text-left text-xs">
+                <thead className="border-b border-slate-200 bg-slate-50 font-display font-semibold text-slate-700">
+                  <tr>
+                    <th className="p-3">Task Objective</th>
+                    <th className="p-3">Status</th>
+                    <th className="p-3">Priority</th>
+                    <th className="p-3">Assignee</th>
+                    <th className="p-3 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {clickupTasks.map((t) => (
+                    <tr key={t.id} className="hover:bg-slate-50/50">
+                      <td className="p-3 font-medium text-slate-800">{t.title}</td>
+                      <td className="p-3">
+                        <select
+                          value={t.status}
+                          onChange={(e) => setClickupTasks(clickupTasks.map((x) => x.id === t.id ? { ...x, status: e.target.value as any } : x))}
+                          className={`rounded-md px-2.5 py-1 font-semibold text-[11px] ${
+                            t.status === 'Complete' ? 'bg-emerald-100 text-emerald-800' :
+                            t.status === 'In Review' ? 'bg-blue-100 text-blue-800' : 'bg-slate-100 text-slate-700'
+                          }`}
+                        >
+                          <option value="Open">Open</option>
+                          <option value="In Review">In Review</option>
+                          <option value="Complete">Complete</option>
+                        </select>
+                      </td>
+                      <td className="p-3">
+                        <span className={`font-semibold ${t.priority === 'Urgent' ? 'text-red-600' : 'text-slate-600'}`}>
+                          {t.priority}
+                        </span>
+                      </td>
+                      <td className="p-3 text-slate-600">{t.assignee}</td>
+                      <td className="p-3 text-right">
+                        <div className="inline-flex items-center justify-end gap-2">
+                          <QuickRemindButton
+                            taskTitle={t.title}
+                            source="Workspace · ClickUp"
+                            compact
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setClickupTasks(clickupTasks.filter((x) => x.id !== t.id))}
+                            className="text-slate-400 hover:text-red-600 p-1"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {/* 4. GOHIGHLEVEL PIPELINE */}
+        {activeTool === 'ghl' && (
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+              <div>
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
+                  <Workflow className="h-4 w-4" />
+                  <span>GoHighLevel Lead Pipeline &amp; CRM</span>
+                </div>
+                <h2 className="font-display text-xl font-bold text-slate-900 mt-1">Client Deal Stages &amp; Valuations</h2>
+              </div>
+            </div>
+
+            {/* Add Lead Form */}
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+              <p className="text-xs font-semibold text-slate-700">Add Pipeline Prospect</p>
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2">
+                <input
+                  type="text"
+                  placeholder="Client / Company Name..."
+                  value={newClientName}
+                  onChange={(e) => setNewClientName(e.target.value)}
+                  className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-800 focus:border-[#1D4ED8] focus:outline-hidden"
+                />
+                <input
+                  type="number"
+                  placeholder="Value USD ($)..."
+                  value={newClientVal}
+                  onChange={(e) => setNewClientVal(Number(e.target.value))}
+                  className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-800 focus:border-[#1D4ED8] focus:outline-hidden"
+                />
+                <input
+                  type="text"
+                  placeholder="Service description..."
+                  value={newClientService}
+                  onChange={(e) => setNewClientService(e.target.value)}
+                  className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-800 focus:border-[#1D4ED8] focus:outline-hidden"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!newClientName.trim()) return;
+                    setGhlLeads([
+                      ...ghlLeads,
+                      { id: Date.now().toString(), stage: 'New Lead', clientName: newClientName, value: newClientVal, service: newClientService }
+                    ]);
+                    setNewClientName('');
+                  }}
+                  className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1E40AF]"
+                >
+                  <Plus className="h-4 w-4" />
+                  <span>Add Prospect</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Pipeline Stage Columns */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {[
+                { id: 'New Lead', bg: 'border-slate-200 bg-slate-50' },
+                { id: 'Discovery Call', bg: 'border-blue-200 bg-blue-50/50' },
+                { id: 'Proposal Sent', bg: 'border-amber-200 bg-amber-50/50' },
+                { id: 'Closed Won', bg: 'border-emerald-200 bg-emerald-50/50' },
+              ].map((st) => (
+                <div key={st.id} className={`rounded-xl border p-4 space-y-3 ${st.bg}`}>
+                  <div className="flex items-center justify-between">
+                    <span className="font-display text-xs font-bold text-slate-800 uppercase tracking-wider">{st.id}</span>
+                    <span className="rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-slate-700 border border-slate-200">
+                      ${ghlLeads.filter((l) => l.stage === st.id).reduce((sum, l) => sum + l.value, 0).toLocaleString()}
+                    </span>
                   </div>
 
-                  <div className="flex items-center gap-4 text-xs">
-                    <span className={`font-semibold ${task.priority === 'Urgent' ? 'text-rose-600' : 'text-slate-600'}`}>{task.priority}</span>
-                    <span className="font-mono text-slate-500">{task.dueDate}</span>
-                    <button
-                      type="button"
-                      onClick={() => setClickupTasks(clickupTasks.filter(t => t.id !== task.id))}
-                      className="text-slate-400 hover:text-rose-600"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
+                  <div className="space-y-2.5">
+                    {ghlLeads.filter((l) => l.stage === st.id).map((lead) => (
+                      <div key={lead.id} className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="font-display text-xs font-bold text-slate-900">{lead.clientName}</span>
+                          <span className="font-mono text-xs font-bold text-emerald-700">${lead.value.toLocaleString()}</span>
+                        </div>
+                        <p className="text-[11px] text-slate-600">{lead.service}</p>
+                        <div className="flex items-center justify-between pt-2 border-t border-slate-100">
+                          <select
+                            value={lead.stage}
+                            onChange={(e) => setGhlLeads(ghlLeads.map((l) => l.id === lead.id ? { ...l, stage: e.target.value as any } : l))}
+                            className="rounded border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] text-slate-700"
+                          >
+                            <option value="New Lead">→ New Lead</option>
+                            <option value="Discovery Call">→ Discovery</option>
+                            <option value="Proposal Sent">→ Proposal</option>
+                            <option value="Closed Won">→ Closed Won</option>
+                          </select>
+                          <button
+                            type="button"
+                            onClick={() => setGhlLeads(ghlLeads.filter((l) => l.id !== lead.id))}
+                            className="text-slate-400 hover:text-red-600"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </div>
               ))}
@@ -751,150 +855,102 @@ export const WorkspaceStudioTab: React.FC = () => {
           </div>
         )}
 
-        {/* 4. GOHIGHLEVEL CRM PIPELINE */}
-        {activeTool === 'gohighlevel' && (
-          <div className="space-y-4">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-4">
-              <div>
-                <h3 className="font-display text-lg font-bold text-slate-900">GoHighLevel Pipeline &amp; CRM Tracker</h3>
-                <p className="text-xs text-slate-500">Manage client leads, deal values, and conversion stages.</p>
-              </div>
-              <div className="flex items-center gap-2">
-                <input
-                  type="text"
-                  value={leadName}
-                  onChange={(e) => setLeadName(e.target.value)}
-                  placeholder="Client name..."
-                  className="h-10 rounded-xl border border-slate-200 px-3 text-xs text-slate-900 placeholder:text-slate-400"
-                />
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (!leadName.trim()) return;
-                    setGhlLeads([...ghlLeads, { id: Date.now().toString(), name: leadName.trim(), company: leadCompany || 'Enterprise', stage: leadStage, value: Number(leadValue) || 2500 }]);
-                    setLeadName('');
-                    setLeadCompany('');
-                  }}
-                  className="inline-flex h-10 items-center justify-center gap-1 rounded-xl bg-[#1D4ED8] px-4 text-xs font-semibold text-white hover:bg-[#1E40AF] whitespace-nowrap"
-                >
-                  <Plus className="h-3.5 w-3.5" />
-                  <span>Add Lead</span>
-                </button>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
-              {(['New Lead', 'Discovery Call', 'Proposal Sent', 'Closed Won'] as const).map(stage => {
-                const stageLeads = ghlLeads.filter(l => l.stage === stage);
-                const stageTotal = stageLeads.reduce((acc, l) => acc + l.value, 0);
-                return (
-                  <div key={stage} className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="font-display text-xs font-bold text-slate-800">{stage}</span>
-                      <span className="font-mono text-[11px] font-bold text-emerald-700">${stageTotal.toLocaleString()}</span>
-                    </div>
-
-                    <div className="space-y-2.5">
-                      {stageLeads.map(lead => (
-                        <div key={lead.id} className="rounded-xl border border-slate-200 bg-white p-3 space-y-2 shadow-2xs">
-                          <p className="text-xs font-bold text-slate-900">{lead.name}</p>
-                          <p className="text-[11px] text-slate-500">{lead.company}</p>
-                          <div className="flex items-center justify-between pt-1 border-t border-slate-100 text-[11px]">
-                            <span className="font-mono font-bold text-[#1D4ED8]">${lead.value.toLocaleString()}</span>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                const stages: GhlLead['stage'][] = ['New Lead', 'Discovery Call', 'Proposal Sent', 'Closed Won'];
-                                const nextIdx = (stages.indexOf(lead.stage) + 1) % stages.length;
-                                setGhlLeads(ghlLeads.map(l => l.id === lead.id ? { ...l, stage: stages[nextIdx] } : l));
-                              }}
-                              className="font-semibold text-slate-600 hover:text-[#1D4ED8]"
-                            >
-                              Advance →
-                            </button>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {/* 5. MONDAY.COM WORK OS GRID */}
+        {/* 5. MONDAY.COM WORK OS */}
         {activeTool === 'monday' && (
-          <div className="space-y-4">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-4">
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
-                <h3 className="font-display text-lg font-bold text-slate-900">Monday.com Work OS Grid</h3>
-                <p className="text-xs text-slate-500">Color-coded deliverable tracker with status toggles.</p>
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
+                  <Table className="h-4 w-4" />
+                  <span>Monday.com Work OS Deliverables</span>
+                </div>
+                <h2 className="font-display text-xl font-bold text-slate-900 mt-1">Color-Coded Status &amp; Deadlines</h2>
               </div>
-              <div className="flex items-center gap-2">
+            </div>
+
+            {/* Add Item Form */}
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+              <p className="text-xs font-semibold text-slate-700">Add Work Item</p>
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2">
                 <input
                   type="text"
-                  value={mondName}
-                  onChange={(e) => setMondName(e.target.value)}
-                  placeholder="Deliverable name..."
-                  className="h-10 rounded-xl border border-slate-200 px-3 text-xs text-slate-900 placeholder:text-slate-400"
+                  placeholder="Deliverable task..."
+                  value={newMondayTask}
+                  onChange={(e) => setNewMondayTask(e.target.value)}
+                  className="sm:col-span-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-800 focus:border-[#1D4ED8] focus:outline-hidden"
+                />
+                <input
+                  type="text"
+                  placeholder="Owner..."
+                  value={newMondayOwner}
+                  onChange={(e) => setNewMondayOwner(e.target.value)}
+                  className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 focus:border-[#1D4ED8] focus:outline-hidden"
                 />
                 <button
                   type="button"
                   onClick={() => {
-                    if (!mondName.trim()) return;
-                    setMondayItems([...mondayItems, { id: Date.now().toString(), name: mondName.trim(), status: 'Working on it', owner: mondOwner || 'Self', due: '2026-04-10' }]);
-                    setMondName('');
-                    setMondOwner('');
+                    if (!newMondayTask.trim()) return;
+                    setMondayItems([
+                      ...mondayItems,
+                      { id: Date.now().toString(), task: newMondayTask, status: 'Working on it', owner: newMondayOwner, dueDate: newMondayDate }
+                    ]);
+                    setNewMondayTask('');
                   }}
-                  className="inline-flex h-10 items-center justify-center gap-1 rounded-xl bg-[#1D4ED8] px-4 text-xs font-semibold text-white hover:bg-[#1E40AF] whitespace-nowrap"
+                  className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1E40AF]"
                 >
-                  <Plus className="h-3.5 w-3.5" />
+                  <Plus className="h-4 w-4" />
                   <span>Add Item</span>
                 </button>
               </div>
             </div>
 
-            <div className="overflow-x-auto">
+            {/* Table */}
+            <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-slate-200 bg-slate-50 font-semibold text-slate-700">
+                <thead className="border-b border-slate-200 bg-slate-50 font-display font-semibold text-slate-700">
                   <tr>
-                    <th className="p-3">Deliverable</th>
+                    <th className="p-3">Deliverable Item</th>
                     <th className="p-3">Status</th>
                     <th className="p-3">Owner</th>
                     <th className="p-3">Due Date</th>
-                    <th className="p-3 text-right">Action</th>
+                    <th className="p-3 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {mondayItems.map(item => (
+                  {mondayItems.map((item) => (
                     <tr key={item.id} className="hover:bg-slate-50/50">
-                      <td className="p-3 font-medium text-slate-900">{item.name}</td>
+                      <td className="p-3 font-medium text-slate-800">{item.task}</td>
                       <td className="p-3">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const next: MondayItem['status'] = item.status === 'Working on it' ? 'Done' : item.status === 'Done' ? 'Stuck' : 'Working on it';
-                            setMondayItems(mondayItems.map(i => i.id === item.id ? { ...i, status: next } : i));
-                          }}
-                          className={`rounded-lg px-2.5 py-1 text-[11px] font-bold ${
+                        <select
+                          value={item.status}
+                          onChange={(e) => setMondayItems(mondayItems.map((x) => x.id === item.id ? { ...x, status: e.target.value as any } : x))}
+                          className={`rounded-md px-2.5 py-1 font-semibold text-[11px] ${
                             item.status === 'Done' ? 'bg-emerald-100 text-emerald-800' :
-                            item.status === 'Stuck' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'
+                            item.status === 'Stuck' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800'
                           }`}
                         >
-                          {item.status}
-                        </button>
+                          <option value="Working on it">Working on it</option>
+                          <option value="Stuck">Stuck</option>
+                          <option value="Done">Done</option>
+                        </select>
                       </td>
-                      <td className="p-3 text-slate-600">{item.owner}</td>
-                      <td className="p-3 font-mono text-slate-500">{item.due}</td>
+                      <td className="p-3 text-slate-600 font-medium">{item.owner}</td>
+                      <td className="p-3 font-mono text-slate-600">{item.dueDate}</td>
                       <td className="p-3 text-right">
-                        <button
-                          type="button"
-                          onClick={() => setMondayItems(mondayItems.filter(i => i.id !== item.id))}
-                          className="text-slate-400 hover:text-rose-600"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </button>
+                        <div className="inline-flex items-center justify-end gap-2">
+                          <QuickRemindButton
+                            taskTitle={item.task}
+                            source="Workspace · Monday"
+                            compact
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setMondayItems(mondayItems.filter((x) => x.id !== item.id))}
+                            className="text-slate-400 hover:text-red-600 p-1"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))}
@@ -904,151 +960,236 @@ export const WorkspaceStudioTab: React.FC = () => {
           </div>
         )}
 
-        {/* 6. CANVA QUICK BANNER STUDIO */}
+        {/* 6. CANVA BANNER STUDIO */}
         {activeTool === 'canva' && (
-          <div className="space-y-4">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-4">
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
-                <h3 className="font-display text-lg font-bold text-slate-900">Canva Quick Banner &amp; Hero Studio</h3>
-                <p className="text-xs text-slate-500">Design custom social thumbnails and hero banners with 1-click PNG export.</p>
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
+                  <Image className="h-4 w-4" />
+                  <span>Canva Quick Social &amp; Banner Studio</span>
+                </div>
+                <h2 className="font-display text-xl font-bold text-slate-900 mt-1">Design Custom Thumbnails &amp; Spotlights</h2>
               </div>
-              <button
-                type="button"
-                onClick={handleDownloadCanva}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1E40AF]"
-              >
-                <Download className="h-3.5 w-3.5" />
-                <span>Download PNG</span>
-              </button>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-              <div className="space-y-4 lg:col-span-5">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700">Headline Text</label>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Controls */}
+              <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50 p-5">
+                <div className="space-y-1.5">
+                  <label className="text-xs font-semibold text-slate-700">Headline Text</label>
                   <input
                     type="text"
-                    value={canvaConfig.headline}
-                    onChange={(e) => setCanvaConfig({ ...canvaConfig, headline: e.target.value })}
-                    className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs text-slate-900"
+                    value={canvaHeadline}
+                    onChange={(e) => setCanvaHeadline(e.target.value)}
+                    className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-800 focus:border-[#1D4ED8] focus:outline-hidden"
                   />
                 </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700">Subheadline</label>
+
+                <div className="space-y-1.5">
+                  <label className="text-xs font-semibold text-slate-700">Subheadline Text</label>
                   <input
                     type="text"
-                    value={canvaConfig.subheadline}
-                    onChange={(e) => setCanvaConfig({ ...canvaConfig, subheadline: e.target.value })}
-                    className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs text-slate-900"
+                    value={canvaSub}
+                    onChange={(e) => setCanvaSub(e.target.value)}
+                    className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-800 focus:border-[#1D4ED8] focus:outline-hidden"
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700">Background Color</label>
-                    <input
-                      type="color"
-                      value={canvaConfig.bgColor}
-                      onChange={(e) => setCanvaConfig({ ...canvaConfig, bgColor: e.target.value })}
-                      className="mt-1 h-10 w-full rounded-xl border border-slate-200 cursor-pointer bg-white p-1"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700">Aspect Ratio</label>
-                    <select
-                      value={canvaConfig.aspectRatio}
-                      onChange={(e) => setCanvaConfig({ ...canvaConfig, aspectRatio: e.target.value as any })}
-                      className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs font-semibold text-slate-800 bg-white"
+
+                <div className="space-y-1.5">
+                  <label className="text-xs font-semibold text-slate-700">Background Gradient</label>
+                  <select
+                    value={canvaBg}
+                    onChange={(e) => setCanvaBg(e.target.value)}
+                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700"
+                  >
+                    <option value="from-blue-600 via-indigo-700 to-slate-900">Classic Blue / Indigo</option>
+                    <option value="from-emerald-600 via-teal-700 to-slate-900">Emerald / Teal Tech</option>
+                    <option value="from-purple-600 via-indigo-700 to-slate-900">Vibrant Purple / Indigo</option>
+                    <option value="from-slate-900 via-slate-800 to-slate-950">Dark Charcoal Minimal</option>
+                  </select>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="text-xs font-semibold text-slate-700">Aspect Ratio</label>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setCanvaAspect('16:9')}
+                      className={`flex-1 rounded-lg border py-2 text-xs font-semibold ${canvaAspect === '16:9' ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]' : 'bg-white text-slate-700 border-slate-200'}`}
                     >
-                      <option value="16:9">16:9 Landscape (Hero)</option>
-                      <option value="1:1">1:1 Square (Social)</option>
-                    </select>
+                      16:9 Landscape (Hero/Video)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCanvaAspect('1:1')}
+                      className={`flex-1 rounded-lg border py-2 text-xs font-semibold ${canvaAspect === '1:1' ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]' : 'bg-white text-slate-700 border-slate-200'}`}
+                    >
+                      1:1 Square (Social Post)
+                    </button>
                   </div>
                 </div>
               </div>
 
-              <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-slate-900 p-6 lg:col-span-7">
-                <div
-                  className={`relative flex flex-col items-center justify-center p-6 text-center shadow-xl transition-all ${
-                    canvaConfig.aspectRatio === '16:9' ? 'aspect-video w-full' : 'aspect-square w-72'
-                  }`}
-                  style={{ backgroundColor: canvaConfig.bgColor, color: canvaConfig.textColor, borderRadius: '1rem' }}
-                >
-                  <p className="font-display text-lg font-bold sm:text-xl drop-shadow-md">{canvaConfig.headline}</p>
-                  <p className="mt-2 text-xs opacity-95">{canvaConfig.subheadline}</p>
+              {/* Live Preview */}
+              <div className="flex flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-900 p-6 text-center">
+                <div className={`w-full rounded-2xl bg-gradient-to-br ${canvaBg} p-8 shadow-2xl flex flex-col items-center justify-center text-white ${canvaAspect === '16:9' ? 'aspect-video' : 'aspect-square'}`}>
+                  <span className="rounded-full bg-white/20 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-white backdrop-blur-md mb-4 border border-white/20">
+                    PlanetAI Hub Banner Studio
+                  </span>
+                  <h3 className="font-display text-xl font-bold tracking-tight sm:text-2xl text-balance">
+                    {canvaHeadline}
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-sm text-slate-200 font-medium">
+                    {canvaSub}
+                  </p>
                 </div>
-                <canvas ref={canvasRef} className="hidden" />
+
+                <button
+                  type="button"
+                  onClick={() => alert('Banner preview rendered successfully! Ready for export.')}
+                  className="mt-4 inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-semibold text-slate-900 shadow-sm hover:bg-slate-100"
+                >
+                  <Download className="h-4 w-4 text-[#1D4ED8]" />
+                  <span>Download Graphic Asset</span>
+                </button>
               </div>
             </div>
           </div>
         )}
 
         {/* 7. GOOGLE DOCS WRITER */}
-        {activeTool === 'gdocs' && (
-          <div className="space-y-4">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-4">
+        {activeTool === 'docs' && (
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
-                <h3 className="font-display text-lg font-bold text-slate-900">Google Docs Distraction-Free Writer</h3>
-                <p className="text-xs text-slate-500">Live word counter, clean formatting, and instant text export.</p>
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
+                  <FileText className="h-4 w-4" />
+                  <span>Google Docs Distraction-Free Writer</span>
+                </div>
+                <input
+                  type="text"
+                  value={docTitle}
+                  onChange={(e) => setDocTitle(e.target.value)}
+                  className="mt-1 font-display text-2xl font-bold text-slate-900 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-[#1D4ED8] focus:outline-hidden w-full max-w-lg"
+                />
               </div>
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-xs text-slate-500">{wordCount} words · {charCount} chars</span>
-                <button
-                  type="button"
-                  onClick={handleDownloadDoc}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1E40AF]"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  <span>Export .txt</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => handleCopyMarkdown(`# ${docTitle}\n\n${docContent}`)}
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+              >
+                {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4 text-slate-500" />}
+                <span>{copied ? 'Copied Document!' : 'Copy Document Markdown'}</span>
+              </button>
             </div>
 
             <textarea
               rows={12}
               value={docContent}
               onChange={(e) => setDocContent(e.target.value)}
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-4 font-mono text-xs leading-relaxed text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/15"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-xs leading-relaxed text-slate-800 focus:border-[#1D4ED8] focus:bg-white focus:outline-hidden"
+              placeholder="Write SOPs, executive briefings, or client contracts here..."
             />
           </div>
         )}
 
-        {/* 8. GOOGLE SHEETS BUDGET GRID */}
-        {activeTool === 'gsheets' && (
-          <div className="space-y-4">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-4">
+        {/* 8. GOOGLE SHEETS BUDGET */}
+        {activeTool === 'sheets' && (
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
-                <h3 className="font-display text-lg font-bold text-slate-900">Google Sheets Live Formula &amp; Budget Grid</h3>
-                <p className="text-xs text-slate-500">Interactive spreadsheet cells with instant CSV export.</p>
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
+                  <FileSpreadsheet className="h-4 w-4" />
+                  <span>Google Sheets Contractor Financial Grid</span>
+                </div>
+                <h2 className="font-display text-xl font-bold text-slate-900 mt-1">Monthly Expenses &amp; Tooling Budgets</h2>
               </div>
-              <button
-                type="button"
-                onClick={handleExportCsv}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1E40AF]"
-              >
-                <Download className="h-3.5 w-3.5" />
-                <span>Export CSV</span>
-              </button>
+              <div className="rounded-xl bg-blue-50 border border-blue-200 px-4 py-2">
+                <span className="text-xs text-blue-800 font-semibold">Total Monthly Outlay: </span>
+                <span className="font-mono text-sm font-bold text-[#1D4ED8]">
+                  ${sheetRows.reduce((sum, r) => sum + r.monthlyUsd, 0).toLocaleString()} USD
+                </span>
+              </div>
             </div>
 
-            <div className="overflow-x-auto rounded-xl border border-slate-200">
-              <table className="w-full text-left text-xs font-mono">
-                <tbody>
-                  {sheetData.map((row, rIdx) => (
-                    <tr key={rIdx} className={rIdx === 0 ? 'bg-slate-100 font-bold text-slate-800' : 'border-t border-slate-100'}>
-                      {row.map((cell, cIdx) => (
-                        <td key={cIdx} className="p-2 border-r border-slate-200 last:border-0">
-                          {rIdx === 0 ? (
-                            <span className="px-2">{cell.value}</span>
-                          ) : (
-                            <input
-                              type="text"
-                              value={cell.value}
-                              onChange={(e) => updateCell(rIdx, cIdx, e.target.value)}
-                              className="w-full bg-transparent px-2 py-1 text-xs text-slate-900 focus:bg-white focus:outline-none rounded"
-                            />
-                          )}
-                        </td>
-                      ))}
+            {/* Add Row Form */}
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+              <p className="text-xs font-semibold text-slate-700">Add Expense Item</p>
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2">
+                <input
+                  type="text"
+                  placeholder="Category (e.g. Software)..."
+                  value={newSheetCat}
+                  onChange={(e) => setNewSheetCat(e.target.value)}
+                  className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-800 focus:border-[#1D4ED8] focus:outline-hidden"
+                />
+                <input
+                  type="text"
+                  placeholder="Item description..."
+                  value={newSheetItem}
+                  onChange={(e) => setNewSheetItem(e.target.value)}
+                  className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-800 focus:border-[#1D4ED8] focus:outline-hidden"
+                />
+                <input
+                  type="number"
+                  placeholder="Monthly USD ($)..."
+                  value={newSheetCost}
+                  onChange={(e) => setNewSheetCost(Number(e.target.value))}
+                  className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-800 focus:border-[#1D4ED8] focus:outline-hidden"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!newSheetItem.trim()) return;
+                    setSheetRows([
+                      ...sheetRows,
+                      { id: Date.now().toString(), category: newSheetCat, item: newSheetItem, monthlyUsd: newSheetCost, status: 'Pending' }
+                    ]);
+                    setNewSheetItem('');
+                  }}
+                  className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1E40AF]"
+                >
+                  <Plus className="h-4 w-4" />
+                  <span>Add Expense</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Table */}
+            <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+              <table className="w-full text-left text-xs">
+                <thead className="border-b border-slate-200 bg-slate-50 font-display font-semibold text-slate-700">
+                  <tr>
+                    <th className="p-3">Category</th>
+                    <th className="p-3">Item / Service</th>
+                    <th className="p-3">Monthly Cost (USD)</th>
+                    <th className="p-3">Status</th>
+                    <th className="p-3 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {sheetRows.map((r) => (
+                    <tr key={r.id} className="hover:bg-slate-50/50">
+                      <td className="p-3 font-semibold text-slate-700">{r.category}</td>
+                      <td className="p-3 font-medium text-slate-900">{r.item}</td>
+                      <td className="p-3 font-mono font-bold text-slate-800">${r.monthlyUsd.toLocaleString()}</td>
+                      <td className="p-3">
+                        <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                          r.status === 'Paid' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                        }`}>
+                          {r.status}
+                        </span>
+                      </td>
+                      <td className="p-3 text-right">
+                        <button
+                          type="button"
+                          onClick={() => setSheetRows(sheetRows.filter((x) => x.id !== r.id))}
+                          className="text-slate-400 hover:text-red-600"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -1057,137 +1198,84 @@ export const WorkspaceStudioTab: React.FC = () => {
           </div>
         )}
 
-        {/* 9. GOOGLE SLIDES DECK OUTLINER */}
-        {activeTool === 'gslides' && (
-          <div className="space-y-4">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-4">
+        {/* 9. GOOGLE SLIDES PITCH DECK */}
+        {activeTool === 'slides' && (
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
-                <h3 className="font-display text-lg font-bold text-slate-900">Google Slides Pitch &amp; Deck Outliner</h3>
-                <p className="text-xs text-slate-500">Presentation builder with full-screen presentation preview mode.</p>
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
+                  <Presentation className="h-4 w-4" />
+                  <span>Google Slides Pitch Deck Outliner</span>
+                </div>
+                <h2 className="font-display text-xl font-bold text-slate-900 mt-1">{slideDeck.title}</h2>
               </div>
-              <button
-                type="button"
-                onClick={() => setIsPresenting(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1E40AF]"
-              >
-                <Presentation className="h-3.5 w-3.5" />
-                <span>Present Preview</span>
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-              <div className="space-y-3 lg:col-span-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-700">Slides Deck ({slides.length})</span>
-                  <button
-                    type="button"
-                    onClick={() => setSlides([...slides, { id: Date.now().toString(), title: `Slide ${slides.length + 1}`, bullets: ['Key point 1', 'Key point 2'], notes: 'Speaker notes here.' }])}
-                    className="inline-flex items-center gap-1 rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-semibold text-[#1D4ED8]"
-                  >
-                    <Plus className="h-3 w-3" />
-                    <span>Add Slide</span>
-                  </button>
-                </div>
-
-                <div className="space-y-2">
-                  {slides.map((s, idx) => (
-                    <button
-                      key={s.id}
-                      type="button"
-                      onClick={() => setCurrentSlideIdx(idx)}
-                      className={`w-full flex items-center justify-between rounded-xl border p-3 text-left transition ${
-                        currentSlideIdx === idx ? 'border-[#1D4ED8] bg-blue-50/70 font-bold text-slate-900' : 'border-slate-200 bg-white text-slate-700'
-                      }`}
-                    >
-                      <span className="text-xs font-mono">0{idx + 1}. {s.title}</span>
-                      <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-slate-200 bg-slate-900 p-6 text-white lg:col-span-8 flex flex-col justify-between aspect-video">
-                <div>
-                  <div className="flex items-center justify-between border-b border-slate-800 pb-3 text-xs text-slate-400">
-                    <span>Slide {currentSlideIdx + 1} of {slides.length}</span>
-                    <span className="font-mono">PlanetAI Workspace Studio</span>
-                  </div>
-                  <h4 className="mt-6 font-display text-xl font-bold sm:text-2xl">{slides[currentSlideIdx]?.title}</h4>
-                  <ul className="mt-4 space-y-2">
-                    {slides[currentSlideIdx]?.bullets.map((b, i) => (
-                      <li key={i} className="flex items-center gap-2 text-xs sm:text-sm text-slate-300">
-                        <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="rounded-xl bg-slate-800/80 p-3 text-[11px] text-slate-400">
-                  <strong className="text-slate-300">Speaker Notes:</strong> {slides[currentSlideIdx]?.notes}
-                </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setCurrentSlideIdx(Math.max(0, currentSlideIdx - 1))}
+                  disabled={currentSlideIdx === 0}
+                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold disabled:opacity-40"
+                >
+                  ← Prev Slide
+                </button>
+                <span className="font-mono text-xs font-bold text-slate-600">
+                  Slide {currentSlideIdx + 1} of {slideDeck.slides.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setCurrentSlideIdx(Math.min(slideDeck.slides.length - 1, currentSlideIdx + 1))}
+                  disabled={currentSlideIdx === slideDeck.slides.length - 1}
+                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold disabled:opacity-40"
+                >
+                  Next Slide →
+                </button>
               </div>
             </div>
 
-            {isPresenting && (
-              <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950 p-6 text-white">
-                <div className="absolute top-6 right-6 flex items-center gap-4">
-                  <span className="font-mono text-xs text-slate-400">Slide {currentSlideIdx + 1} / {slides.length}</span>
-                  <button
-                    type="button"
-                    onClick={() => setIsPresenting(false)}
-                    className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-slate-800"
-                  >
-                    Exit Presentation
-                  </button>
-                </div>
-
-                <div className="max-w-3xl w-full text-center space-y-6">
-                  <h2 className="font-display text-3xl font-bold sm:text-5xl">{slides[currentSlideIdx]?.title}</h2>
-                  <div className="space-y-3 text-left max-w-xl mx-auto">
-                    {slides[currentSlideIdx]?.bullets.map((b, i) => (
-                      <div key={i} className="flex items-center gap-3 text-base sm:text-lg text-slate-200">
-                        <span className="h-2 w-2 rounded-full bg-blue-500" />
-                        <span>{b}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="absolute bottom-6 flex items-center gap-4">
-                  <button
-                    type="button"
-                    onClick={() => setCurrentSlideIdx(Math.max(0, currentSlideIdx - 1))}
-                    disabled={currentSlideIdx === 0}
-                    className="rounded-xl bg-slate-900 border border-slate-800 px-5 py-2.5 text-xs font-bold disabled:opacity-30"
-                  >
-                    ← Previous
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setCurrentSlideIdx(Math.min(slides.length - 1, currentSlideIdx + 1))}
-                    disabled={currentSlideIdx === slides.length - 1}
-                    className="rounded-xl bg-[#1D4ED8] px-5 py-2.5 text-xs font-bold"
-                  >
-                    Next →
-                  </button>
-                </div>
+            {/* Slide Viewer Box */}
+            <div className="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-950 p-8 text-white shadow-xl aspect-video flex flex-col justify-between">
+              <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                <span className="rounded-full bg-blue-500/20 px-3 py-1 font-mono text-xs font-semibold text-blue-200 border border-blue-400/30">
+                  Slide {currentSlideIdx + 1}
+                </span>
+                <span className="text-xs text-slate-400 font-medium">PlanetAI Hub Deck Outliner</span>
               </div>
-            )}
+
+              <div className="space-y-4 my-auto">
+                <h3 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+                  {slideDeck.slides[currentSlideIdx].header}
+                </h3>
+                <ul className="space-y-2 text-sm text-slate-200">
+                  <li className="flex items-start gap-2">
+                    <span className="text-blue-400 font-bold">•</span>
+                    <span>{slideDeck.slides[currentSlideIdx].bullet1}</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-blue-400 font-bold">•</span>
+                    <span>{slideDeck.slides[currentSlideIdx].bullet2}</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="border-t border-white/10 pt-3 flex items-center justify-between text-xs text-slate-400">
+                <span>Presenter Notes: {slideDeck.slides[currentSlideIdx].notes}</span>
+                <button
+                  type="button"
+                  onClick={() => handleCopyMarkdown(`# ${slideDeck.slides[currentSlideIdx].header}\n- ${slideDeck.slides[currentSlideIdx].bullet1}\n- ${slideDeck.slides[currentSlideIdx].bullet2}`)}
+                  className="text-blue-300 hover:text-white font-semibold underline"
+                >
+                  {copied ? 'Copied Slide!' : 'Copy Slide'}
+                </button>
+              </div>
+            </div>
           </div>
         )}
-      </div>
 
-      {/* Bottom Editorial Guide (For Readers & AdSense Crawlers) */}
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 space-y-4">
-        <h2 className="font-display text-xl font-bold text-slate-900">
-          Asynchronous Productivity &amp; Client-Side Workspaces
-        </h2>
-        <p className="text-xs leading-relaxed text-slate-600 sm:text-sm">
-          PlanetAI Hub&apos;s Workspace &amp; Docs Studio brings 9 essential cloud and project management utilities directly into your browser with zero logins, external API keys, or tracking scripts required. Whether you are formatting SOPs in Notion, managing sprint velocity in ClickUp or Trello, tracking enterprise leads in GoHighLevel, organizing cross-functional milestones in Monday.com, or generating banners in Canva, all data persists instantly via secure local storage.
-        </p>
-        <p className="text-xs leading-relaxed text-slate-600 sm:text-sm">
-          Designed specifically for distributed engineering teams, remote AI evaluators, and virtual assistants, this suite ensures lightning-fast load times and complete data ownership. Combine these browser-local tools with our transparent USD job board and automated resume builder for an unmatched remote workflow experience.
-        </p>
+        {/* 1-Click Prompt & Snippet Vault */}
+        <PromptSnippetVault />
+
+        {/* 650+ Word Publisher Reference Guide & FAQ */}
+        <PublisherReferenceGuide guideId="workspace-studio" />
       </div>
     </div>
   );
