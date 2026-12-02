@@ -2104,7 +2104,7 @@ export const ZaragosaCopilot: React.FC<ZaragosaCopilotProps> = ({
               setIsOpen(true);
             }}
             aria-label="Open Zaragosa AI Site Copilot"
-            className="inline-flex max-w-fit items-center gap-2.5 whitespace-nowrap rounded-full bg-blue-600 px-4 py-3 text-xs font-semibold text-white shadow-lg shadow-blue-600/30 transition-all hover:scale-[1.02] hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 p-0 text-xs font-semibold text-white shadow-lg shadow-blue-600/30 transition-all hover:scale-[1.02] hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:h-auto sm:w-auto sm:max-w-fit sm:gap-2.5 sm:whitespace-nowrap sm:px-4 sm:py-3"
           >
             <span className="relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15">
               <Mic className="h-3.5 w-3.5 text-white" aria-hidden="true" />
@@ -2113,8 +2113,8 @@ export const ZaragosaCopilot: React.FC<ZaragosaCopilotProps> = ({
                 className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-blue-600 bg-emerald-400"
               />
             </span>
-            <span className="font-display tracking-tight">Ask Zaragosa</span>
-            <ZaragosaPlanetSparkleIcon className="h-3.5 w-3.5 shrink-0 text-blue-100" />
+            <span className="hidden font-display tracking-tight sm:inline">Ask Zaragosa</span>
+            <ZaragosaPlanetSparkleIcon className="hidden h-3.5 w-3.5 shrink-0 text-blue-100 sm:inline-block" />
           </button>
         </div>
       )}
