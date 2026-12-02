@@ -67,6 +67,7 @@ export const ApplicationTrackerPanel: React.FC<ApplicationTrackerPanelProps> = (
   onOpenPrepKitByTrackedJob,
   onBrowseJobs,
 }) => {
+  const safeTrackedJobs = Array.isArray(trackedJobs) ? trackedJobs : [];
   const [selectedStatus, setSelectedStatus] =
     useState<ApplicationStatus>('Saved');
   const [showAllStatuses, setShowAllStatuses] = useState(false);
@@ -87,19 +88,18 @@ export const ApplicationTrackerPanel: React.FC<ApplicationTrackerPanelProps> = (
       'Interview / Assessment': 0,
       Offer: 0,
     };
-    for (const item of Array.isArray(trackedJobs) ? trackedJobs : []) {
+    for (const item of safeTrackedJobs) {
       if (item && item.status in counts) {
         counts[item.status] += 1;
       }
     }
     return counts;
-  }, [trackedJobs]);
+  }, [safeTrackedJobs]);
 
   const visibleEntries = useMemo(() => {
-    const safeTracked = Array.isArray(trackedJobs) ? trackedJobs : [];
-    if (showAllStatuses) return safeTracked;
-    return safeTracked.filter((item) => item.status === selectedStatus);
-  }, [trackedJobs, showAllStatuses, selectedStatus]);
+    if (showAllStatuses) return safeTrackedJobs;
+    return safeTrackedJobs.filter((item) => item && item.status === selectedStatus);
+  }, [safeTrackedJobs, showAllStatuses, selectedStatus]);
 
   const handleAddSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -141,7 +141,7 @@ export const ApplicationTrackerPanel: React.FC<ApplicationTrackerPanelProps> = (
               1-Click Job Application Pipeline
             </span>
             <span className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-mono text-[11px] font-bold text-blue-700 tabular-nums">
-              {trackedJobs.length} Tracked
+              {safeTrackedJobs.length} Tracked
             </span>
           </div>
           <h3 className="font-display text-xl font-bold tracking-tight text-slate-900">
@@ -164,8 +164,8 @@ export const ApplicationTrackerPanel: React.FC<ApplicationTrackerPanelProps> = (
           >
             <span>
               {showAllStatuses
-                ? `Showing All (${trackedJobs.length})`
-                : `View All Stages (${trackedJobs.length})`}
+                ? `Showing All (${safeTrackedJobs.length})`
+                : `View All Stages (${safeTrackedJobs.length})`}
             </span>
           </button>
 
@@ -318,12 +318,12 @@ export const ApplicationTrackerPanel: React.FC<ApplicationTrackerPanelProps> = (
             <Briefcase className="h-5 w-5" aria-hidden="true" />
           </div>
           <h4 className="mt-3 font-display text-base font-bold text-slate-900">
-            {trackedJobs.length === 0
+            {safeTrackedJobs.length === 0
               ? 'Your application pipeline is empty'
               : `No roles in "${selectedStatus}" yet`}
           </h4>
           <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-slate-600">
-            {trackedJobs.length === 0
+            {safeTrackedJobs.length === 0
               ? 'Click "+ Track Job" on any Remote AI job card to add it in 1 click, or log an external application above.'
               : 'Use the status dropdown on any tracked role to move it into this stage, or view all stages.'}
           </p>
@@ -337,13 +337,13 @@ export const ApplicationTrackerPanel: React.FC<ApplicationTrackerPanelProps> = (
                 <span>Browse Remote Jobs</span>
               </button>
             )}
-            {trackedJobs.length > 0 && !showAllStatuses && (
+            {safeTrackedJobs.length > 0 && !showAllStatuses && (
               <button
                 type="button"
                 onClick={() => setShowAllStatuses(true)}
                 className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
               >
-                <span>Show All Tracked ({trackedJobs.length})</span>
+                <span>Show All Tracked ({safeTrackedJobs.length})</span>
               </button>
             )}
           </div>
@@ -351,7 +351,7 @@ export const ApplicationTrackerPanel: React.FC<ApplicationTrackerPanelProps> = (
       ) : (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {visibleEntries.map((entry) => {
-            const statusStyle = STATUS_STYLE_MAP[entry.status];
+            const statusStyle = STATUS_STYLE_MAP[entry.status] || STATUS_STYLE_MAP.Saved;
             return (
               <article
                 key={entry.jobId}
