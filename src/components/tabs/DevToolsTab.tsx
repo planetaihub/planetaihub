@@ -12,6 +12,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { BrandAvatar } from '../BrandAvatar';
+import { HilltopBanner } from '../HilltopBanner';
 import { PublisherReferenceGuide } from '../PublisherReferenceGuide';
 import {
   B2BCloudWebSuite,
@@ -267,6 +268,8 @@ export const DevToolsTab: React.FC<DevToolsTabProps> = ({
           </button>
         </div>
       </div>
+
+      <HilltopBanner scriptSrc="//massivesalad.com/bLXjVLsFd.GklS0kYlWVc-/zeUm/9muaZXU_lkkfPuTbcy2eO/D/EL5VMnDTURthN/z/Ym4UMITykNwIO/QB" />
 
       {/* Mode 1: B2B Cloud & Web Utilities */}
       {devSection === 'b2b-utilities' ? (
