@@ -51,28 +51,32 @@ export const HeroSpotlightShowcase: React.FC<HeroSpotlightShowcaseProps> = ({
 
   const isCustomActive = selectedId === 'custom' && Boolean(customSpotlight && customPlayable);
 
-  const displayCompany = isCustomActive && customSpotlight
-    ? customSpotlight.company
-    : selectedPreset.company;
-  const displayDomain = isCustomActive && customSpotlight
-    ? customSpotlight.domain
-    : selectedPreset.domain;
-  const displayRole = isCustomActive && customSpotlight
-    ? customSpotlight.tagline
-    : selectedPreset.roleTitle;
-  const displayPayBand = isCustomActive && customSpotlight
-    ? customSpotlight.payRange
-    : selectedPreset.payBand;
+  const displayCompany =
+    isCustomActive && customSpotlight?.company
+      ? customSpotlight.company
+      : selectedPreset.company;
+  const displayDomain =
+    isCustomActive && customSpotlight?.domain
+      ? customSpotlight.domain
+      : selectedPreset.domain;
+  const displayRole =
+    isCustomActive && customSpotlight?.tagline
+      ? customSpotlight.tagline
+      : selectedPreset.roleTitle;
+  const displayPayBand =
+    isCustomActive && customSpotlight?.payRange
+      ? customSpotlight.payRange
+      : selectedPreset.payBand;
   const displayRequirements = isCustomActive && customSpotlight
     ? [
-        customSpotlight.summary,
-        `Verified transparent USD compensation (${customSpotlight.payRange})`,
+        customSpotlight.summary || `${displayCompany} remote role opening`,
+        `Verified transparent USD compensation (${displayPayBand})`,
         'Direct employer ATS link with async remote screening',
       ]
     : selectedPreset.requirements;
 
   const directApplyHref = isCustomActive && customSpotlight
-    ? `https://${customSpotlight.domain.replace(/^https?:\/\//, '')}`
+    ? `https://${String(displayDomain || 'planetaihub.com').replace(/^https?:\/\//, '')}`
     : resolveSpotlightApplyUrl(selectedPreset);
 
   const handleLoadResume = () => {
