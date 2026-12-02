@@ -205,6 +205,14 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
   onOpenPrepKit,
   externalSearchTrigger,
 }) => {
+  const safeSavedJobIds = Array.isArray(savedJobIds) ? savedJobIds : [];
+  const safePostedJobs = Array.isArray(postedJobs) ? postedJobs : [];
+  const safeTrackedJobs = Array.isArray(trackedJobs) ? trackedJobs : [];
+  const safeJobNotes =
+    jobNotes && typeof jobNotes === 'object' && !Array.isArray(jobNotes)
+      ? jobNotes
+      : {};
+
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<'All' | JobCategory>(
     'All'
@@ -369,11 +377,11 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
 
   const allJobs = useMemo(
     () => [
-      ...(Array.isArray(postedJobs) ? postedJobs : []),
+      ...safePostedJobs.filter((j) => Boolean(j && typeof j === 'object')),
       ...(Array.isArray(REMOTE_JOBS) ? REMOTE_JOBS : []),
       ...(Array.isArray(liveAtsJobs) ? liveAtsJobs : []),
     ],
-    [postedJobs, liveAtsJobs]
+    [safePostedJobs, liveAtsJobs]
   );
 
   // Auto-open shared job modal if visited via ?job=<id>
@@ -388,9 +396,9 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
   }, [allJobs]);
 
   const featuredJobs = useMemo(() => {
-    const safePosted = Array.isArray(postedJobs) ? postedJobs : [];
+    const validPosted = safePostedJobs.filter((j) => Boolean(j && typeof j === 'object'));
     const safeRemote = Array.isArray(REMOTE_JOBS) ? REMOTE_JOBS : [];
-    const picks: JobListing[] = [...safePosted.slice(0, 2)];
+    const picks: JobListing[] = [...validPosted.slice(0, 2)];
     for (const job of safeRemote) {
       if (job.featured && !picks.some((p) => p.id === job.id)) {
         picks.push(job);
@@ -404,7 +412,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
       }
     }
     return picks.slice(0, 4);
-  }, [postedJobs]);
+  }, [safePostedJobs]);
 
   const todaysTier1Drops = useMemo(
     () => getTodaysTopTier1Drops(Array.isArray(REMOTE_JOBS) ? REMOTE_JOBS : [], getLocalDateKey()),
@@ -423,16 +431,18 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
   }, []);
 
   const savedSet = useMemo(
-    () => new Set(Array.isArray(savedJobIds) ? savedJobIds : []),
-    [savedJobIds]
+    () => new Set(safeSavedJobIds),
+    [safeSavedJobIds]
   );
   const trackedById = useMemo(() => {
     const map = new Map<string, TrackedJobEntry>();
-    for (const item of Array.isArray(trackedJobs) ? trackedJobs : []) {
-      map.set(item.jobId, item);
+    for (const item of safeTrackedJobs) {
+      if (item && typeof item.jobId === 'string') {
+        map.set(item.jobId, item);
+      }
     }
     return map;
-  }, [trackedJobs]);
+  }, [safeTrackedJobs]);
 
   const filteredJobs = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -457,7 +467,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
       if (minHourlyUsd > 0 && resolveHourlyCeiling(job) < minHourlyUsd) {
         return false;
       }
-      if (payShownOnly && !job.payRange.includes('$')) {
+      if (payShownOnly && !String(job.payRange || '').includes('$')) {
         return false;
       }
       if (noExperienceOnly) {
@@ -1101,8 +1111,8 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
               <span>
                 {atsSyncStatus === 'syncing'
                   ? 'Syncing ATS...'
-                  : liveAtsJobs.length > 0
-                  ? `Live ATS (${liveAtsJobs.length})`
+                  : (Array.isArray(liveAtsJobs) ? liveAtsJobs : []).length > 0
+                  ? `Live ATS (${(Array.isArray(liveAtsJobs) ? liveAtsJobs : []).length})`
                   : 'Sync Live ATS'}
               </span>
             </button>
@@ -1137,7 +1147,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  Saved ({savedJobIds.length})
+                  Saved ({safeSavedJobIds.length})
                 </button>
                 <button
                   type="button"
@@ -1150,7 +1160,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  Tracker ({trackedJobs.length})
+                  Tracker ({safeTrackedJobs.length})
                 </button>
               </div>
             </div>
@@ -1324,7 +1334,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
       {/* 4. APPLICATION PIPELINE TRACKER OR SCANNABLE COMPACT JOB DIRECTORY */}
       {viewMode === 'tracker' ? (
         <ApplicationTrackerPanel
-          trackedJobs={trackedJobs}
+          trackedJobs={safeTrackedJobs}
           onUpdateStatus={onUpdateTrackedStatus}
           onUpdateFollowUp={onUpdateTrackedFollowUp}
           onUpdateNote={onUpdateTrackedNote}
@@ -1376,7 +1386,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
                     const isSaved = savedSet.has(job.id);
                     const trackedEntry = trackedById.get(job.id);
                     const isTracked = Boolean(trackedEntry);
-                    const hasNote = Boolean(jobNotes[job.id]?.trim());
+                    const hasNote = Boolean(safeJobNotes[job.id]?.trim());
                     const theme = getCompanyTheme(job.company);
 
                     return (
@@ -1622,7 +1632,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
       <JobDetailModal
         job={activeJob}
         isSaved={activeJob ? savedSet.has(activeJob.id) : false}
-        personalNote={activeJob ? jobNotes[activeJob.id] || '' : ''}
+        personalNote={activeJob ? safeJobNotes[activeJob.id] || '' : ''}
         onToggleSave={onToggleSave}
         onUpdateNote={onUpdateJobNote}
         onClose={() => setActiveJob(null)}
