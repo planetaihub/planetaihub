@@ -123,6 +123,8 @@ export const ProductivityTab: React.FC<ProductivityTabProps> = ({
         </div>
       </div>
 
+      <HilltopBanner scriptSrc="//massivesalad.com/b.XTVlsKdaGvlA0oYMWGcR/ye/mo9PuPZ_U/l/kQPuTAcS2UO/DOEr4/OWD/E/tmNKzyYe4GMaTegB4fNTQK" />
+
       <div>
         {activeTool === 'clock' && <ClockAlarmTool />}
         {activeTool === 'pomodoro' && <PomodoroTool />}
@@ -131,8 +133,6 @@ export const ProductivityTab: React.FC<ProductivityTabProps> = ({
         {activeTool === 'ambient' && <AmbientSoundTool />}
         {activeTool === 'calculator' && <CalculatorTool />}
       </div>
-
-      <HilltopBanner scriptSrc="//massivesalad.com/b.XTVlsKdaGvlA0oYMWGcR/ye/mo9PuPZ_U/l/kQPuTAcS2UO/DOEr4/OWD/E/tmNKzyYe4GMaTegB4fNTQK" />
     </section>
   );
 };
