@@ -203,54 +203,14 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
 netlify-badge,
 #netlify-badge,
 [data-netlify-badge],
-[data-netlify-deploy-id],
-body > *:not(#root):not(script):not(style) {
+[data-netlify-deploy-id] {
   display: none !important;
   visibility: hidden !important;
   opacity: 0 !important;
   pointer-events: none !important;
 }
 
-/* Force floating Monetag In-Page Push containers cleanly into the bottom-right corner using pure CSS */
-iframe[src*="monetag"],
-iframe[src*="nap5k"],
-iframe[id*="pf-"],
-div[id*="pf-"],
-div[class*="pf-"],
-body > div[id*="monetag"][style*="position: fixed"],
-body > div[class*="monetag"][style*="position: fixed"],
-body > div[style*="position: fixed"][style*="right"][style*="top"]:not(#root):not([id^="google_"]):not([id^="aswift_"]):not([class*="adsbygoogle"]),
-body > iframe[style*="position: fixed"][style*="right"][style*="top"]:not([id^="google_"]):not([id^="aswift_"]):not([src*="googlesyndication"]):not([src*="doubleclick"]),
-html > div[style*="position: fixed"][style*="right"][style*="top"]:not(body),
-div[data-zone="12395736"] {
-  top: auto !important;
-  bottom: 85px !important;
-  right: 16px !important;
-  z-index: 30 !important;
-}
-
-/* On mobile viewports (< 640px), keep fixed top third-party notifications above bottom controls instead of covering header */
-@media (max-width: 639px) {
-  iframe[src*="monetag"],
-  iframe[src*="nap5k"],
-  iframe[id*="pf-"],
-  div[id*="pf-"],
-  div[class*="pf-"],
-  body > div[id*="monetag"][style*="position: fixed"],
-  body > div[class*="monetag"][style*="position: fixed"],
-  body > div[style*="position: fixed"][style*="top"]:not(#root):not([id^="google_"]):not([id^="aswift_"]):not([class*="adsbygoogle"]),
-  body > iframe[style*="position: fixed"][style*="top"]:not([id^="google_"]):not([id^="aswift_"]):not([src*="googlesyndication"]):not([src*="doubleclick"]),
-  html > div[style*="position: fixed"][style*="top"]:not(body),
-  div[data-zone="12395736"] {
-    top: auto !important;
-    bottom: 80px !important;
-    left: 12px !important;
-    right: 12px !important;
-    z-index: 30 !important;
-  }
-}
-
-/* Mobile Zaragosa Copilot positioning & Monetag stacking order */
+/* Mobile Zaragosa Copilot positioning */
 @media (max-width: 768px) {
   div:has(> button[aria-label="Open Zaragosa AI Site Copilot"]),
   button[aria-label="Open Zaragosa AI Site Copilot"] {
@@ -270,24 +230,4 @@ div[data-zone="12395736"] {
     max-height: 55vh !important;
     z-index: 999 !important;
   }
-
-  div[id*="monetag"],
-  div[class*="monetag"],
-  iframe[src*="monetag"],
-  iframe[src*="nap5k"],
-  iframe[id*="pf-"],
-  div[id*="pf-"],
-  div[class*="pf-"],
-  body > div[id*="monetag"][style*="position: fixed"],
-  body > div[class*="monetag"][style*="position: fixed"],
-  body > div[style*="position: fixed"][style*="right"][style*="top"]:not(#root):not([id^="google_"]):not([id^="aswift_"]):not([class*="adsbygoogle"]),
-  body > iframe[style*="position: fixed"][style*="right"][style*="top"]:not([id^="google_"]):not([id^="aswift_"]):not([src*="googlesyndication"]):not([src*="doubleclick"]),
-  html > div[style*="position: fixed"][style*="right"][style*="top"]:not(body),
-  body > div[style*="position: fixed"][style*="top"]:not(#root):not([id^="google_"]):not([id^="aswift_"]):not([class*="adsbygoogle"]),
-  body > iframe[style*="position: fixed"][style*="top"]:not([id^="google_"]):not([id^="aswift_"]):not([src*="googlesyndication"]):not([src*="doubleclick"]),
-  html > div[style*="position: fixed"][style*="top"]:not(body),
-  div[data-zone="12395736"] {
-    z-index: 99999 !important;
-  }
 }
-
