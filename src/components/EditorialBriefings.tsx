@@ -1631,6 +1631,8 @@ export const EditorialBriefings: React.FC<EditorialBriefingsProps> = ({
         </div>
       </div>
 
+      <HilltopBanner scriptSrc="//massivesalad.com/b.XTVlsKdaGvlA0oYMWGcR/ye/mo9PuPZ_U/l/kQPuTAcS2UO/DOEr4/OWD/E/tmNKzyYe4GMaTegB4fNTQK" />
+
       {/* 3-Column Desktop / 1-Column Mobile Photo-Overlay Grid */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         {visibleBriefings.map((article) => {
@@ -1928,9 +1930,6 @@ export const EditorialBriefings: React.FC<EditorialBriefingsProps> = ({
           </div>
         </div>
       </div>
-
-      {/* Bottom Partner 300x250 Display Banner */}
-      <HilltopBanner scriptSrc="//massivesalad.com/b.XTVlsKdaGvlA0oYMWGcR/ye/mo9PuPZ_U/l/kQPuTAcS2UO/DOEr4/OWD/E/tmNKzyYe4GMaTegB4fNTQK" />
 
       {/* Full Readable Editorial Article Modal */}
       {selectedBriefing && (
