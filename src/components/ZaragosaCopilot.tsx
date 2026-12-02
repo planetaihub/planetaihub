@@ -2095,7 +2095,7 @@ export const ZaragosaCopilot: React.FC<ZaragosaCopilotProps> = ({
   return (
     <>
       {/* Minimized Floating Orb */}
-      <div className="no-print pointer-events-auto visible opacity-100 fixed bottom-5 right-5 z-[9999] flex items-center">
+      <div className={`no-print pointer-events-auto visible opacity-100 fixed ${activeTab === 'jobs' ? 'bottom-24' : 'bottom-5'} right-4 z-[9999] flex items-center sm:bottom-6 sm:right-6`}>
         <button
           type="button"
           onClick={() => {
@@ -2121,7 +2121,7 @@ export const ZaragosaCopilot: React.FC<ZaragosaCopilotProps> = ({
       {isOpen && (
         <aside
           aria-label="Zaragosa AI Site Copilot"
-          className="no-print pointer-events-auto visible opacity-100 fixed bottom-5 right-3 left-3 z-[9999] flex max-h-[46vh] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-xl sm:left-auto sm:right-5 sm:w-[380px] sm:max-h-[440px]"
+          className={`no-print pointer-events-auto visible opacity-100 fixed ${activeTab === 'jobs' ? 'bottom-24' : 'bottom-5'} right-3 left-3 z-[9999] flex max-h-[46vh] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-xl sm:left-auto sm:right-6 sm:w-[380px] sm:max-h-[440px] sm:bottom-6`}
         >
           {/* Header */}
           <div className="flex items-center justify-between gap-1.5 border-b border-slate-200 bg-slate-50 px-3.5 py-2.5">
