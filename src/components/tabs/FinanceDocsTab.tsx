@@ -7,6 +7,7 @@ import {
   ShieldCheck,
   Wallet,
 } from 'lucide-react';
+import { HilltopBanner } from '../HilltopBanner';
 import { PublisherReferenceGuide } from '../PublisherReferenceGuide';
 import { CurrencyConverterTool } from './finance/CurrencyConverterTool';
 import { ExpenseTrackerTool } from './finance/ExpenseTrackerTool';
@@ -115,6 +116,8 @@ export const FinanceDocsTab: React.FC<FinanceDocsTabProps> = ({
           </button>
         </div>
       </div>
+
+      <HilltopBanner scriptSrc="//massivesalad.com/bLXjVLsFd.GklS0kYlWVc-/zeUm/9muaZXU_lkkfPuTbcy2eO/D/EL5VMnDTURthN/z/Ym4UMITykNwIO/QB" />
 
       {financeSection === 'legal-insurance' ? (
         <LegalInsuranceSuite
