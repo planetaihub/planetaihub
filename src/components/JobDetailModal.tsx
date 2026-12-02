@@ -150,7 +150,7 @@ export const JobDetailModal: React.FC<JobDetailModalProps> = ({
               Core Focus
             </h3>
             <p className="mt-1.5 font-mono text-xs font-medium text-[#1D4ED8]">
-              {job.stack.join(' · ')}
+              {(Array.isArray(job.stack) ? job.stack : []).join(' · ')}
             </p>
           </div>
 
@@ -159,9 +159,11 @@ export const JobDetailModal: React.FC<JobDetailModalProps> = ({
               Key Responsibilities
             </h3>
             <ul className="mt-2 list-disc space-y-1.5 pl-5 text-slate-700">
-              {job.responsibilities.map((item, idx) => (
-                <li key={idx}>{item}</li>
-              ))}
+              {(Array.isArray(job.responsibilities) ? job.responsibilities : []).map(
+                (item, idx) => (
+                  <li key={idx}>{item}</li>
+                )
+              )}
             </ul>
           </div>
 
@@ -170,9 +172,11 @@ export const JobDetailModal: React.FC<JobDetailModalProps> = ({
               What You Bring
             </h3>
             <ul className="mt-2 list-disc space-y-1.5 pl-5 text-slate-700">
-              {job.requirements.map((item, idx) => (
-                <li key={idx}>{item}</li>
-              ))}
+              {(Array.isArray(job.requirements) ? job.requirements : []).map(
+                (item, idx) => (
+                  <li key={idx}>{item}</li>
+                )
+              )}
             </ul>
           </div>
 
