@@ -1295,4 +1295,283 @@ export default function App() {
                   Launch any specialized career, VA training, crypto vault, finance, or dev utility in its own full-width page.
                 </p>
               </div>
-              <span className="font-mono text-[11
+              <span className="font-mono text-[11px] font-medium text-slate-500">
+                Zero Sign-Up · Browser-Local
+              </span>
+            </div>
+
+            <div
+              role="navigation"
+              aria-label="Dedicated workspace suites"
+              className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"
+            >
+              {TABS.map((tab) => {
+                const Icon = tab.icon;
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={() => handleSelectTab(tab.id, tab.id === 'jobs')}
+                    className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-all text-center ${
+                      isActive
+                        ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white shadow-sm'
+                        : 'border-slate-200 bg-white text-slate-700 hover:border-[#1D4ED8]/40 hover:bg-blue-50/40 hover:text-[#1D4ED8]'
+                    }`}
+                  >
+                    <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span className="truncate">{tab.desktopLabel}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <HilltopBanner />
+
+          <div className="no-print">
+            <PWAInstallBanner />
+          </div>
+
+          <JobsBoard
+            savedJobIds={savedJobIds}
+            postedJobs={postedJobs}
+            jobNotes={jobNotes}
+            trackedJobs={trackedJobs}
+            spotlightConfig={spotlightConfig}
+            viewMode={jobViewMode}
+            onChangeViewMode={setJobViewMode}
+            onToggleSave={handleToggleSaveJob}
+            onUpdateJobNote={handleUpdateJobNote}
+            onTrackJob={handleTrackJob}
+            onUpdateTrackedStatus={handleUpdateTrackedStatus}
+            onUpdateTrackedFollowUp={handleUpdateTrackedFollowUp}
+            onUpdateTrackedNote={handleUpdateTrackedNote}
+            onRemoveTrackedJob={handleRemoveTrackedJob}
+            onAddCustomTrackedJob={handleAddCustomTrackedJob}
+            onOpenPrepKitByTrackedJob={handleOpenPrepKitByTrackedJob}
+            onOpenPostJob={handleOpenPostJob}
+            onOpenPrepKit={handleOpenJobPrepKit}
+            externalSearchTrigger={jobsSearchTrigger}
+          />
+        </section>
+
+        {/* MID-PAGE PARTNER 300x250 DISPLAY BANNER */}
+        <section
+          aria-label="Advertisement"
+          className="no-print border-t border-slate-200 bg-[#F8FAFC] py-6"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <HilltopBanner scriptSrc="//massivesalad.com/b.XBVlsKdaGvlA0oYMWGcR/ye/mo9PuPZ_U/l/kQPuTAcS2UO/DOEr4/OWD/E/tmNKzyYe4GMaTegB4fNTQK" />
+          </div>
+        </section>
+
+        {/* 3. 4-COLUMN PLATFORM CAPABILITY GRID (Clean White Canvas) */}
+        <section
+          aria-labelledby="capabilities-heading"
+          className="no-print border-y border-slate-200 bg-white py-16 sm:py-20"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
+                Unified Remote Workflow
+              </p>
+              <h2
+                id="capabilities-heading"
+                className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl text-balance"
+              >
+                Everything you need to land remote AI work
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-slate-600">
+                Browse vetted USD contracts, prepare application materials offline, watch interview walkthroughs, and stay current on AI evaluation trends.
+              </p>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {capabilityCards.map((card) => {
+                const Icon = card.icon;
+                return (
+                  <button
+                    key={card.title}
+                    type="button"
+                    onClick={card.onClick}
+                    className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1D4ED8]/40 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
+                  >
+                    <div>
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-[#1D4ED8] transition-colors group-hover:bg-[#1D4ED8] group-hover:text-white">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                      <h3 className="mt-5 font-display text-lg font-bold tracking-tight text-slate-900">
+                        {card.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                        {card.description}
+                      </p>
+                    </div>
+
+                    <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D4ED8] group-hover:gap-2 transition-all">
+                      <span>{card.ctaLabel}</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="mt-6 flex justify-end">
+              <button
+                type="button"
+                onClick={() => handleSelectTab('finance-docs')}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#1D4ED8]"
+              >
+                <Wallet className="h-3.5 w-3.5 text-[#1D4ED8]" aria-hidden="true" />
+                <span>Also explore Freelance Finance Desk &amp; Invoice Generator →</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. FULL-WIDTH COBALT BLUE HIGHLIGHT BANNER */}
+        <section
+          aria-label="Free local-first career suite highlight"
+          className="no-print bg-[#1D4ED8] py-14 text-white sm:py-16"
+        >
+          <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center">
+            <div className="max-w-3xl">
+              <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl text-balance">
+                100% Free &amp; Browser-Local Career Suite — Zero Accounts, Zero Subscriptions, Direct Employer Links
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-blue-100 sm:text-base">
+                Your resumes, client invoices, saved job notes, and expense ledgers never leave your browser. Install as a desktop or mobile PWA anytime.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => handleSelectTab('jobs')}
+                className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-[#1D4ED8] shadow-md transition-colors hover:bg-blue-50 whitespace-nowrap"
+              >
+                Browse Remote Roles
+              </button>
+              <button
+                type="button"
+                onClick={() => handleOpenPostJob('featured')}
+                className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/35 bg-white/10 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/20 whitespace-nowrap"
+              >
+                Post a Job
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* TOOLS & SUITES PARTNER 300x250 DISPLAY BANNER */}
+        <section
+          aria-label="Advertisement"
+          className="no-print border-t border-slate-200 bg-[#F8FAFC] py-6"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <HilltopBanner scriptSrc="//massivesalad.com/bLXjVLsFd.GklS0kYlWVc-/zeUm/9muaZXU_lkkfPuTbcy2eO/D/EL5VMnDTURthN/z/Ym4UMITykNwIO/QB" />
+          </div>
+        </section>
+
+        {/* 5. COMPACT PLATFORM EDITORIAL OVERVIEW (SEO & AdSense Publisher Context) */}
+        <section
+          aria-labelledby="platform-editorial-overview-heading"
+          className="no-print border-t border-slate-200 bg-white py-10 sm:py-12"
+        >
+          <div className="mx-auto max-w-7xl space-y-6 px-4 sm:px-6">
+            <div className="max-w-3xl space-y-2">
+              <h2
+                id="platform-editorial-overview-heading"
+                className="font-display text-xl font-bold tracking-tight text-slate-900"
+              >
+                PlanetAI Hub — Remote AI Jobs &amp; Utility Platform
+              </h2>
+              <p className="text-sm leading-relaxed text-slate-600">
+                PlanetAI Hub is the premier editorial directory for remote artificial intelligence, RLHF, prompt engineering, voice AI, and software engineering roles with transparent USD pay. We also feature 21 long-form editorial briefings and professional offline-ready career, finance, and productivity utilities.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-5 space-y-1.5">
+                <h3 className="font-display text-sm font-bold text-[#1D4ED8]">
+                  Curated Remote AI &amp; Tech Careers
+                </h3>
+                <p className="text-sm leading-relaxed text-slate-600">
+                  Explore daily-updated remote contracts, full-time positions, and freelance opportunities with direct employer ATS links. Every listing adheres to our transparent pay standard.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-5 space-y-1.5">
+                <h3 className="font-display text-sm font-bold text-[#1D4ED8]">
+                  Editorial Briefings &amp; Intelligence
+                </h3>
+                <p className="text-sm leading-relaxed text-slate-600">
+                  Read our 21 in-depth editorial briefings covering AI model evaluations, RLHF career paths, voice synthesis benchmarks, and US, Canada &amp; UK contractor tax guides.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-5 space-y-1.5">
+                <h3 className="font-display text-sm font-bold text-[#1D4ED8]">
+                  Professional Workspace Suites
+                </h3>
+                <p className="text-sm leading-relaxed text-slate-600">
+                  Utilize our local-first Career Studio (Resume Builder, STAR Interview Prep, Email Drafter), Finance Desk (Expense Tracker, Invoice Generator, Rate Calculators), and Daily Productivity tools—all operating entirely client-side in your browser with zero signup required.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      {/* 7. CORPORATE LIGHT-SLATE FOOTER */}
+      <Footer
+        onSelectTab={(tab) => handleSelectTab(tab)}
+        onScrollToBriefings={handleScrollToBriefings}
+        onOpenPostJob={() => handleOpenPostJob('featured')}
+        legalModal={legalModal}
+        onChangeLegalModal={setLegalModal}
+        socialLinks={SOCIAL_LINKS}
+      />
+
+      <PostJobModal
+        isOpen={isPostJobOpen}
+        initialTier={postJobInitialTier}
+        onClose={() => setIsPostJobOpen(false)}
+        onPublishJob={handlePublishJob}
+        onSubmitVideoSpotlight={handleSaveSpotlightVideo}
+      />
+
+      <ShareToast />
+    </div>
+    );
+  };
+
+  return (
+    <div className="min-h-screen w-full bg-slate-50 pb-24">
+      {renderCurrentView()}
+      <ReminderToastHost />
+      <InstallAppModal />
+      <ZaragosaCopilot
+        activeTab={activeTab}
+        onNavigateTab={handleZaragosaNavigateTab}
+        onOpenPostJob={handleZaragosaOpenPostJob}
+        onOpenAcademyTrack={handleOpenAcademyTrack}
+        onOpenShiftTimer={handleOpenShiftTimer}
+        onOpenApplicationTracker={handleOpenApplicationTracker}
+        onOpenPromptVault={handleOpenPromptVault}
+        onOpenHealthBreakTimer={handleOpenHealthBreakTimer}
+        onOpenFinanceTaxInvoice={handleOpenFinanceTaxInvoice}
+        onBrowseStarterRoles={handleBrowseStarterRoles}
+        onBrowseTier1Roles={handleBrowseTier1Roles}
+        onOpenWorkspaceWarmUp={handleOpenWorkspaceWarmUp}
+        onOpenTopTier1Drops={handleOpenTopTier1Drops}
+        onOpenTeamClocks={handleOpenTeamClocks}
+        onOpenDevToolsCompliance={handleOpenDevToolsCompliance}
+      />
+    </div>
+  );
+}
