@@ -211,14 +211,24 @@ body > *:not(#root):not(script):not(style) {
   pointer-events: none !important;
 }
 
-/* Offset floating top-right Monetag In-Page Push notifications below sticky header */
-body > div[style*="position: fixed"][style*="right"][style*="top"]:not(#root):not([id^="google_"]):not([id^="aswift_"]):not([class*="adsbygoogle"]),
+/* Force floating Monetag In-Page Push containers cleanly into the bottom-right corner */
+iframe[src*="monetag"],
+iframe[id*="pf-"],
+body > div[id*="pf-"],
+body > div[class*="pf-"],
+html > div[id*="pf-"],
+html > div[class*="pf-"],
+div[id*="pf-"][style*="position: fixed"],
+div[class*="pf-"][style*="position: fixed"],
 body > div[id*="monetag"][style*="position: fixed"],
 body > div[class*="monetag"][style*="position: fixed"],
+body > div[style*="position: fixed"][style*="right"][style*="top"]:not(#root):not([id^="google_"]):not([id^="aswift_"]):not([class*="adsbygoogle"]),
+body > iframe[style*="position: fixed"][style*="right"][style*="top"]:not([id^="google_"]):not([id^="aswift_"]):not([src*="googlesyndication"]):not([src*="doubleclick"]),
 html > div[style*="position: fixed"][style*="right"][style*="top"]:not(body),
 div[data-zone="12395736"],
 iframe[src*="nap5k.com"][style*="position: fixed"] {
-  top: 90px !important;
+  top: auto !important;
+  bottom: 20px !important;
   right: 16px !important;
   z-index: 40 !important;
 }
