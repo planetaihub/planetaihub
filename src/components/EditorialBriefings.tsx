@@ -1285,7 +1285,7 @@ export const EditorialBriefings: React.FC<EditorialBriefingsProps> = ({
     } catch {
       if (!controller.signal.aborted) {
         const stale = readCachedUsNews();
-        if (stale && stale.items.length > 0) {
+        if (stale && Array.isArray(stale.items) && stale.items.length > 0) {
           setUsNewsItems(stale.items);
           setUsNewsUpdatedAt(stale.fetchedAt);
           setUsNewsStatus('cached');
