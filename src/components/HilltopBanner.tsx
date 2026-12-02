@@ -43,7 +43,7 @@ export const HilltopBanner: React.FC<HilltopBannerProps> = ({
   }, [scriptSrc]);
 
   return (
-    <div className="no-print my-6 flex w-full flex-col items-center justify-center">
+    <div className="no-print mx-auto my-6 flex min-h-[250px] w-full flex-col items-center justify-center">
       <span className="mb-1.5 text-[10px] font-medium uppercase tracking-wider text-slate-400">
         Advertisement
       </span>
