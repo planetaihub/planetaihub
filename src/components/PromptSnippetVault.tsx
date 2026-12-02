@@ -169,13 +169,20 @@ export const PromptSnippetVault: React.FC = () => {
     }
   };
 
+  const safePinnedIds = Array.isArray(vaultState?.pinnedIds)
+    ? vaultState.pinnedIds
+    : [];
+  const safeCustomSnippets = Array.isArray(vaultState?.customSnippets)
+    ? vaultState.customSnippets
+    : [];
+
   const togglePin = (id: string) => {
-    const exists = vaultState.pinnedIds.includes(id);
+    const exists = safePinnedIds.includes(id);
     const nextPinned = exists
-      ? vaultState.pinnedIds.filter((p) => p !== id)
-      : [id, ...vaultState.pinnedIds];
+      ? safePinnedIds.filter((p) => p !== id)
+      : [id, ...safePinnedIds];
     persistVaultState({
-      ...vaultState,
+      customSnippets: safeCustomSnippets,
       pinnedIds: nextPinned,
     });
   };
@@ -191,8 +198,8 @@ export const PromptSnippetVault: React.FC = () => {
       isCustom: true,
     };
     persistVaultState({
-      customSnippets: [item, ...vaultState.customSnippets],
-      pinnedIds: [item.id, ...vaultState.pinnedIds],
+      customSnippets: [item, ...safeCustomSnippets],
+      pinnedIds: [item.id, ...safePinnedIds],
     });
     setNewTitle('');
     setNewPrompt('');
@@ -203,8 +210,8 @@ export const PromptSnippetVault: React.FC = () => {
 
   const handleDeleteCustom = (id: string) => {
     persistVaultState({
-      customSnippets: vaultState.customSnippets.filter((s) => s.id !== id),
-      pinnedIds: vaultState.pinnedIds.filter((p) => p !== id),
+      customSnippets: safeCustomSnippets.filter((s) => s.id !== id),
+      pinnedIds: safePinnedIds.filter((p) => p !== id),
     });
   };
 
@@ -266,7 +273,7 @@ export const PromptSnippetVault: React.FC = () => {
               <span>1-Click Prompt &amp; Snippet Vault</span>
             </span>
             <span className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-mono text-[11px] font-bold text-blue-700 tabular-nums">
-              {vaultState.pinnedIds.length} Pinned
+              {safePinnedIds.length} Pinned
             </span>
           </div>
           <h3 className="font-display text-xl font-bold tracking-tight text-slate-900">
