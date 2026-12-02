@@ -255,7 +255,7 @@ div[data-zone="12395736"] {
   div:has(> button[aria-label="Open Zaragosa AI Site Copilot"]),
   button[aria-label="Open Zaragosa AI Site Copilot"] {
     position: fixed !important;
-    bottom: 16px !important;
+    bottom: 80px !important;
     right: 16px !important;
     z-index: 999 !important;
   }
