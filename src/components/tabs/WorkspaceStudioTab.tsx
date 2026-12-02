@@ -333,7 +333,9 @@ export const WorkspaceStudioTab: React.FC = () => {
         </div>
       </div>
 
-      <HilltopBanner scriptSrc="//massivesalad.com/bLXjVLsFd.GklS0kYlWVc-/zeUm/9muaZXU_lkkfPuTbcy2eO/D/EL5VMnDTURthN/z/Ym4UMITykNwIO/QB" />
+      <div className="my-6">
+        <HilltopBanner scriptSrc="//massivesalad.com/bLXjVLsFd.GklS0kYlWVc-/zeUm/9muaZXU_lkkfPuTbcy2eO/D/EL5VMnDTURthN/z/Ym4UMITykNwIO/QB" />
+      </div>
 
       {/* 1-Minute Daily AI Evaluator Warm-Up */}
       <DailyAiWarmUpCard />
@@ -343,7 +345,7 @@ export const WorkspaceStudioTab: React.FC = () => {
         <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-4">
           Select Active Workspace Tool
         </p>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredTools.map((t) => {
             const Icon = t.icon;
             const isSelected = activeTool === t.id;
@@ -1320,4 +1322,3 @@ export const WorkspaceStudioTab: React.FC = () => {
     </div>
   );
 };
-s
