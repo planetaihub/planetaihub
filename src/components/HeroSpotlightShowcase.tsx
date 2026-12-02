@@ -320,21 +320,7 @@ export const HeroSpotlightShowcase: React.FC<HeroSpotlightShowcaseProps> = ({
                 </ul>
               </div>
 
-              {/* Sponsored Partner Link */}
-              <div className="mt-4 rounded-xl border border-slate-200/80 bg-slate-50/60 p-3">
-                <p className="mb-1.5 text-[10px] font-medium uppercase tracking-wider text-slate-400">
-                  Sponsored
-                </p>
-                <a
-                  href="https://uplcm.com/4/12401242"
-                  target="_blank"
-                  rel="nofollow sponsored noopener"
-                  className="inline-flex min-h-[38px] w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-50 hover:text-slate-900 text-center"
-                >
-                  <span>Sponsored Partner</span>
-                  <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-500" aria-hidden="true" />
-                </a>
-              </div>
+
             </div>
 
             {/* 3 Tailored 1-Click Preparation Actions */}
