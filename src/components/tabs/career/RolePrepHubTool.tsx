@@ -55,11 +55,11 @@ export const RolePrepHubTool: React.FC<RolePrepHubToolProps> = ({
     : `${activeBundle.contractFormat} · ${activeBundle.timezoneSummary}`;
   const displayOverview = jobMeta ? jobMeta.summary : activeBundle.overviewSummary;
   const displayDuties =
-    jobMeta && jobMeta.responsibilities.length > 0
+    jobMeta && Array.isArray(jobMeta.responsibilities) && jobMeta.responsibilities.length > 0
       ? jobMeta.responsibilities
       : activeBundle.duties;
   const displayRequirements =
-    jobMeta && jobMeta.requirements.length > 0
+    jobMeta && Array.isArray(jobMeta.requirements) && jobMeta.requirements.length > 0
       ? jobMeta.requirements
       : activeBundle.requirements;
 
