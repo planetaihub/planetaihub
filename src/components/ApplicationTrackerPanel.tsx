@@ -87,8 +87,8 @@ export const ApplicationTrackerPanel: React.FC<ApplicationTrackerPanelProps> = (
       'Interview / Assessment': 0,
       Offer: 0,
     };
-    for (const item of trackedJobs) {
-      if (item.status in counts) {
+    for (const item of Array.isArray(trackedJobs) ? trackedJobs : []) {
+      if (item && item.status in counts) {
         counts[item.status] += 1;
       }
     }
@@ -96,8 +96,9 @@ export const ApplicationTrackerPanel: React.FC<ApplicationTrackerPanelProps> = (
   }, [trackedJobs]);
 
   const visibleEntries = useMemo(() => {
-    if (showAllStatuses) return trackedJobs;
-    return trackedJobs.filter((item) => item.status === selectedStatus);
+    const safeTracked = Array.isArray(trackedJobs) ? trackedJobs : [];
+    if (showAllStatuses) return safeTracked;
+    return safeTracked.filter((item) => item.status === selectedStatus);
   }, [trackedJobs, showAllStatuses, selectedStatus]);
 
   const handleAddSubmit = (e: React.FormEvent) => {
