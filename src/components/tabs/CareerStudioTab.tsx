@@ -219,6 +219,8 @@ export const CareerStudioTab: React.FC<CareerStudioTabProps> = ({
         )}
       </div>
 
+      <HilltopBanner />
+
       {/* Single-Focus Active Tool View */}
       <div>
         {activeTool === 'role-prep' && (
@@ -289,7 +291,6 @@ export const CareerStudioTab: React.FC<CareerStudioTabProps> = ({
             />
           )}
       </div>
-      <HilltopBanner />
     </section>
   );
 };
