@@ -278,7 +278,7 @@ export const WorkspaceStudioTab: React.FC = () => {
     : tools.filter((t) => t.category === activeCategory);
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-8 px-4 py-8 pb-24 sm:px-6 sm:pb-8">
+    <div className="mx-auto w-full max-w-7xl space-y-8 py-8 pb-24 sm:pb-8">
       <ShareToast />
 
       {/* Header Banner */}
