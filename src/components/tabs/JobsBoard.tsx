@@ -1580,10 +1580,10 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
 
                 {/* Inline AdSense & HilltopAds banners cleanly positioned after card #9 when >= 9 jobs are shown */}
                 {sliceIdx === 0 && filteredJobs.length >= 6 && firstNineJobs.length >= 9 && (
-                  <>
+                  <div className="my-6 space-y-4">
                     <AdBanner />
                     <HilltopBanner scriptSrc="//massivesalad.com/b.XTVlsKdaGvlA0oYMWGcR/ye/mo9PuPZ_U/l/kQPuTAcS2UO/DOEr4/OWD/E/tmNKzyYe4GMaTegB4fNTQK" />
-                  </>
+                  </div>
                 )}
               </React.Fragment>
             );
@@ -1632,7 +1632,9 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
           )}
 
           {/* Inline HilltopAds banner near the bottom of the job list above the footer */}
-          <HilltopBanner />
+          <div className="my-6">
+            <HilltopBanner />
+          </div>
         </div>
       )}
 
