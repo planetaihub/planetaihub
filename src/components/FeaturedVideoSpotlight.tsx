@@ -35,7 +35,17 @@ export const FeaturedVideoSpotlight: React.FC<FeaturedVideoSpotlightProps> = ({
   onViewRoles,
   onSubmitVideoSpotlight,
 }) => {
-  const activeCompany = spotlightConfig?.company ? spotlightConfig : DEFAULT_COMPANY;
+  const activeCompany: SpotlightVideoConfig =
+    spotlightConfig && typeof spotlightConfig === 'object' && spotlightConfig.company
+      ? {
+          company: spotlightConfig.company || DEFAULT_COMPANY.company,
+          domain: spotlightConfig.domain || DEFAULT_COMPANY.domain,
+          tagline: spotlightConfig.tagline || DEFAULT_COMPANY.tagline,
+          summary: spotlightConfig.summary || DEFAULT_COMPANY.summary,
+          payRange: spotlightConfig.payRange || DEFAULT_COMPANY.payRange,
+          videoUrl: spotlightConfig.videoUrl || '',
+        }
+      : DEFAULT_COMPANY;
 
   const customPlayable = useMemo(
     () =>
@@ -47,11 +57,16 @@ export const FeaturedVideoSpotlight: React.FC<FeaturedVideoSpotlightProps> = ({
 
   const hasCustomVideo = Boolean(customPlayable);
 
-  const partnerApplyHref = activeCompany.company.toLowerCase().includes('micro1')
+  const partnerApplyHref = String(activeCompany.company || '')
+    .toLowerCase()
+    .includes('micro1')
     ? REFERRAL_URLS.micro1
     : resolveApplyUrl(
         activeCompany.company,
-        `https://${activeCompany.domain.replace(/^https?:\/\//, '')}`
+        `https://${String(activeCompany.domain || 'planetaihub.com').replace(
+          /^https?:\/\//,
+          ''
+        )}`
       );
 
   return (
