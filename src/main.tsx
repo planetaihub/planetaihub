@@ -20,8 +20,15 @@ if ('serviceWorker' in navigator) {
       .catch(() => {});
   }
 
+  let reloadedOnControllerChange = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (reloadedOnControllerChange) return;
+    reloadedOnControllerChange = true;
+    window.location.reload();
+  });
+
   navigator.serviceWorker
-    .register('/sw.js')
+    .register('/sw.js', { updateViaCache: 'none' })
     .then((registration) => {
       registration.update().catch(() => {});
     })
