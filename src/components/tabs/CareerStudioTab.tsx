@@ -66,6 +66,7 @@ export const CareerStudioTab: React.FC<CareerStudioTabProps> = ({
   onOpenPrepKitByTrackedJob,
   onBrowseJobs,
 }) => {
+  const safeTrackedJobs = Array.isArray(trackedJobs) ? trackedJobs : [];
   const [activeTool, setActiveTool] = useState<CareerToolId>(
     prepPayload?.targetTool || 'role-prep'
   );
@@ -159,7 +160,7 @@ export const CareerStudioTab: React.FC<CareerStudioTabProps> = ({
         >
           {CAREER_TOOLS.map(({ id, label, Icon }) => {
             const isSelected = activeTool === id;
-            const showTrackerBadge = id === 'tracker' && trackedJobs.length > 0;
+            const showTrackerBadge = id === 'tracker' && safeTrackedJobs.length > 0;
             return (
               <button
                 key={id}
@@ -185,7 +186,7 @@ export const CareerStudioTab: React.FC<CareerStudioTabProps> = ({
                         : 'bg-blue-100 text-blue-700'
                     }`}
                   >
-                    {trackedJobs.length}
+                    {safeTrackedJobs.length}
                   </span>
                 )}
               </button>
