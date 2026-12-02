@@ -216,13 +216,17 @@ export function buildJobPrepPayload(
   job: JobListing,
   targetTool: CareerToolId = 'resume'
 ): CareerPrepPayload {
-  const stackCsv = [...job.stack, job.category, 'Remote Async', 'USD Contract']
+  const safeStack = Array.isArray(job?.stack) ? job.stack : [];
+  const safeResponsibilities = Array.isArray(job?.responsibilities)
+    ? job.responsibilities
+    : [];
+  const stackCsv = [...safeStack, job.category, 'Remote Async', 'USD Contract']
     .filter(Boolean)
     .slice(0, 8)
     .join(', ');
 
   const bulletLines = [
-    ...job.responsibilities.slice(0, 2).map((r) => `• ${r}`),
+    ...safeResponsibilities.slice(0, 2).map((r) => `• ${r}`),
     `• Delivered verifiable outcomes in ${job.category} across distributed remote workflows (${job.type}).`,
   ].join('\n');
 
