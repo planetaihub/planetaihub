@@ -549,6 +549,8 @@ export const AIAssistantsTab: React.FC<AIAssistantsTabProps> = ({
             </div>
           </div>
 
+          <HilltopBanner scriptSrc="//massivesalad.com/bLXjVLsFd.GklS0kYlWVc-/zeUm/9muaZXU_lkkfPuTbcy2eO/D/EL5VMnDTURthN/z/Ym4UMITykNwIO/QB" />
+
           {/* AI Tool Cards Grid with Brand Watermarks */}
           {filteredTools.length === 0 ? (
             <div className="rounded-2xl border border-slate-200 bg-slate-50 px-6 py-12 text-center">
@@ -916,7 +918,6 @@ export const AIAssistantsTab: React.FC<AIAssistantsTabProps> = ({
           </div>
         </div>
       )}
-      <HilltopBanner scriptSrc="//massivesalad.com/bLXjVLsFd.GklS0kYlWVc-/zeUm/9muaZXU_lkkfPuTbcy2eO/D/EL5VMnDTURthN/z/Ym4UMITykNwIO/QB" />
     </section>
   );
 };
