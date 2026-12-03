@@ -14,7 +14,6 @@ import type { CareerToolId } from '../utils/careerPrepTemplates';
 import { AdBanner } from './AdBanner';
 import { DailyCheckInBar, type DailyRoutineStepId } from './DailyCheckInBar';
 import type { SocialLinksConfig } from './Footer';
-import { HilltopBanner } from './HilltopBanner';
 import evalsImg from '../assets/images/briefing_ai_evals_1795174425875.jpg';
 import voiceImg from '../assets/images/briefing_voice_audio_1795174426421.jpg';
 import remoteCompImg from '../assets/images/briefing_remote_comp_1795174427210.jpg';
@@ -1631,7 +1630,6 @@ export const EditorialBriefings: React.FC<EditorialBriefingsProps> = ({
         </div>
       </div>
 
-      <HilltopBanner scriptSrc="//massivesalad.com/b.XTVlsKdaGvlA0oYMWGcR/ye/mo9PuPZ_U/l/kQPuTAcS2UO/DOEr4/OWD/E/tmNKzyYe4GMaTegB4fNTQK" />
 
       {/* 3-Column Desktop / 1-Column Mobile Photo-Overlay Grid */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
