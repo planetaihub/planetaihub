@@ -20,7 +20,6 @@ import {
   Clock,
   Zap,
 } from 'lucide-react';
-import { HilltopBanner } from '../HilltopBanner';
 
 type VaultToolId = 'password' | 'entropy' | 'encryptor' | 'totp';
 
@@ -360,9 +359,7 @@ export const SecurityVaultTab: React.FC = () => {
         })}
       </div>
 
-      {!isFullScreen && (
-        <HilltopBanner scriptSrc="//massivesalad.com/bLXjVLsFd.GklS0kYlWVc-/zeUm/9muaZXU_lkkfPuTbcy2eO/D/EL5VMnDTURthN/z/Ym4UMITykNwIO/QB" />
-      )}
+
 
       {/* Tool 1: Password & Diceware Passphrase Studio */}
       {activeTool === 'password' && (
