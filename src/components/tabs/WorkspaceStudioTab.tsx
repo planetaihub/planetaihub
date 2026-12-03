@@ -21,7 +21,6 @@ import {
 } from 'lucide-react';
 import { ShareToast } from '../ShareToast';
 import { DailyAiWarmUpCard } from '../DailyAiWarmUpCard';
-import { HilltopBanner } from '../HilltopBanner';
 import { PromptSnippetVault } from '../PromptSnippetVault';
 import { PublisherReferenceGuide } from '../PublisherReferenceGuide';
 import { QuickRemindButton } from '../QuickRemindButton';
@@ -333,9 +332,7 @@ export const WorkspaceStudioTab: React.FC = () => {
         </div>
       </div>
 
-      <div className="my-6">
-        <HilltopBanner scriptSrc="//massivesalad.com/bLXjVLsFd.GklS0kYlWVc-/zeUm/9muaZXU_lkkfPuTbcy2eO/D/EL5VMnDTURthN/z/Ym4UMITykNwIO/QB" />
-      </div>
+
 
       {/* 1-Minute Daily AI Evaluator Warm-Up */}
       <DailyAiWarmUpCard />
