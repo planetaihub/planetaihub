@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Activity, CloudSun, Timer } from 'lucide-react';
 import { DailyCheckInBar, type DailyRoutineStepId } from '../DailyCheckInBar';
-import { HilltopBanner } from '../HilltopBanner';
 import { PublisherReferenceGuide } from '../PublisherReferenceGuide';
 import { BmiVitalsTool } from './health/BmiVitalsTool';
 import { EyeBreakTimerTool } from './health/EyeBreakTimerTool';
@@ -98,7 +97,7 @@ export const HealthWeatherTab: React.FC<HealthWeatherTabProps> = ({
         </div>
       </div>
 
-      <HilltopBanner scriptSrc="//massivesalad.com/bLXjVLsFd.GklS0kYlWVc-/zeUm/9muaZXU_lkkfPuTbcy2eO/D/EL5VMnDTURthN/z/Ym4UMITykNwIO/QB" />
+
 
       <div>
         {activeTool === 'vitals' && <BmiVitalsTool />}
