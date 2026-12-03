@@ -18,7 +18,6 @@ import { EditorialBriefings } from './components/EditorialBriefings';
 import { FocusedPrepWorkspace } from './components/FocusedPrepWorkspace';
 import { Footer, type LegalModalType } from './components/Footer';
 import { HeroSpotlightShowcase } from './components/HeroSpotlightShowcase';
-import { HilltopBanner } from './components/HilltopBanner';
 import { AdBanner } from './components/AdBanner';
 import { InstallAppModal } from './components/InstallAppModal';
 import { Navigation, TABS } from './components/Navigation';
@@ -1196,7 +1195,6 @@ export default function App() {
             </div>
           </div>
 
-          <HilltopBanner />
 
           <div className="no-print">
             <PWAInstallBanner />
@@ -1334,15 +1332,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* TOOLS & SUITES PARTNER 300x250 DISPLAY BANNER */}
-        <section
-          aria-label="Advertisement"
-          className="no-print border-t border-slate-200 bg-[#F8FAFC] py-6"
-        >
-          <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <HilltopBanner scriptSrc="//massivesalad.com/bLXjVLsFd.GklS0kYlWVc-/zeUm/9muaZXU_lkkfPuTbcy2eO/D/EL5VMnDTURthN/z/Ym4UMITykNwIO/QB" />
-          </div>
-        </section>
 
         {/* 5. COMPACT PLATFORM EDITORIAL OVERVIEW (SEO & AdSense Publisher Context) */}
         <section
