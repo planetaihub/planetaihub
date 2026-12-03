@@ -15,7 +15,6 @@ import {
   Sliders,
 } from 'lucide-react';
 import { BrandAvatar, getCompanyMark } from '../BrandAvatar';
-import { HilltopBanner } from '../HilltopBanner';
 import { PromptSnippetVault } from '../PromptSnippetVault';
 
 export type AIAssistantViewMode = 'directory' | 'workbench' | 'vault';
@@ -549,7 +548,6 @@ export const AIAssistantsTab: React.FC<AIAssistantsTabProps> = ({
             </div>
           </div>
 
-          <HilltopBanner scriptSrc="//massivesalad.com/bLXjVLsFd.GklS0kYlWVc-/zeUm/9muaZXU_lkkfPuTbcy2eO/D/EL5VMnDTURthN/z/Ym4UMITykNwIO/QB" />
 
           {/* AI Tool Cards Grid with Brand Watermarks */}
           {filteredTools.length === 0 ? (
