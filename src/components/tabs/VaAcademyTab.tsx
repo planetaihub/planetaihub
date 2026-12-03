@@ -25,7 +25,6 @@ import {
 } from 'lucide-react';
 import type { CareerToolId } from '../../utils/careerPrepTemplates';
 import { AdBanner } from '../AdBanner';
-import { HilltopBanner } from '../HilltopBanner';
 
 export type CurriculumTrackId = 'ai-agent-builder' | 'funnel-builder';
 
@@ -1338,7 +1337,7 @@ export const VaAcademyTab: React.FC<VaAcademyTabProps> = ({
           })}
         </div>
 
-        <HilltopBanner scriptSrc="//massivesalad.com/b.XTVlsKdaGvlA0oYMWGcR/ye/mo9PuPZ_U/l/kQPuTAcS2UO/DOEr4/OWD/E/tmNKzyYe4GMaTegB4fNTQK" />
+
 
         {/* Main Active Video Theatre Layout */}
         <div
