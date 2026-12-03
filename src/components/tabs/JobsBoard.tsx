@@ -1631,12 +1631,8 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
             </nav>
           )}
 
-          {/* Inline HilltopAds banner near the bottom of the job list above the footer */}
-          <div className="my-6">
-            <HilltopBanner />
           </div>
-        </div>
-      )}
+        )}
 
       <JobDetailModal
         job={activeJob}
