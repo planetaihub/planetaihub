@@ -16,7 +16,6 @@ import {
   X,
 } from 'lucide-react';
 import type { CareerToolId } from '../../utils/careerPrepTemplates';
-import { HilltopBanner } from '../HilltopBanner';
 
 export type AcademyCategory =
   | 'All Sessions'
@@ -466,7 +465,7 @@ export const VideoAcademyTab: React.FC<VideoAcademyTabProps> = ({
         })}
       </div>
 
-      <HilltopBanner scriptSrc="//massivesalad.com/b.XTVlsKdaGvlA0oYMWGcR/ye/mo9PuPZ_U/l/kQPuTAcS2UO/DOEr4/OWD/E/tmNKzyYe4GMaTegB4fNTQK" />
+
 
       {/* FEATURED INTERACTIVE VIDEO THEATRE + STRUCTURED STUDY NOTES */}
       <div
