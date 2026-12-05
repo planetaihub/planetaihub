@@ -4,17 +4,10 @@
  */
 
 import { useState, useEffect, Suspense } from 'react';
-import {
-  ArrowRight,
-  BookOpen,
-  Briefcase,
-  FileText,
-  PlayCircle,
-  Wallet,
-} from 'lucide-react';
 import { CompanyMarquee } from './components/CompanyMarquee';
 import { DedicatedSuitePage } from './components/DedicatedSuitePage';
 import { FocusedPrepWorkspace } from './components/FocusedPrepWorkspace';
+import { HomeHero } from './components/HomeHero';
 import { Footer, type LegalModalType } from './components/Footer';
 import { HeroSpotlightShowcase } from './components/HeroSpotlightShowcase';
 import { AdBanner } from './components/AdBanner';
@@ -967,47 +960,6 @@ export default function App() {
     }
   };
 
-  const capabilityCards: Array<{
-    title: string;
-    description: string;
-    ctaLabel: string;
-    icon: typeof Briefcase;
-    onClick: () => void;
-  }> = [
-    {
-      title: 'Transparent USD Job Directory',
-      description:
-        'Verified remote AI, RLHF, prompt engineering, and software engineering contracts with upfront USD pay bands and direct ATS links.',
-      ctaLabel: 'Open Job Board',
-      icon: Briefcase,
-      onClick: () => handleSelectTab('jobs'),
-    },
-    {
-      title: 'Local-First Career Studio',
-      description:
-        'ATS-friendly Resume Builder with photo upload, tailored Cover Letter & Quick Email Drafter, plus Voice & Rubric Interview Prep.',
-      ctaLabel: 'Launch Career Studio',
-      icon: FileText,
-      onClick: () => handleSelectTab('career-studio'),
-    },
-    {
-      title: 'PlanetAI Video Academy',
-      description:
-        'Curated YouTube workshops on passing AI screening rounds, STAR frameworks, and RLHF grading with actionable checklists.',
-      ctaLabel: 'Watch Video Sessions',
-      icon: PlayCircle,
-      onClick: () => handleSelectTab('video-academy'),
-    },
-    {
-      title: '21 Editorial AI Briefings',
-      description:
-        'Field notes on evaluation rubrics, studio voice acoustics, async workflows, and US, UK & Canada remote contractor compensation.',
-      ctaLabel: 'Read Briefings',
-      icon: BookOpen,
-      onClick: handleScrollToBriefings,
-    },
-  ];
-
   const handleZaragosaNavigateTab = (tab: TabId) => {
     if (focusedPrep) {
       setFocusedPrep(null);
@@ -1095,11 +1047,10 @@ export default function App() {
 
       <OfflineIndicator />
 
-      {/* 1. HOMEPAGE HERO: FEATURED PARTNER SPOTLIGHT + INSTANT TAILORED CANDIDATE PREP CARD */}
-      <HeroSpotlightShowcase
-        customSpotlight={spotlightConfig}
-        onLoadPrepKit={handleOpenFocusedPrep}
-        onOpenFeatureVideoModal={() => handleOpenPostJob('video-spotlight')}
+      {/* 1. HOMEPAGE HERO: EDUCATIONAL VIDEO */}
+      <HomeHero
+        onBrowseJobs={() => scrollToElement('jobs-directory-list', 80)}
+        onSelectTab={(tab) => handleSelectTab(tab)}
       />
 
       {/* Light-Slate Partner / Platform Marquee Strip */}
@@ -1122,10 +1073,10 @@ export default function App() {
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/80">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-[#1D4ED8]">
-                  1-Click Dedicated Workspace Pages
+                  Explore all tools
                 </p>
                 <p className="text-xs text-slate-600">
-                  Launch any specialized career, VA training, crypto vault, finance, or dev utility in its own full-width page.
+                  Career, learning, finance and developer tools, each on its own page.
                 </p>
               </div>
               <span className="font-mono text-[11px] font-medium text-slate-500">
@@ -1199,105 +1150,12 @@ export default function App() {
           </div>
         </section>
 
-        {/* 3. 4-COLUMN PLATFORM CAPABILITY GRID (Clean White Canvas) */}
-        <section
-          aria-labelledby="capabilities-heading"
-          className="no-print border-y border-slate-200 bg-white py-16 sm:py-20"
-        >
-          <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
-                Unified Remote Workflow
-              </p>
-              <h2
-                id="capabilities-heading"
-                className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl text-balance"
-              >
-                Everything you need to land remote AI work
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-slate-600">
-                Browse vetted USD contracts, prepare application materials offline, watch interview walkthroughs, and stay current on AI evaluation trends.
-              </p>
-            </div>
-
-            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {capabilityCards.map((card) => {
-                const Icon = card.icon;
-                return (
-                  <button
-                    key={card.title}
-                    type="button"
-                    onClick={card.onClick}
-                    className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1D4ED8]/40 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
-                  >
-                    <div>
-                      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-[#1D4ED8] transition-colors group-hover:bg-[#1D4ED8] group-hover:text-white">
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </div>
-                      <h3 className="mt-5 font-display text-lg font-bold tracking-tight text-slate-900">
-                        {card.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                        {card.description}
-                      </p>
-                    </div>
-
-                    <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D4ED8] group-hover:gap-2 transition-all">
-                      <span>{card.ctaLabel}</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="mt-6 flex justify-end">
-              <button
-                type="button"
-                onClick={() => handleSelectTab('finance-docs')}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#1D4ED8]"
-              >
-                <Wallet className="h-3.5 w-3.5 text-[#1D4ED8]" aria-hidden="true" />
-                <span>Also explore Freelance Finance Desk &amp; Invoice Generator →</span>
-              </button>
-            </div>
-          </div>
-        </section>
-
-        {/* 4. FULL-WIDTH COBALT BLUE HIGHLIGHT BANNER */}
-        <section
-          aria-label="Free local-first career suite highlight"
-          className="no-print bg-[#1D4ED8] py-14 text-white sm:py-16"
-        >
-          <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center">
-            <div className="max-w-3xl">
-              <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl text-balance">
-                100% Free &amp; Browser-Local Career Suite — Zero Accounts, Zero Subscriptions, Direct Employer Links
-              </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-blue-100 sm:text-base">
-                Your resumes, client invoices, saved job notes, and expense ledgers never leave your browser. Install as a desktop or mobile PWA anytime.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <button
-                type="button"
-                onClick={() => handleSelectTab('jobs')}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-[#1D4ED8] shadow-md transition-colors hover:bg-blue-50 whitespace-nowrap"
-              >
-                Browse Remote Roles
-              </button>
-              <button
-                type="button"
-                onClick={() => handleOpenPostJob('featured')}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/35 bg-white/10 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/20 whitespace-nowrap"
-              >
-                Post a Job
-              </button>
-            </div>
-          </div>
-        </section>
-
+        {/* 3. FEATURED PARTNER SPOTLIGHT */}
+        <HeroSpotlightShowcase
+          customSpotlight={spotlightConfig}
+          onLoadPrepKit={handleOpenFocusedPrep}
+          onOpenFeatureVideoModal={() => handleOpenPostJob('video-spotlight')}
+        />
 
         {/* 5. COMPACT PLATFORM EDITORIAL OVERVIEW (SEO & AdSense Publisher Context) */}
         <section

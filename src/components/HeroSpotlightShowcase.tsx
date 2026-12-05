@@ -137,11 +137,11 @@ export const HeroSpotlightShowcase: React.FC<HeroSpotlightShowcaseProps> = ({
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#1D4ED8]">
-              1 Click, You Have It All · Remote AI Careers &amp; Prep Kits
+              Featured partners
             </p>
-            <h1 className="mt-2 font-display text-3xl font-bold leading-[1.08] tracking-tight text-slate-900 sm:text-4xl lg:text-[2.75rem] text-balance">
-              Transparent-pay remote AI roles, prepared in one click
-            </h1>
+            <h2 className="mt-2 font-display text-3xl font-bold leading-[1.08] tracking-tight text-slate-900 sm:text-4xl lg:text-[2.75rem] text-balance">
+              Company spotlights and prep kits
+            </h2>
           </div>
           <p className="max-w-md text-xs leading-relaxed text-slate-600 sm:text-sm">
             Explore verified employer spotlights, launch your tailored resume &amp; mock interview script, and apply direct via verified USD ATS links.
