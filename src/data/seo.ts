@@ -1,0 +1,69 @@
+import type { TabId } from '../types';
+
+export const SUITE_SEO_DATA: Record<TabId, { title: string; description: string }> = {
+  jobs: {
+    title: 'PlanetAI Hub — Remote AI Jobs & USD Tech Careers',
+    description:
+      'Curated remote AI, RLHF, prompt engineering, voice AI, and software engineering roles with transparent USD pay bands and direct ATS links.',
+  },
+  'career-studio': {
+    title: 'Remote Career Studio — Resume Builder & Interview Prep | PlanetAI Hub',
+    description:
+      'Free ATS-friendly resume builder with photo upload, STAR method interview prep, AI rubric scoring, and custom email drafter.',
+  },
+  'ai-assistants': {
+    title: 'Curated AI Assistants & Developer Copilots | PlanetAI Hub',
+    description:
+      'Explore cutting-edge AI assistants, coding copilots, and voice synthesis utilities for remote workflows.',
+  },
+  'dev-tools': {
+    title: 'B2B Cloud Egress Estimator & Developer Utilities | PlanetAI Hub',
+    description:
+      'Free cloud egress and storage cost estimator, offline JWT token inspector, JSON/YAML formatter, and visual cron schedule simulator.',
+  },
+  'finance-docs': {
+    title: 'Freelance Finance Desk & Remote Insurance Estimator | PlanetAI Hub',
+    description:
+      'USD contractor business insurance estimator, W-2 vs 1099 true-rate comparator, contract late-fee calculator, and printable invoices.',
+  },
+  productivity: {
+    title: 'Remote Productivity Workspace & Focus Suite | PlanetAI Hub',
+    description:
+      'Pomodoro focus timer, ambient workspace background audio, offline notes, calendar events, and contractor calculators.',
+  },
+  'health-weather': {
+    title: 'Remote Ergonomics & Digital Wellness Hub | PlanetAI Hub',
+    description:
+      'Desk ergonomics guide, 20-20-20 screen break timers, BMI vitals tracker, and real-time local weather forecasts.',
+  },
+  'live-earning': {
+    title: 'Live Remote Earning Opportunities & Microtasks | PlanetAI Hub',
+    description:
+      'Verified remote microtasking, AI data labeling contracts, voice recording jobs, and daily payout opportunities worldwide.',
+  },
+  'video-academy': {
+    title: 'PlanetAI Video Academy — Remote AI Interview Masterclasses | PlanetAI Hub',
+    description:
+      'Curated video masterclasses on passing AI screening rounds, STAR behavioral interviews, and RLHF grading benchmarks.',
+  },
+  'va-academy': {
+    title: 'Virtual Assistant Academy & Remote Ops Certification | PlanetAI Hub',
+    description:
+      'Comprehensive training pathways, SOP templates, and toolkits for remote virtual assistants and operations specialists.',
+  },
+  'security-vault': {
+    title: 'Client-Side Security Vault & Password Generator | PlanetAI Hub',
+    description:
+      'Zero-knowledge password generator, cryptographic entropy meter, and AES-encrypted local storage for remote credentials.',
+  },
+  'editorial-briefings': {
+    title: '21 Editorial AI Briefings & Remote Work Field Notes | PlanetAI Hub',
+    description:
+      'Deep-dive editorial guides covering RLHF evaluation rubrics, studio voice acoustics, structured prompt schemas, and remote USD, CAD & GBP contractor math.',
+  },
+  'workspace-studio': {
+    title: 'Workspace & Docs Studio — Notion, Trello, ClickUp & Canva Tools | PlanetAI Hub',
+    description:
+      'Browser-local Notion workspace builder, Trello kanban board, ClickUp sprint planner, GoHighLevel CRM, Monday grid, Canva banner studio, Docs, Sheets & Slides.',
+  },
+};

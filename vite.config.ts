@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {SUITE_SEO_DATA} from './src/data/seo';
+import {applyPageMeta} from './src/utils/prerenderMeta';
 
 export default defineConfig(() => {
   return {
@@ -24,6 +26,13 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
 
           if (fs.existsSync(distDir)) {
+            // One HTML file per suite, so crawlers and link previews see the right title
+            const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+            for (const [tab, seo] of Object.entries(SUITE_SEO_DATA)) {
+              const url = `https://planetaihub.com/${tab}`;
+              fs.writeFileSync(path.join(distDir, `${tab}.html`), applyPageMeta(indexHtml, {...seo, url}));
+            }
+
             // Guarantee all static files from public/ are copied to root of dist/
             if (fs.existsSync(publicDir)) {
               fs.cpSync(publicDir, distDir, {recursive: true, force: true});

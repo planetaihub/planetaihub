@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -14,7 +14,6 @@ import {
 } from 'lucide-react';
 import { CompanyMarquee } from './components/CompanyMarquee';
 import { DedicatedSuitePage } from './components/DedicatedSuitePage';
-import { EditorialBriefings } from './components/EditorialBriefings';
 import { FocusedPrepWorkspace } from './components/FocusedPrepWorkspace';
 import { Footer, type LegalModalType } from './components/Footer';
 import { HeroSpotlightShowcase } from './components/HeroSpotlightShowcase';
@@ -26,38 +25,20 @@ import { PostJobModal, type PostJobTier } from './components/PostJobModal';
 import { PWAInstallBanner } from './components/PWAInstallBanner';
 import { ReminderToastHost } from './components/ReminderToastHost';
 import { ShareToast } from './components/ShareToast';
-import {
-  AIAssistantsTab,
-  type AIAssistantViewMode,
-} from './components/tabs/AIAssistantsTab';
-import { CareerStudioTab } from './components/tabs/CareerStudioTab';
-import { DevToolsTab } from './components/tabs/DevToolsTab';
+import type { AIAssistantViewMode } from './components/tabs/AIAssistantsTab';
 import type { DevToolsExternalTrigger } from './components/tabs/devtools/B2BCloudWebSuite';
 import type { ComplianceGeneratorId } from './components/tabs/devtools/ComplianceGenerators';
-import { FinanceDocsTab } from './components/tabs/FinanceDocsTab';
 import type { LegalToolId } from './components/tabs/finance/LegalInsuranceSuite';
-import {
-  HealthWeatherTab,
-  type HealthToolId,
-} from './components/tabs/HealthWeatherTab';
+import type { HealthToolId } from './components/tabs/HealthWeatherTab';
 import {
   JobsBoard,
   type JobsSearchTriggerPayload,
 } from './components/tabs/JobsBoard';
-import { LiveEarningTab } from './components/tabs/LiveEarningTab';
-import {
-  ProductivityTab,
-  type ProductivityToolId,
-} from './components/tabs/ProductivityTab';
-import { VideoAcademyTab } from './components/tabs/VideoAcademyTab';
-import {
-  VaAcademyTab,
-  type CurriculumTrackId,
-} from './components/tabs/VaAcademyTab';
-import { SecurityVaultTab } from './components/tabs/SecurityVaultTab';
-import { WorkspaceStudioTab } from './components/tabs/WorkspaceStudioTab';
+import type { ProductivityToolId } from './components/tabs/ProductivityTab';
+import type { CurriculumTrackId } from './components/tabs/VaAcademyTab';
 import { ZaragosaCopilot } from './components/ZaragosaCopilot';
 import { REMOTE_JOBS, resolvePrepVideoForJob } from './data/jobs';
+import { SUITE_SEO_DATA } from './data/seo';
 import type {
   ApplicationStatus,
   JobListing,
@@ -81,6 +62,45 @@ import {
   saveTrackedJobs,
   writeJson,
 } from './utils/storage';
+import { lazyWithReload } from './utils/lazyWithReload';
+
+// Each suite is downloaded only when a visitor opens it.
+const AIAssistantsTab = lazyWithReload(() =>
+  import('./components/tabs/AIAssistantsTab').then((m) => ({ default: m.AIAssistantsTab }))
+);
+const CareerStudioTab = lazyWithReload(() =>
+  import('./components/tabs/CareerStudioTab').then((m) => ({ default: m.CareerStudioTab }))
+);
+const DevToolsTab = lazyWithReload(() =>
+  import('./components/tabs/DevToolsTab').then((m) => ({ default: m.DevToolsTab }))
+);
+const FinanceDocsTab = lazyWithReload(() =>
+  import('./components/tabs/FinanceDocsTab').then((m) => ({ default: m.FinanceDocsTab }))
+);
+const HealthWeatherTab = lazyWithReload(() =>
+  import('./components/tabs/HealthWeatherTab').then((m) => ({ default: m.HealthWeatherTab }))
+);
+const LiveEarningTab = lazyWithReload(() =>
+  import('./components/tabs/LiveEarningTab').then((m) => ({ default: m.LiveEarningTab }))
+);
+const ProductivityTab = lazyWithReload(() =>
+  import('./components/tabs/ProductivityTab').then((m) => ({ default: m.ProductivityTab }))
+);
+const VideoAcademyTab = lazyWithReload(() =>
+  import('./components/tabs/VideoAcademyTab').then((m) => ({ default: m.VideoAcademyTab }))
+);
+const VaAcademyTab = lazyWithReload(() =>
+  import('./components/tabs/VaAcademyTab').then((m) => ({ default: m.VaAcademyTab }))
+);
+const SecurityVaultTab = lazyWithReload(() =>
+  import('./components/tabs/SecurityVaultTab').then((m) => ({ default: m.SecurityVaultTab }))
+);
+const WorkspaceStudioTab = lazyWithReload(() =>
+  import('./components/tabs/WorkspaceStudioTab').then((m) => ({ default: m.WorkspaceStudioTab }))
+);
+const EditorialBriefings = lazyWithReload(() =>
+  import('./components/EditorialBriefings').then((m) => ({ default: m.EditorialBriefings }))
+);
 
 export const SOCIAL_LINKS = {
   website: 'https://planetaihub.com',
@@ -89,74 +109,6 @@ export const SOCIAL_LINKS = {
   facebook: 'https://www.facebook.com/planetaihub',
   tiktok: 'https://www.tiktok.com/@planetai_hub',
 } as const;
-
-const SUITE_SEO_DATA: Record<TabId, { title: string; description: string }> = {
-  jobs: {
-    title: 'PlanetAI Hub — Remote AI Jobs & USD Tech Careers',
-    description:
-      'Curated remote AI, RLHF, prompt engineering, voice AI, and software engineering roles with transparent USD pay bands and direct ATS links.',
-  },
-  'career-studio': {
-    title: 'Remote Career Studio — Resume Builder & Interview Prep | PlanetAI Hub',
-    description:
-      'Free ATS-friendly resume builder with photo upload, STAR method interview prep, AI rubric scoring, and custom email drafter.',
-  },
-  'ai-assistants': {
-    title: 'Curated AI Assistants & Developer Copilots | PlanetAI Hub',
-    description:
-      'Explore cutting-edge AI assistants, coding copilots, and voice synthesis utilities for remote workflows.',
-  },
-  'dev-tools': {
-    title: 'B2B Cloud Egress Estimator & Developer Utilities | PlanetAI Hub',
-    description:
-      'Free cloud egress and storage cost estimator, offline JWT token inspector, JSON/YAML formatter, and visual cron schedule simulator.',
-  },
-  'finance-docs': {
-    title: 'Freelance Finance Desk & Remote Insurance Estimator | PlanetAI Hub',
-    description:
-      'USD contractor business insurance estimator, W-2 vs 1099 true-rate comparator, contract late-fee calculator, and printable invoices.',
-  },
-  productivity: {
-    title: 'Remote Productivity Workspace & Focus Suite | PlanetAI Hub',
-    description:
-      'Pomodoro focus timer, ambient workspace background audio, offline notes, calendar events, and contractor calculators.',
-  },
-  'health-weather': {
-    title: 'Remote Ergonomics & Digital Wellness Hub | PlanetAI Hub',
-    description:
-      'Desk ergonomics guide, 20-20-20 screen break timers, BMI vitals tracker, and real-time local weather forecasts.',
-  },
-  'live-earning': {
-    title: 'Live Remote Earning Opportunities & Microtasks | PlanetAI Hub',
-    description:
-      'Verified remote microtasking, AI data labeling contracts, voice recording jobs, and daily payout opportunities worldwide.',
-  },
-  'video-academy': {
-    title: 'PlanetAI Video Academy — Remote AI Interview Masterclasses | PlanetAI Hub',
-    description:
-      'Curated video masterclasses on passing AI screening rounds, STAR behavioral interviews, and RLHF grading benchmarks.',
-  },
-  'va-academy': {
-    title: 'Virtual Assistant Academy & Remote Ops Certification | PlanetAI Hub',
-    description:
-      'Comprehensive training pathways, SOP templates, and toolkits for remote virtual assistants and operations specialists.',
-  },
-  'security-vault': {
-    title: 'Client-Side Security Vault & Password Generator | PlanetAI Hub',
-    description:
-      'Zero-knowledge password generator, cryptographic entropy meter, and AES-encrypted local storage for remote credentials.',
-  },
-  'editorial-briefings': {
-    title: '21 Editorial AI Briefings & Remote Work Field Notes | PlanetAI Hub',
-    description:
-      'Deep-dive editorial guides covering RLHF evaluation rubrics, studio voice acoustics, structured prompt schemas, and remote USD, CAD & GBP contractor math.',
-  },
-  'workspace-studio': {
-    title: 'Workspace & Docs Studio — Notion, Trello, ClickUp & Canva Tools | PlanetAI Hub',
-    description:
-      'Browser-local Notion workspace builder, Trello kanban board, ClickUp sprint planner, GoHighLevel CRM, Monday grid, Canva banner studio, Docs, Sheets & Slides.',
-  },
-};
 
 interface RouteResolution {
   tab: TabId;
@@ -431,10 +383,16 @@ export default function App() {
     writeJson(STORAGE_KEYS.SPOTLIGHT_VIDEO, config);
   };
 
-  const scrollToElement = (elementId: string, headerOffset = 64) => {
+  const scrollToElement = (elementId: string, headerOffset = 64, retries = 50) => {
     if (typeof document === 'undefined' || typeof window === 'undefined') return;
     const el = document.getElementById(elementId);
-    if (!el) return;
+    if (!el) {
+      // The target may belong to a suite that is still downloading
+      if (retries > 0) {
+        window.setTimeout(() => scrollToElement(elementId, headerOffset, retries - 1), 100);
+      }
+      return;
+    }
     const rect = el.getBoundingClientRect();
     const targetTop = Math.max(0, window.scrollY + rect.top - headerOffset);
     window.scrollTo({ top: targetTop, behavior: 'smooth' });
@@ -1098,7 +1056,15 @@ export default function App() {
             onChangeLegalModal={setLegalModal}
             socialLinks={SOCIAL_LINKS}
           >
-            {renderDedicatedSuiteContent()}
+            <Suspense
+              fallback={
+                <p role="status" className="py-24 text-center text-sm text-slate-500">
+                  Loading…
+                </p>
+              }
+            >
+              {renderDedicatedSuiteContent()}
+            </Suspense>
           </DedicatedSuitePage>
 
           <PostJobModal

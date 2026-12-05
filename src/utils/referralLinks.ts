@@ -12,6 +12,10 @@ export const REFERRAL_URLS = {
 export const MICRO1_COMPANY_REFERRAL_URL =
   'https://company.micro1.ai/register/?referralCode=6b7ac363-af71-444b-97b2-ecc6dcc25f19&utm_source=referral&utm_medium=share&utm_campaign=job_referral';
 
+export function isReferralUrl(url: string): boolean {
+  return (Object.values(REFERRAL_URLS) as string[]).includes(url);
+}
+
 /**
  * Automatically maps matching partner companies (case-insensitive)
  * to their verified candidate referral URL across curated and live ATS jobs.
