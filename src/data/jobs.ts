@@ -29,19 +29,14 @@ const PLATFORMS: Record<string, PlatformConfig> = {
     applyUrl: 'https://www.oneforma.com/jobs/',
   },
   crowdgen: {
-    company: 'Appen CrowdGen',
+    company: 'Appen',
     domain: 'crowdgen.com',
-    applyUrl: 'https://crowdgen.com/',
-  },
-  welocalize: {
-    company: 'Welocalize',
-    domain: 'welocalize.com',
-    applyUrl: 'https://jobs.lever.co/welocalize',
+    applyUrl: 'https://appenexperts.com/',
   },
   peroptyx: {
     company: 'Peroptyx',
     domain: 'peroptyx.com',
-    applyUrl: 'https://www.peroptyx.com/careers/',
+    applyUrl: 'https://www.peroptyx.com/company/careers/',
   },
   usertesting: {
     company: 'UserTesting',
@@ -62,17 +57,12 @@ const PLATFORMS: Record<string, PlatformConfig> = {
   rws: {
     company: 'RWS TrainAI',
     domain: 'rws.com',
-    applyUrl: 'https://www.rws.com/about/careers/train-ai/',
+    applyUrl: 'https://www.rws.com/',
   },
   dataannotation: {
     company: 'DataAnnotation.tech',
     domain: 'dataannotation.tech',
     applyUrl: 'https://www.dataannotation.tech/',
-  },
-  stellar: {
-    company: 'Stellar AI',
-    domain: 'joinstellar.ai',
-    applyUrl: 'https://joinstellar.ai/',
   },
   outlier: {
     company: 'Outlier',
@@ -87,7 +77,7 @@ const PLATFORMS: Record<string, PlatformConfig> = {
   invisible: {
     company: 'Invisible Technologies',
     domain: 'invisible.co',
-    applyUrl: 'https://www.invisible.co/careers',
+    applyUrl: 'https://invisibletech.ai/join-us',
   },
   micro1: {
     company: 'micro1',
@@ -98,7 +88,7 @@ const PLATFORMS: Record<string, PlatformConfig> = {
   belay: {
     company: 'Belay',
     domain: 'belaysolutions.com',
-    applyUrl: 'https://belaysolutions.com/work-with-us/',
+    applyUrl: 'https://belaysolutions.com/jobs',
   },
   workingnomads: {
     company: 'Working Nomads',
@@ -108,17 +98,17 @@ const PLATFORMS: Record<string, PlatformConfig> = {
   remoteco: {
     company: 'Remote.co',
     domain: 'remote.co',
-    applyUrl: 'https://remote.co/remote-jobs/',
+    applyUrl: 'https://remote.co/remote-jobs',
   },
   mercor: {
     company: 'Mercor',
     domain: 'mercor.com',
-    applyUrl: 'https://t.mercor.com/ZHGlm',
+    applyUrl: 'https://work.mercor.com/?referralCode=ee37f724-518c-8ff4-ca32-91ca53eb7bc5&utm_campaign=platform&utm_medium=direct&utm_source=referral',
   },
   turing: {
     company: 'Turing',
     domain: 'turing.com',
-    applyUrl: 'https://www.turing.com/jobs',
+    applyUrl: 'https://work.turing.com/jobs',
   },
   braintrust: {
     company: 'Braintrust',
@@ -143,7 +133,6 @@ const LOCATIONS = [
 const TIER1_PLATFORMS = new Set([
   'micro1',
   'dataannotation',
-  'stellar',
   'outlier',
   'mercor',
   'prolific',
@@ -326,7 +315,6 @@ const TIER_SPECS: TierSpec[] = [
       'clickworker',
       'oneforma',
       'crowdgen',
-      'welocalize',
       'peroptyx',
       'usertesting',
     ],
@@ -592,8 +580,7 @@ const TIER_SPECS: TierSpec[] = [
     count: 50,
     platforms: [
       'dataannotation',
-      'stellar',
-      'outlier',
+          'outlier',
       'prolific',
       'alignerr',
       'invisible',
@@ -1197,4 +1184,41 @@ function buildDeterministicCatalog(): JobListing[] {
   return ordered;
 }
 
-export const REMOTE_JOBS: JobListing[] = buildDeterministicCatalog();
+
+/**
+ * Interleaves listings company by company, so the same company is as far apart as
+ * possible. `maxPerCompany` limits how many listings one company can have.
+ */
+export function spreadByCompany<T extends { company: string }>(
+  list: T[],
+  _gap = 15,
+  maxPerCompany = Infinity
+): T[] {
+  const groups = new Map<string, T[]>();
+  for (const job of list) {
+    const key = job.company.trim().toLowerCase();
+    const group = groups.get(key) ?? [];
+    if (group.length < maxPerCompany) group.push(job);
+    groups.set(key, group);
+  }
+  const queues = [...groups.values()];
+  const result: T[] = [];
+  let added = true;
+  while (added) {
+    added = false;
+    for (const queue of queues) {
+      const next = queue.shift();
+      if (next) {
+        result.push(next);
+        added = true;
+      }
+    }
+  }
+  return result;
+}
+
+export const REMOTE_JOBS: JobListing[] = spreadByCompany(
+  buildDeterministicCatalog(),
+  15,
+  6
+);

@@ -621,7 +621,7 @@ export function executeSiteCommand(
       matched: true,
       shouldAutoMinimize: false,
       reply:
-        'Great place to start! Check out our **Starter** micro-task and search-rating roles (Clickworker, OneForma, Welocalize, UserTesting) and **Voice & Bilingual** tracks (Babel Audio, Telus Digital, RWS TrainAI) with no prior experience needed.',
+        'Great place to start! Check out our **Starter** micro-task and search-rating roles (Clickworker, OneForma, UserTesting) and **Voice & Bilingual** tracks (Babel Audio, Telus Digital, RWS TrainAI) with no prior experience needed.',
       suggestion: {
         label: '💼 Browse Starter Remote Roles →',
         browseStarterRoles: true,

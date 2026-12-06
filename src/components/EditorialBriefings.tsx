@@ -1044,7 +1044,7 @@ const BRIEFINGS: EditorialBriefing[] = [
     sections: [
       {
         heading: 'Pricing 1099 Contracts Without Leaving Margin Behind',
-        body: 'US-based AI evaluators and software contractors working on micro1, DataAnnotation.tech, Mercor, Stellar AI, or Outlier receive Form 1099-NEC payouts with zero tax withholding. Using the W-2 vs. 1099 True-Rate Comparator ensures your target hourly rate covers the 7.65% employer FICA equivalent plus private health insurance.',
+        body: 'US-based AI evaluators and software contractors working on micro1, DataAnnotation.tech, Mercor, or Outlier receive Form 1099-NEC payouts with zero tax withholding. Using the W-2 vs. 1099 True-Rate Comparator ensures your target hourly rate covers the 7.65% employer FICA equivalent plus private health insurance.',
       },
       {
         heading: 'Quarterly Safe-Harbor & Schedule C Hygiene',

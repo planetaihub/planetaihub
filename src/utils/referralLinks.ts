@@ -3,7 +3,8 @@ export const REFERRAL_URLS = {
     'https://refer.micro1.ai/referral/jobs?referralCode=6b7ac363-af71-444b-97b2-ecc6dcc25f19&utm_source=referral&utm_medium=share&utm_campaign=job_referral',
   babel:
     'https://dashboard.babel.audio/sign-up?referrer=9-H4aslhSJ-Upit_wW_v6g.nJN4lyv3&referrerName=Von%20Ryan',
-  mercor: 'https://t.mercor.com/ZHGlm',
+  mercor:
+    'https://work.mercor.com/?referralCode=ee37f724-518c-8ff4-ca32-91ca53eb7bc5&utm_campaign=platform&utm_medium=direct&utm_source=referral',
   visora: 'https://visora.com/r/u_i4v_ctHMBD80',
   spout:
     'https://withspout.com/login?mode=signup&ref=bc7c8ff9-63db-4dd9-b6d2-cce48dd993d8',

@@ -14,7 +14,7 @@ import {
   Share2,
   SlidersHorizontal,
 } from 'lucide-react';
-import { REMOTE_JOBS } from '../../data/jobs';
+import { REMOTE_JOBS, spreadByCompany } from '../../data/jobs';
 import type {
   ApplicationStatus,
   JobCategory,
@@ -520,21 +520,8 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
     });
 
     const safeMatched = Array.isArray(matched) ? matched : [];
-    if (sortBy === 'highest-pay') {
-      return [...safeMatched].sort(
-        (a, b) =>
-          resolveHourlyCeiling(b) - resolveHourlyCeiling(a) ||
-          resolveHourlyFloor(b) - resolveHourlyFloor(a)
-      );
-    }
-    if (sortBy === 'lowest-pay') {
-      return [...safeMatched].sort(
-        (a, b) =>
-          resolveHourlyFloor(a) - resolveHourlyFloor(b) ||
-          resolveHourlyCeiling(a) - resolveHourlyCeiling(b)
-      );
-    }
-    return safeMatched;
+    // Show a different company in each card, with no repeats near each other
+    return spreadByCompany(safeMatched);
   }, [
     allJobs,
     searchQuery,
@@ -1275,20 +1262,6 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
               ))}
             </select>
 
-            <select
-              aria-label="Sort job listings"
-              value={sortBy}
-              onChange={(e) =>
-                setSortBy(
-                  e.target.value as 'curated' | 'highest-pay' | 'lowest-pay'
-                )
-              }
-              className="input-obsidian h-11 w-full px-3 text-sm font-medium"
-            >
-              <option value="curated">Sort: Balanced Curated</option>
-              <option value="highest-pay">Sort: Highest Pay ($85+/hr)</option>
-              <option value="lowest-pay">Sort: Starter Pay ($6+/hr)</option>
-            </select>
           </div>
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3 text-xs text-slate-600">
