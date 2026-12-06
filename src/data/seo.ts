@@ -4,7 +4,7 @@ export const SUITE_SEO_DATA: Record<TabId, { title: string; description: string 
   jobs: {
     title: 'PlanetAI Hub — Remote AI Jobs & USD Tech Careers',
     description:
-      'Curated remote AI, RLHF, prompt engineering, voice AI, and software engineering roles with transparent USD pay bands and direct ATS links.',
+      'Explore example remote AI, RLHF, voice AI and software engineering roles, with links to company sites to check current openings.',
   },
   'career-studio': {
     title: 'Remote Career Studio — Resume Builder & Interview Prep | PlanetAI Hub',

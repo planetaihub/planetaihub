@@ -1186,17 +1186,17 @@ export default function App() {
                 PlanetAI Hub — Remote AI Jobs &amp; Utility Platform
               </h2>
               <p className="text-sm leading-relaxed text-slate-600">
-                PlanetAI Hub is the premier editorial directory for remote artificial intelligence, RLHF, prompt engineering, voice AI, and software engineering roles with transparent USD pay. We also feature 21 long-form editorial briefings and professional offline-ready career, finance, and productivity utilities.
+                PlanetAI Hub is the premier editorial directory for remote artificial intelligence, RLHF, prompt engineering, voice AI, and software engineering roles. Role profiles are examples, so check current openings on company sites. We also feature 21 long-form editorial briefings and professional offline-ready career, finance, and productivity utilities.
               </p>
             </div>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-5 space-y-1.5">
                 <h3 className="font-display text-sm font-bold text-[#1D4ED8]">
-                  Curated Remote AI &amp; Tech Careers
+                  Explore Remote AI &amp; Tech Careers
                 </h3>
                 <p className="text-sm leading-relaxed text-slate-600">
-                  Explore daily-updated remote contracts, full-time positions, and freelance opportunities with direct employer ATS links. Every listing adheres to our transparent pay standard.
+                  Browse example role profiles for contract, full-time and freelance work, then check current openings and pay on each company’s own site.
                 </p>
               </div>
 

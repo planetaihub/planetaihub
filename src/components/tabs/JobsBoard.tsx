@@ -1,3 +1,4 @@
+import { ExampleListingNotice } from '../ExampleListingNotice';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   BadgeCheck,
@@ -124,7 +125,7 @@ const QUICK_FILTERS: Array<{ key: QuickFilterKey; label: string }> = [
   { key: 'no-experience', label: 'No Experience Required' },
   { key: 'tier1-us-ca-uk', label: '🇺🇸🇨🇦🇬🇧 US / CA / UK' },
   { key: 'ph-apac', label: 'PH / APAC Friendly' },
-  { key: 'pay-shown', label: 'Pay Shown' },
+  { key: 'pay-shown', label: 'Example Pay' },
   { key: 'contract', label: 'Contract' },
   { key: 'full-time', label: 'Full-Time' },
 ];
@@ -708,14 +709,14 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
         <div className="space-y-5">
           <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
             <span className="font-semibold uppercase tracking-wider text-[#1D4ED8]">
-              Live Role Feed
+              Role Explorer
             </span>
             <span aria-hidden="true">·</span>
             <span className="font-mono font-semibold text-emerald-700 tabular-nums">
-              {allJobs.length} Active Remote Roles
+              {allJobs.length} Example Roles
             </span>
             <span aria-hidden="true">·</span>
-            <span>Transparent USD Pay</span>
+            <span>Illustrative USD Pay</span>
           </div>
 
           <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
@@ -724,7 +725,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
                 id="jobs-heading"
                 className="font-display text-2xl font-bold leading-[1.15] tracking-tight text-slate-900 sm:text-3xl text-balance"
               >
-                Curated Remote AI &amp; Engineering Roles
+                Explore Remote AI &amp; Engineering Roles
               </h2>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
                 From{' '}
@@ -735,7 +736,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
                 <strong className="font-mono text-emerald-700 tabular-nums">
                   {allJobs.length}
                 </strong>{' '}
-                remote listings with transparent USD pay.
+                example role profiles with illustrative pay.
               </p>
             </div>
           </div>
@@ -771,13 +772,13 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
           {todaysTier1Drops.length > 0 && (
             <div
               id="top-tier1-drops"
-              aria-label="Today’s top 3 US, Canada and UK picks"
+              aria-label="Three example US, Canada and UK roles"
               className="scroll-mt-24 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 shadow-2xs"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/80">
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="font-display text-sm font-bold tracking-tight text-slate-900">
-                    🔥 Today’s Picks · Top 3 US / CA / UK
+                    🔥 Example Roles · US / CA / UK
                   </h3>
                   <span className="text-xs font-medium text-slate-500">
                     · {formattedTodayLabel} · Auto-rotates daily
@@ -889,9 +890,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
         </div>
       </div>
 
-      <p className="text-xs text-slate-600">
-        Some apply links are referral links: PlanetAI Hub may earn a reward if you sign up.
-      </p>
+      <ExampleListingNotice />
 
       {/* 2. HIGH-CONTRAST FEATURED JOBS SPOTLIGHT (4-CARD ROW) */}
       <div className="space-y-4">
@@ -901,7 +900,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
               Featured Spotlight
             </p>
             <h2 className="mt-1 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
-              Top Transparent-Pay Openings
+              Example Roles to Explore
             </h2>
           </div>
           <p className="text-xs text-slate-500">

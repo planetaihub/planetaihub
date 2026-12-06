@@ -1,3 +1,4 @@
+import { ExampleListingNotice } from './ExampleListingNotice';
 import React, { useEffect } from 'react';
 import {
   Bookmark,
@@ -12,7 +13,7 @@ import { resolvePrepVideoForJob } from '../data/jobs';
 import type { JobListing } from '../types';
 import { BrandAvatar } from './BrandAvatar';
 import { ContainedVideoPlayer } from './ContainedVideoPlayer';
-import { isReferralUrl, resolveApplyUrl } from '../utils/referralLinks';
+import { resolveApplyUrl } from '../utils/referralLinks';
 import { shareContent } from '../utils/shareHelper';
 
 interface JobDetailModalProps {
@@ -239,11 +240,7 @@ export const JobDetailModal: React.FC<JobDetailModalProps> = ({
             </button>
           </div>
 
-          {isReferralUrl(resolveApplyUrl(job.company, job.applyUrl)) && (
-            <p className="text-xs text-slate-500">
-              Referral link: PlanetAI Hub may earn a reward if you sign up.
-            </p>
-          )}
+          <ExampleListingNotice />
 
           <a
             href={resolveApplyUrl(job.company, job.applyUrl)}
