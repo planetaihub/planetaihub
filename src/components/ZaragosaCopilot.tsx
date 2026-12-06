@@ -621,7 +621,7 @@ export function executeSiteCommand(
       matched: true,
       shouldAutoMinimize: false,
       reply:
-        'Great place to start! Check out our **Starter ($6–$14/hr)** micro-task and search-rating roles (Clickworker, OneForma, Welocalize, UserTesting) and **Voice & Bilingual ($12–$28/hr)** tracks (Babel Audio, Telus Digital, RWS TrainAI) with no prior experience needed.',
+        'Great place to start! Check out our **Starter** micro-task and search-rating roles (Clickworker, OneForma, Welocalize, UserTesting) and **Voice & Bilingual** tracks (Babel Audio, Telus Digital, RWS TrainAI) with no prior experience needed.',
       suggestion: {
         label: '💼 Browse Starter Remote Roles →',
         browseStarterRoles: true,
@@ -771,7 +771,7 @@ export function executeSiteCommand(
       shouldAutoMinimize: false,
       reply: isSocialAsk
         ? 'Follow PlanetAI Hub for daily remote opening alerts on **YouTube** (`youtube.com/@planetaihub`), **X** (`x.com/planetaihub`), **Facebook** (`facebook.com/planetaihub`), and **TikTok** (`tiktok.com/@planetai_hub`), or check today’s **Daily Remote & AI Market Pulse**.'
-        : '**Daily Market Pulse:** Active hiring surges across Multimodal RLHF, Voice AI, and Bilingual Annotation ($6–$14/hr starter to $50–$85+/hr US, CA & UK specialist rates), with top reviewers leading with step-level failure localization.',
+        : '**Daily Market Pulse:** Active hiring surges across Multimodal RLHF, Voice AI, and Bilingual Annotation, from starter to specialist roles, with top reviewers leading with step-level failure localization.',
       suggestion: {
         label: '📡 Open Market Pulse & Briefings →',
         targetTab: 'editorial-briefings',
@@ -816,7 +816,7 @@ export function executeSiteCommand(
         matched: true,
         shouldAutoMinimize: false,
         reply:
-          'For passive earning, GlooTrain pays $5/hr on Mac + iPhone and Loggy3 pays up to $1/hr while recording. For active focus sprints, micro1 pays $20–$70+/hr—load any rate directly in your Live Earning timer.',
+          'For passive earning, GlooTrain and Loggy3 offer passive-earning options. Rates change and vary by person, so check each company's site, then enter your own rate in the Live Earning timer.',
         suggestion: {
           label: '⏱️ Open Live Earning & Timer →',
           openShiftTimer: true,
@@ -1787,7 +1787,7 @@ export const ZaragosaCopilot: React.FC<ZaragosaCopilotProps> = ({
         onNavigateTab('jobs');
       }
       const reply =
-        'Opening Starter ($6–$14/hr) and No Experience Required remote roles.';
+        'Opening Starter and No Experience Required remote roles.';
       setMessages((prev) => [
         ...prev,
         {
