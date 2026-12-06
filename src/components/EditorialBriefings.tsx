@@ -1823,7 +1823,7 @@ export const EditorialBriefings: React.FC<EditorialBriefingsProps> = ({
             How Frontier AI Evaluation, Voice Synthesis QA, and Asynchronous Remote Teams Are Reshaping Global Contractor Pay
           </h2>
           <p className="text-xs text-slate-500">
-            By PlanetAI Hub Editorial Desk · Updated Weekly · Verified Industry Analysis
+            By PlanetAI Hub Editorial Desk · Updated Weekly · Industry Analysis
           </p>
         </header>
 
@@ -2055,7 +2055,7 @@ export const EditorialBriefings: React.FC<EditorialBriefingsProps> = ({
               } else if (isEvalOrRoles) {
                 if (onOpenJobsMicro1) {
                   actions.push({
-                    label: '💼 Browse Verified micro1 AI Roles',
+                    label: '💼 Browse micro1 AI Roles',
                     primary: true,
                     onClick: () => {
                       setSelectedBriefing(null);
@@ -2085,7 +2085,7 @@ export const EditorialBriefings: React.FC<EditorialBriefingsProps> = ({
                 }
                 if (onOpenJobsMicro1) {
                   actions.push({
-                    label: '💼 Browse Verified micro1 AI Roles',
+                    label: '💼 Browse micro1 AI Roles',
                     onClick: () => {
                       setSelectedBriefing(null);
                       onOpenJobsMicro1();

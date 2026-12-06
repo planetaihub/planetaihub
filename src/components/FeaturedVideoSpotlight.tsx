@@ -105,7 +105,7 @@ export const FeaturedVideoSpotlight: React.FC<FeaturedVideoSpotlightProps> = ({
                   <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
                   <span>100% Transparent Pay Standard</span>
                 </span>
-                <span>Direct Employer ATS Verification</span>
+                <span>Direct Application Link</span>
               </div>
             </>
           ) : (
@@ -132,7 +132,7 @@ export const FeaturedVideoSpotlight: React.FC<FeaturedVideoSpotlightProps> = ({
                     {activeCompany.company}
                   </h3>
                   <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700">
-                    VERIFIED PARTNER
+                    FEATURED PARTNER
                   </span>
                 </div>
                 <p className="mt-0.5 text-xs font-medium text-slate-500">
@@ -145,12 +145,12 @@ export const FeaturedVideoSpotlight: React.FC<FeaturedVideoSpotlightProps> = ({
               {activeCompany.summary}
             </p>
 
-            {/* Verified USD Pay Band Highlight */}
+            {/* Listed USD Pay Band Highlight */}
             <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-800">
                   <ShieldCheck className="h-4 w-4 text-emerald-700" aria-hidden="true" />
-                  <span>Verified USD Pay</span>
+                  <span>Listed USD Pay</span>
                 </span>
                 <span className="font-mono text-base font-bold text-emerald-700 tabular-nums">
                   {activeCompany.payRange}

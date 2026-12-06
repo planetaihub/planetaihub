@@ -446,7 +446,7 @@ export const AIAssistantsTab: React.FC<AIAssistantsTabProps> = ({
               AI Assistants Directory &amp; Zero-API Workbench
             </h1>
             <p className="text-xs text-slate-600 sm:text-sm">
-              Explore {AI_ASSISTANTS.length} verified AI assistant portals or utilize our 100% client-side prompt architect, token estimator, and SOP blueprint generator.
+              Explore {AI_ASSISTANTS.length} AI assistant portals or utilize our 100% client-side prompt architect, token estimator, and SOP blueprint generator.
             </p>
           </div>
 

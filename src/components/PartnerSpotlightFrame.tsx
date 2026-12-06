@@ -145,7 +145,7 @@ export const PartnerSpotlightFrame: React.FC<PartnerSpotlightFrameProps> = ({
 
   const primaryCtaHref = isMicro1 ? MICRO1_COMPANY_REFERRAL_URL : applyUrl;
   const primaryCtaLabel = isMicro1
-    ? 'Hiring AI Talent? Source Pre-Vetted Engineers via micro1 →'
+    ? 'Hiring AI Talent? Source Engineers via micro1 →'
     : `Explore & Apply via ${company} Partner Link →`;
 
   useEffect(() => {
@@ -177,7 +177,7 @@ export const PartnerSpotlightFrame: React.FC<PartnerSpotlightFrameProps> = ({
                 {company}
               </p>
               <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700">
-                VERIFIED PARTNER
+                FEATURED PARTNER
               </span>
             </div>
             <p className="truncate text-[11px] font-medium text-slate-600">
@@ -215,7 +215,7 @@ export const PartnerSpotlightFrame: React.FC<PartnerSpotlightFrameProps> = ({
             className="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-lg border border-blue-200 bg-white px-3 py-1 text-[11px] font-semibold text-[#1D4ED8] transition-colors hover:border-[#2563EB] hover:bg-blue-50"
           >
             <Sparkles className="h-3 w-3 shrink-0" aria-hidden="true" />
-            <span>Vetted Tracks</span>
+            <span>Role Tracks</span>
           </button>
         </div>
       </div>
@@ -251,7 +251,7 @@ export const PartnerSpotlightFrame: React.FC<PartnerSpotlightFrameProps> = ({
                   {company}
                 </span>
                 <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700">
-                  VERIFIED PARTNER
+                  FEATURED PARTNER
                 </span>
               </div>
               <p className="truncate text-[11px] font-medium text-slate-500">
@@ -303,11 +303,11 @@ export const PartnerSpotlightFrame: React.FC<PartnerSpotlightFrameProps> = ({
                       PlanetAI Hub × {company}
                     </h3>
                     <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700">
-                      VERIFIED PARTNER
+                      FEATURED PARTNER
                     </span>
                   </div>
                   <p className="truncate text-xs font-medium text-slate-600">
-                    Vetted Remote AI &amp; Engineering Tracks
+                    Remote AI &amp; Engineering Tracks
                   </p>
                 </div>
               </div>
@@ -322,7 +322,7 @@ export const PartnerSpotlightFrame: React.FC<PartnerSpotlightFrameProps> = ({
               </button>
             </div>
 
-            {/* Modal Body: Vetted Remote AI & Engineering Tracks */}
+            {/* Modal Body: Remote AI & Engineering Tracks */}
             <div className="max-h-[70vh] space-y-4 overflow-y-auto p-5 sm:p-6">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {partnerTracks.map((track) => (

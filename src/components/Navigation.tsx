@@ -154,9 +154,9 @@ export const Navigation: React.FC<NavigationProps> = ({
   const [isMobileSuitesOpen, setIsMobileSuitesOpen] = useState(false);
 
   const anchorLinks = [
-    { label: 'Directory', onClick: () => onSelectTab('jobs') },
-    { label: 'Dedicated Suites', onClick: onScrollToWorkspace },
-    { label: 'Editorial Briefings', onClick: onScrollToBriefings },
+    { label: 'Jobs', onClick: () => onSelectTab('jobs') },
+    { label: 'Tools', onClick: onScrollToWorkspace },
+    { label: 'Articles', onClick: onScrollToBriefings },
     { label: 'About', onClick: onOpenAbout },
   ];
 
@@ -221,7 +221,7 @@ export const Navigation: React.FC<NavigationProps> = ({
               onClick={() => onSelectTab('jobs')}
               className="inline-flex min-h-[36px] sm:min-h-[38px] items-center justify-center rounded-full bg-[#1D4ED8] px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1E40AF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] whitespace-nowrap shrink-0"
             >
-              Browse USD Roles
+              Find jobs
             </button>
           </div>
         </div>
@@ -233,7 +233,7 @@ export const Navigation: React.FC<NavigationProps> = ({
           className="no-print md:hidden fixed inset-0 z-50 flex items-end bg-slate-950/50 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
-          aria-label="All PlanetAI Hub Suites"
+          aria-label="All tools"
           onClick={() => setIsMobileSuitesOpen(false)}
         >
           <div
@@ -243,16 +243,16 @@ export const Navigation: React.FC<NavigationProps> = ({
             <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-[#1D4ED8]">
-                  1-Click Dedicated Pages
+                  Menu
                 </p>
                 <h2 className="font-display text-base font-bold text-slate-900">
-                  All PlanetAI Hub Suites
+                  All tools
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setIsMobileSuitesOpen(false)}
-                aria-label="Close suites menu"
+                aria-label="Close tools menu"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -324,7 +324,7 @@ export const Navigation: React.FC<NavigationProps> = ({
           >
             <LayoutGrid className="h-4 w-4 shrink-0 text-[#1D4ED8]" aria-hidden="true" />
             <span className="mt-1 text-[11px] font-semibold leading-none whitespace-nowrap">
-              All Suites
+              All tools
             </span>
           </button>
         </div>

@@ -95,6 +95,13 @@ const EditorialBriefings = lazyWithReload(() =>
   import('./components/EditorialBriefings').then((m) => ({ default: m.EditorialBriefings }))
 );
 
+const TOOL_GROUPS: Array<{ title: string; tabs: TabId[] }> = [
+  { title: 'Jobs & career', tabs: ['jobs', 'career-studio', 'live-earning'] },
+  { title: 'Learn', tabs: ['video-academy', 'va-academy', 'editorial-briefings'] },
+  { title: 'Work tools', tabs: ['ai-assistants', 'dev-tools', 'workspace-studio', 'productivity'] },
+  { title: 'Money & wellbeing', tabs: ['finance-docs', 'security-vault', 'health-weather'] },
+];
+
 export const SOCIAL_LINKS = {
   website: 'https://planetaihub.com',
   youtube: 'https://youtube.com/@planetaihub',
@@ -1084,12 +1091,12 @@ export default function App() {
               </span>
             </div>
 
-            <div
-              role="navigation"
-              aria-label="Dedicated workspace suites"
-              className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"
-            >
-              {(Array.isArray(TABS) ? TABS : []).map((tab) => {
+            <nav aria-label="Tools by category" className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+              {TOOL_GROUPS.map((group) => (
+                <div key={group.title}>
+                  <h3 className="mb-2 text-xs font-bold text-slate-900">{group.title}</h3>
+                  <div className="grid grid-cols-2 gap-2 md:grid-cols-1">
+                    {group.tabs.map((id) => TABS.find((t) => t.id === id)!).map((tab) => {
                 const Icon = tab.icon;
                 const isActive = activeTab === tab.id;
                 return (
@@ -1108,8 +1115,11 @@ export default function App() {
                     <span className="leading-snug">{tab.desktopLabel}</span>
                   </button>
                 );
-              })}
-            </div>
+                    })}
+                  </div>
+                </div>
+              ))}
+            </nav>
           </div>
 
 
@@ -1233,7 +1243,14 @@ export default function App() {
 
   return (
     <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-900 focus:shadow-lg"
+      >
+        Skip to content
+      </a>
       <div className="min-h-screen w-full bg-slate-50 pb-24">
+        <span id="main-content" tabIndex={-1} />
         {renderCurrentView()}
       </div>
       <ReminderToastHost />

@@ -189,7 +189,7 @@ export const WorkspaceStudioTab: React.FC = () => {
 
   // 6. Canva Banner Studio State
   const [canvaHeadline, setCanvaHeadline] = useState('Remote AI Engineer & RLHF Specialist');
-  const [canvaSub, setCanvaSub] = useState('Available for Q1 Contracts · Verified USD Payouts');
+  const [canvaSub, setCanvaSub] = useState('Available for Q1 Contracts · Listed USD Payouts');
   const [canvaBg, setCanvaBg] = useState('from-blue-600 via-indigo-700 to-slate-900');
   const [canvaAspect, setCanvaAspect] = useState<'16:9' | '1:1'>('16:9');
 

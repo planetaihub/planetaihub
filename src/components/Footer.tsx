@@ -151,17 +151,17 @@ export const Footer: React.FC<FooterProps> = ({
                           micro1
                         </span>
                         <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-700">
-                          VERIFIED PARTNER
+                          FEATURED PARTNER
                         </span>
                       </div>
                       <p className="mt-1 text-xs font-semibold leading-snug text-[#1D4ED8] group-hover:text-[#1E40AF]">
-                        Hiring AI Talent? Source Pre-Vetted Engineers via micro1 →
+                        Hiring AI Talent? Source Engineers via micro1 →
                       </p>
                     </div>
                   </a>
                 </li>
                 <li className="text-xs leading-relaxed text-slate-500">
-                  100% Transparent Pay Standard: every listing displays verified USD hourly or annual bands with direct ATS links.
+                  100% Transparent Pay Standard: every listing displays USD hourly or annual bands with direct ATS links.
                 </li>
               </ul>
             </div>
@@ -325,7 +325,7 @@ export const Footer: React.FC<FooterProps> = ({
                   ) is an independent editorial platform dedicated to remote artificial intelligence, machine learning training, prompt engineering, voice AI, and software engineering career opportunities.
                 </p>
                 <p>
-                  Our mission is to bring absolute transparency to remote employment by curating verified listings that feature transparent USD compensation bands and direct employer ATS links. In addition to our job board, we publish in-depth editorial intelligence briefings and provide professional offline-capable career, finance, and productivity utilities.
+                  Our mission is to bring absolute transparency to remote employment by curating listings that feature transparent USD compensation bands and direct employer ATS links. In addition to our job board, we publish in-depth editorial intelligence briefings and provide professional offline-capable career, finance, and productivity utilities.
                 </p>
                 <p>
                   We operate with a zero-signup, local-first design philosophy, ensuring user privacy and instant accessibility across desktop and mobile devices.

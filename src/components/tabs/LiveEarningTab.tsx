@@ -369,12 +369,12 @@ export const LiveEarningTab: React.FC<LiveEarningTabProps> = ({
               className="h-3.5 w-3.5 text-emerald-600"
               aria-hidden="true"
             />
-            <span>{activePlatforms.length} Verified Platforms</span>
+            <span>{activePlatforms.length} Platforms</span>
           </span>
         </div>
 
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600">
-          Verified side-income, AI training, and passive earning platforms. Some
+          Side-income, AI training, and passive earning platforms. Some
           links may be referral links at no extra cost to you.
         </p>
       </div>
@@ -483,7 +483,7 @@ export const LiveEarningTab: React.FC<LiveEarningTabProps> = ({
                           item.badge
                         )}`}
                       >
-                        {item.badge}
+                        {item.badge === 'VERIFIED' ? 'LISTED' : item.badge}
                       </span>
 
                       <ProductLogoBadge item={item} size="header" />

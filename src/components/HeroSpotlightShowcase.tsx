@@ -70,7 +70,7 @@ export const HeroSpotlightShowcase: React.FC<HeroSpotlightShowcaseProps> = ({
   const displayRequirements = isCustomActive && customSpotlight
     ? [
         customSpotlight.summary || `${displayCompany} remote role opening`,
-        `Verified transparent USD compensation (${displayPayBand})`,
+        `Listed USD compensation (${displayPayBand})`,
         'Direct employer ATS link with async remote screening',
       ]
     : selectedPreset.requirements;
@@ -144,7 +144,7 @@ export const HeroSpotlightShowcase: React.FC<HeroSpotlightShowcaseProps> = ({
             </h2>
           </div>
           <p className="max-w-md text-xs leading-relaxed text-slate-600 sm:text-sm">
-            Explore verified employer spotlights, launch your tailored resume &amp; mock interview script, and apply direct via verified USD ATS links.
+            Explore employer spotlights, launch your tailored resume &amp; mock interview script, and apply direct through the application links.
           </p>
         </div>
 
@@ -252,7 +252,7 @@ export const HeroSpotlightShowcase: React.FC<HeroSpotlightShowcaseProps> = ({
                 </span>
               ) : (
                 <span className="text-[11px] font-medium text-slate-500 shrink-0">
-                  Direct Employer ATS Verification
+                  Direct Application Link
                 </span>
               )}
             </div>
@@ -280,12 +280,12 @@ export const HeroSpotlightShowcase: React.FC<HeroSpotlightShowcaseProps> = ({
                 </div>
               </div>
 
-              {/* Verified USD Pay Band Box */}
+              {/* Listed USD Pay Band Box */}
               <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
                     <ShieldCheck className="h-4 w-4 text-emerald-700" aria-hidden="true" />
-                    <span>Verified USD Pay</span>
+                    <span>Listed USD Pay</span>
                   </span>
                   <span className="font-mono text-base font-bold text-emerald-700 tabular-nums">
                     {displayPayBand}
@@ -350,7 +350,7 @@ export const HeroSpotlightShowcase: React.FC<HeroSpotlightShowcaseProps> = ({
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-slate-300 hover:bg-slate-50 text-center"
               >
-                <span>Apply Direct (Verified ATS)</span>
+                <span>Apply Direct</span>
                 <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </a>
             </div>

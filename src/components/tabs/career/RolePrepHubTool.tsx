@@ -265,7 +265,7 @@ export const RolePrepHubTool: React.FC<RolePrepHubToolProps> = ({
         </nav>
       </div>
 
-      {/* SECTION 01: Role Overview & Verified USD Job Description */}
+      {/* SECTION 01: Role Overview & USD Job Description */}
       <section
         id="bundle-overview"
         aria-labelledby="bundle-overview-heading"
@@ -294,7 +294,7 @@ export const RolePrepHubTool: React.FC<RolePrepHubToolProps> = ({
           <div className="shrink-0 rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-left lg:text-right">
             <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-800">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Verified USD Pay</span>
+              <span>Listed USD Pay</span>
             </p>
             <p className="mt-0.5 font-mono text-lg font-bold text-emerald-700 tabular-nums whitespace-nowrap">
               {displayPayBand}
@@ -345,7 +345,7 @@ export const RolePrepHubTool: React.FC<RolePrepHubToolProps> = ({
           </div>
         </div>
 
-        {/* Verified Direct ATS Apply Destinations */}
+        {/* Direct Apply Destinations */}
         <div className="mt-7 border-t border-slate-200 pt-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500">

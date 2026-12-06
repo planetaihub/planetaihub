@@ -444,7 +444,7 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
                   <span className="shrink-0 font-mono text-xs font-bold text-slate-900">$79</span>
                 </div>
                 <p className="mt-1 text-[11px] text-slate-600">
-                  Pinned at top for 30 days + Verified Spotlight badge.
+                  Pinned at top for 30 days + Spotlight badge.
                 </p>
               </button>
 
@@ -759,11 +759,11 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
                     micro1
                   </span>
                   <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700">
-                    VERIFIED PARTNER
+                    FEATURED PARTNER
                   </span>
                 </div>
                 <p className="mt-0.5 text-xs font-semibold leading-snug text-[#1D4ED8] group-hover:text-[#1E40AF]">
-                  Hiring AI Talent? Source Pre-Vetted Engineers via micro1 →
+                  Hiring AI Talent? Source Engineers via micro1 →
                 </p>
               </div>
             </a>

@@ -26,7 +26,6 @@ import type {
 import { AdBanner } from '../AdBanner';
 import { ApplicationTrackerPanel } from '../ApplicationTrackerPanel';
 import { BrandTile, resolveBrandDomain, getCompanyMark, getCompanyTheme } from '../BrandAvatar';
-import { FeaturedVideoSpotlight } from '../FeaturedVideoSpotlight';
 import { JobDetailModal } from '../JobDetailModal';
 import type { PostJobTier } from '../PostJobModal';
 import { getLocalDateKey } from '../DailyCheckInBar';
@@ -123,7 +122,7 @@ type QuickFilterKey =
 
 const QUICK_FILTERS: Array<{ key: QuickFilterKey; label: string }> = [
   { key: 'no-experience', label: 'No Experience Required' },
-  { key: 'tier1-us-ca-uk', label: '🇺🇸🇨🇦🇬🇧 US / CA / UK Verified' },
+  { key: 'tier1-us-ca-uk', label: '🇺🇸🇨🇦🇬🇧 US / CA / UK' },
   { key: 'ph-apac', label: 'PH / APAC Friendly' },
   { key: 'pay-shown', label: 'Pay Shown' },
   { key: 'contract', label: 'Contract' },
@@ -736,7 +735,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
                 <strong className="font-mono text-emerald-700 tabular-nums">
                   {allJobs.length}
                 </strong>{' '}
-                verified remote listings with transparent USD pay.
+                remote listings with transparent USD pay.
               </p>
             </div>
           </div>
@@ -888,14 +887,11 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
             })}
           </div>
         </div>
-
-        {/* Wide 1Password-Style Featured Company Video Spotlight */}
-        <FeaturedVideoSpotlight
-          spotlightConfig={spotlightConfig}
-          onViewRoles={handleViewSpotlightRoles}
-          onSubmitVideoSpotlight={() => onOpenPostJob('video-spotlight')}
-        />
       </div>
+
+      <p className="text-xs text-slate-600">
+        Some apply links are referral links: PlanetAI Hub may earn a reward if you sign up.
+      </p>
 
       {/* 2. HIGH-CONTRAST FEATURED JOBS SPOTLIGHT (4-CARD ROW) */}
       <div className="space-y-4">
@@ -909,7 +905,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
             </h2>
           </div>
           <p className="text-xs text-slate-500">
-            Hand-verified hourly &amp; salaried remote contracts
+            Hourly &amp; salaried remote contracts
           </p>
         </div>
 
@@ -946,7 +942,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
                             </span>
                             <BadgeCheck
                               className="h-4 w-4 shrink-0 text-[#1D4ED8]"
-                              aria-label="Verified company"
+                              aria-label="Featured company"
                             />
                           </div>
                           <p className="mt-0.5 text-[11px] font-medium text-slate-500">
@@ -1416,7 +1412,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
                                     </span>
                                     <BadgeCheck
                                       className="h-4 w-4 shrink-0 text-[#2563EB]"
-                                      aria-label="Verified company"
+                                      aria-label="Featured company"
                                     />
                                   </div>
                                   <p className="mt-0.5 text-[11px] font-medium text-slate-500">

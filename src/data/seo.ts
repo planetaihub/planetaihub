@@ -39,7 +39,7 @@ export const SUITE_SEO_DATA: Record<TabId, { title: string; description: string 
   'live-earning': {
     title: 'Live Remote Earning Opportunities & Microtasks | PlanetAI Hub',
     description:
-      'Verified remote microtasking, AI data labeling contracts, voice recording jobs, and daily payout opportunities worldwide.',
+      'Remote microtasking, AI data labeling contracts, voice recording jobs, and daily payout opportunities worldwide.',
   },
   'video-academy': {
     title: 'PlanetAI Video Academy — Remote AI Interview Masterclasses | PlanetAI Hub',

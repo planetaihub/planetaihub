@@ -41,7 +41,7 @@ const SUITE_EDITORIAL_GUIDES: Record<Exclude<TabId, 'jobs'>, SuiteEditorialCopy>
     paragraph1:
       'High-performing remote specialists pair frontier reasoning models with repeatable prompt contracts instead of starting from scratch on each assignment. Clear XML or Markdown delimiters, explicit output schemas, and verified reference constraints transform everyday chatbots into dependable operational assistants.',
     paragraph2:
-      'Browse the 15 verified AI portals in the directory or switch directly to the Zero-API Workbench to assemble structured prompts, estimate token footprints across leading model pricing tiers, and copy client-ready workflow SOP blueprints offline.',
+      'Browse the 15 AI portals in the directory or switch directly to the Zero-API Workbench to assemble structured prompts, estimate token footprints across leading model pricing tiers, and copy client-ready workflow SOP blueprints offline.',
   },
   'security-vault': {
     heading: 'Zero-Knowledge Client-Side Cryptography & Security Guide',
@@ -55,7 +55,7 @@ const SUITE_EDITORIAL_GUIDES: Record<Exclude<TabId, 'jobs'>, SuiteEditorialCopy>
     heading: 'Live Remote Earning Platforms & Payout Verification Guide',
     tagline: 'Transparent USD Microtasks, AI Training & Speech Evaluation Tracks',
     paragraph1:
-      'Flexible online earning platforms bridge the gap between entry-level remote contributors and specialized long-term AI data contracts. Prioritizing verified companies with published hourly benchmarks, clear hardware requirements, and dependable global payout rails helps safeguard your time against low-yield gig sites.',
+      'Flexible online earning platforms bridge the gap between entry-level remote contributors and specialized long-term AI data contracts. Prioritizing companies with published hourly benchmarks, clear hardware requirements, and dependable global payout rails helps safeguard your time against low-yield gig sites.',
     paragraph2:
       'Filter opportunities below by passive recording, AI training, voice capture, or specialized research studies to find roles matching your setup and region. Review payout schedules and bonus instructions carefully before starting your first qualification session.',
   },

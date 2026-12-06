@@ -521,14 +521,14 @@ export function executeSiteCommand(
       reply:
         drops.length > 0
           ? `**Today's Top 3 US / CA / UK Drops:** ${dropSummary}`
-          : 'Browse today’s top US, Canada & UK verified remote AI roles on Remote Jobs.',
+          : 'Browse today’s top US, Canada & UK remote AI roles on Remote Jobs.',
       suggestions: [
         {
           label: '🔥 View Top 3 Tier-1 Drops →',
           openTopTier1Drops: true,
         },
         {
-          label: '🇺🇸🇨🇦🇬🇧 Filter US / CA / UK Verified →',
+          label: '🇺🇸🇨🇦🇬🇧 Filter US / CA / UK →',
           browseTier1Roles: true,
         },
       ],
@@ -566,7 +566,7 @@ export function executeSiteCommand(
     };
   }
 
-  // --- Tier-1 US, Canada & UK Verified Remote Jobs ---
+  // --- Tier-1 US, Canada & UK Remote Jobs ---
   if (
     /\bus\s+jobs\b/.test(normalized) ||
     /\bu\.s\.\s+jobs\b/.test(normalized) ||
@@ -595,9 +595,9 @@ export function executeSiteCommand(
       tab: 'jobs',
       shouldAutoMinimize: true,
       reply:
-        'Opening Remote Jobs filtered for **US, CA & UK Verified** roles across micro1, DataAnnotation.tech, Stellar AI, Outlier, Mercor, and Prolific.',
+        'Opening Remote Jobs filtered for **US, CA & UK** roles across micro1, DataAnnotation.tech, Stellar AI, Outlier, Mercor, and Prolific.',
       suggestion: {
-        label: '🇺🇸🇨🇦🇬🇧 View US / CA / UK Verified Roles →',
+        label: '🇺🇸🇨🇦🇬🇧 View US / CA / UK Roles →',
         browseTier1Roles: true,
       },
     };
@@ -972,7 +972,7 @@ export function executeSiteCommand(
         matched: true,
         shouldAutoMinimize: false,
         reply:
-          'Browse our verified remote AI and RLHF roles—every listing includes transparent USD hourly pay and direct employer links.',
+          'Browse our remote AI and RLHF roles—every listing includes transparent USD hourly pay and direct employer links.',
         suggestion: {
           label: '💼 Browse Remote Jobs →',
           targetTab: 'jobs',
@@ -1008,7 +1008,7 @@ export function executeSiteCommand(
         matched: true,
         shouldAutoMinimize: false,
         reply:
-          'You can submit a verified job listing or feature a Company Video Spotlight directly to remote AI specialists.',
+          'You can submit a job listing or feature a Company Video Spotlight directly to remote AI specialists.',
         suggestion: {
           label: '🎥 Feature Your Company →',
           openPostJob: 'featured',
@@ -1761,7 +1761,7 @@ export const ZaragosaCopilot: React.FC<ZaragosaCopilotProps> = ({
         onNavigateTab('jobs');
       }
       const reply =
-        'Opening Remote Jobs filtered for US, Canada & UK verified roles.';
+        'Opening Remote Jobs filtered for US, Canada & UK roles.';
       setMessages((prev) => [
         ...prev,
         {

@@ -82,7 +82,7 @@ export const FocusedPrepWorkspace: React.FC<FocusedPrepWorkspaceProps> = ({
               rel="noopener noreferrer"
               className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#1D4ED8] px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1E40AF] shrink-0"
             >
-              <span>Apply Direct (Verified ATS)</span>
+              <span>Apply Direct</span>
               <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             </a>
           </div>
@@ -91,7 +91,7 @@ export const FocusedPrepWorkspace: React.FC<FocusedPrepWorkspaceProps> = ({
 
       {/* Distraction-Free Full-Page Workspace */}
       <main className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 sm:py-10">
-        {/* 1. VERIFIED COMPANY PROFILE & ROLE OVERVIEW CARD */}
+        {/* 1. COMPANY PROFILE & ROLE OVERVIEW CARD */}
         <section
           aria-labelledby="company-kit-overview-heading"
           className="no-print rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
@@ -106,7 +106,7 @@ export const FocusedPrepWorkspace: React.FC<FocusedPrepWorkspaceProps> = ({
               <div className="min-w-0 space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                   <span className="font-semibold text-[#1D4ED8]">
-                    Verified Company &amp; Role Kit
+                    Company &amp; Role Kit
                   </span>
                   <span aria-hidden="true">·</span>
                   <span>{profile.location}</span>
@@ -128,7 +128,7 @@ export const FocusedPrepWorkspace: React.FC<FocusedPrepWorkspaceProps> = ({
             <div className="w-full max-w-full overflow-hidden rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3.5 text-left sm:px-5 lg:w-auto lg:shrink-0 lg:text-right">
               <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-800">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
-                <span>Verified USD Pay</span>
+                <span>Listed USD Pay</span>
               </p>
               <p className="mt-1 font-mono text-lg sm:text-2xl font-bold text-emerald-700 tabular-nums break-words leading-tight">
                 {profile.payBand}
