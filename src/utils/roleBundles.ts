@@ -64,7 +64,7 @@ export const ROLE_BUNDLES: RoleBundle[] = [
     id: 'rlhf',
     shortLabel: 'Data Annotation & RLHF',
     title: 'RLHF AI Trainer & Diagnostic Rubric Specialist',
-    payBand: '$35 – $65 / hr USD',
+    payBand: 'See company site for pay',
     contractFormat: 'Flexible Remote Contract · Weekly USD Payouts',
     timezoneSummary: 'Worldwide Async (15–40 hrs/week)',
     overviewSummary:
@@ -83,19 +83,19 @@ export const ROLE_BUNDLES: RoleBundle[] = [
     employerLinks: [
       {
         company: 'Outlier',
-        payBand: '$35 – $65 / hr USD',
+        payBand: 'See company site for pay',
         note: 'Generalist, STEM & Coding RLHF queues',
         applyUrl: 'https://outlier.ai',
       },
       {
         company: 'Mercor',
-        payBand: '$50 – $90 / hr USD',
+        payBand: 'See company site for pay',
         note: 'Domain-expert rubric & reasoning projects',
         applyUrl: REFERRAL_URLS.mercor,
       },
       {
         company: 'Visora AI',
-        payBand: '$30 – $55 / hr USD',
+        payBand: 'See company site for pay',
         note: 'Multimodal evaluation & preference annotation',
         applyUrl: REFERRAL_URLS.visora,
       },
@@ -162,7 +162,7 @@ export const ROLE_BUNDLES: RoleBundle[] = [
     id: 'voice-ai',
     shortLabel: 'Voice AI & Audio Evaluator',
     title: 'Voice AI Contributor & Conversational Speech Evaluator',
-    payBand: '$25 – $48 / hr USD',
+    payBand: 'See company site for pay',
     contractFormat: 'Remote Session Contract · Per-Audio / Hourly USD',
     timezoneSummary: 'Worldwide Self-Scheduled Recording Windows',
     overviewSummary:
@@ -181,19 +181,19 @@ export const ROLE_BUNDLES: RoleBundle[] = [
     employerLinks: [
       {
         company: 'Babel Audio',
-        payBand: '$25 – $45 / hr USD',
+        payBand: 'See company site for pay',
         note: 'Natural multilingual & English voice sessions',
         applyUrl: REFERRAL_URLS.babel,
       },
       {
         company: 'Spout',
-        payBand: '$28 – $48 / hr USD',
+        payBand: 'See company site for pay',
         note: 'Conversational audio & speech QA tracks',
         applyUrl: REFERRAL_URLS.spout,
       },
       {
         company: 'Mercor',
-        payBand: '$35 – $65 / hr USD',
+        payBand: 'See company site for pay',
         note: 'Specialist bilingual audio & prosody evaluation',
         applyUrl: REFERRAL_URLS.mercor,
       },
@@ -260,7 +260,7 @@ export const ROLE_BUNDLES: RoleBundle[] = [
     id: 'prompt-llm',
     shortLabel: 'Prompt & LLM Specialist',
     title: 'Prompt Engineer & Structured LLM Workflow Designer',
-    payBand: '$50 – $95 / hr USD',
+    payBand: 'See company site for pay',
     contractFormat: 'Remote Contract or Retainer · High-Signal Portfolio',
     timezoneSummary: 'Worldwide Async / Flexible Overlap',
     overviewSummary:
@@ -279,19 +279,19 @@ export const ROLE_BUNDLES: RoleBundle[] = [
     employerLinks: [
       {
         company: 'Mercor',
-        payBand: '$60 – $110 / hr USD',
+        payBand: 'See company site for pay',
         note: 'LLM prompt engineering & benchmark contracts',
         applyUrl: REFERRAL_URLS.mercor,
       },
       {
         company: 'micro1',
-        payBand: '$50 – $85 / hr USD',
+        payBand: 'See company site for pay',
         note: 'Vetted AI workflow & agentic engineers',
         applyUrl: REFERRAL_URLS.micro1,
       },
       {
         company: 'Outlier',
-        payBand: '$45 – $70 / hr USD',
+        payBand: 'See company site for pay',
         note: 'Prompt authoring & instruction-hierarchy tasks',
         applyUrl: 'https://outlier.ai',
       },
@@ -358,7 +358,7 @@ export const ROLE_BUNDLES: RoleBundle[] = [
     id: 'ai-software',
     shortLabel: 'AI Software & Code Reviewer',
     title: 'AI Software Engineer & Automated Code Evaluation Specialist',
-    payBand: '$60 – $120 / hr USD',
+    payBand: 'See company site for pay',
     contractFormat: 'Remote Contract / Full-Time · Technical Vetting',
     timezoneSummary: 'Worldwide Async or Americas/EMEA Overlap',
     overviewSummary:
@@ -377,19 +377,19 @@ export const ROLE_BUNDLES: RoleBundle[] = [
     employerLinks: [
       {
         company: 'micro1',
-        payBand: '$50 – $95 / hr USD',
+        payBand: 'See company site for pay',
         note: '5-min AI screen -> direct global engineering roles',
         applyUrl: REFERRAL_URLS.micro1,
       },
       {
         company: 'Mercor',
-        payBand: '$70 – $120 / hr USD',
+        payBand: 'See company site for pay',
         note: 'Senior SWE-bench & code review contracts',
         applyUrl: REFERRAL_URLS.mercor,
       },
       {
         company: 'Outlier',
-        payBand: '$50 – $80 / hr USD',
+        payBand: 'See company site for pay',
         note: 'Python, JS/TS & Systems coding specialist tracks',
         applyUrl: 'https://outlier.ai',
       },

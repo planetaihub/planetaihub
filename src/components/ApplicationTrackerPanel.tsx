@@ -76,7 +76,7 @@ export const ApplicationTrackerPanel: React.FC<ApplicationTrackerPanelProps> = (
   // Manual external application quick-add form state
   const [customTitle, setCustomTitle] = useState('');
   const [customCompany, setCustomCompany] = useState('');
-  const [customPay, setCustomPay] = useState('$45 - $70 / hr');
+  const [customPay, setCustomPay] = useState('');
   const [customStatus, setCustomStatus] = useState<ApplicationStatus>('Applied');
   const [customUrl, setCustomUrl] = useState('');
   const [customFollowUp, setCustomFollowUp] = useState('');
@@ -122,7 +122,7 @@ export const ApplicationTrackerPanel: React.FC<ApplicationTrackerPanelProps> = (
     setShowAllStatuses(false);
     setCustomTitle('');
     setCustomCompany('');
-    setCustomPay('$45 - $70 / hr');
+    setCustomPay('');
     setCustomUrl('');
     setCustomFollowUp('');
     setIsAddOpen(false);

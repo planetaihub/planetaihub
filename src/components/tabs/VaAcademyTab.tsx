@@ -155,7 +155,7 @@ function createAgentLesson(
     delivery: [
       `Harden inputs against prompt injection and enforce strict rate caps for "${title}".`,
       `Instrument latency, intent-match rate, and user completion tracking to prove measurable client ROI.`,
-      `Package fixed-scope pilot deliverables and recurring retainer tiers for $50–$85+/hr B2B contracts.`,
+      `Package fixed-scope pilot deliverables and recurring retainer tiers for B2B contracts.`,
       `Hand off crisp SOP docs and short walkthrough videos so non-technical founders can manage prompts safely.`,
     ],
   };
@@ -183,7 +183,7 @@ function createAgentLesson(
       readTime: '4 min study article',
       overview: `${title} focuses on ${focus.charAt(0).toLowerCase()}${focus.slice(1)} Paired with the "${videoTitle}" walkthrough by ${videoSpeaker}, this lesson bridges foundational AI agent theory and production client deployment so your assistant remains fast, predictable, and verifiable.`,
       steps: domainStepsMap[moduleDomain],
-      takeaway: `Client-ready deliverable: ship ${specificDeliverable} while guarding against ${specificPitfall.toLowerCase()}—giving B2B clients reliable automation you can bill at $50–$85+/hr.`,
+      takeaway: `Client-ready deliverable: ship ${specificDeliverable} while guarding against ${specificPitfall.toLowerCase()}—giving B2B clients reliable automation you can price for clients.`,
     },
   };
 }
@@ -254,7 +254,7 @@ function createFunnelLesson(
       readTime: '4 min study article',
       overview: `${title} breaks down how to ${focus.charAt(0).toLowerCase()}${focus.slice(1)} Alongside the "${videoTitle}" session by ${videoSpeaker}, this guide helps you turn cold visitors into booked client calls, digital product buyers, or qualified SaaS signups.`,
       steps: domainStepsMap[moduleDomain],
-      takeaway: `Execution milestone: ship ${specificDeliverable} and monitor ${specificMetric}—turning high-converting funnel architecture into $1,500–$4,000 freelance projects or micro-SaaS launches.`,
+      takeaway: `Execution milestone: ship ${specificDeliverable} and monitor ${specificMetric}—turning high-converting funnel architecture into freelance projects or micro-SaaS launches.`,
     },
   };
 }
@@ -268,7 +268,7 @@ export const FEATURED_CURRICULUM_TRACKS: CurriculumTrack[] = [
     lessonCount: 37,
     description: 'Build chat, voice, and live video AI agents for businesses.',
     valueHook:
-      'High-demand B2B skill—build custom assistants like Zaragosa for high-paying remote clients ($50–$85+/hr roles).',
+      'High-demand B2B skill—build custom assistants like Zaragosa for remote clients.',
     ctaLabel: 'Start 37-Lesson Track →',
     relatedCareerTool: 'resume',
     modules: [
@@ -336,14 +336,14 @@ export const FEATURED_CURRICULUM_TRACKS: CurriculumTrack[] = [
       },
       {
         id: 'agent-m5',
-        title: 'Module 5: Client Delivery, Security & $50–$85+/hr B2B Contracts',
+        title: 'Module 5: Client Delivery, Security & B2B Contracts',
         summary:
           'Package, secure, price, and hand off custom AI agents to high-paying remote engineering & automation clients.',
         lessons: [
           createAgentLesson('aa-31', 31, 'Prompt Injection Defense & Input Sanitization', '18 min', 'Isolate untrusted inputs and lock tool-execution scopes.', '8ib4Qnh2HFE', 'Full AI Prompting Course with Andrew Ng', 'DeepLearning.AI', 'delivery', 'XML-delimited prompt boundaries and strict tool allowlists', 'concatenating raw user input directly into privileged instructions'),
           createAgentLesson('aa-32', 32, 'Client-Side Cost Controls, Caching & Quota Caps', '17 min', 'Keep inference bills predictable with local command routing.', '_ZvnD73m40o', 'Prompt Engineering Tutorial – Master LLM Responses', 'freeCodeCamp.org', 'delivery', 'a local-first command tier plus per-session rate caps', 'leaving unthrottled fallback endpoints open to automated scraping'),
           createAgentLesson('aa-33', 33, 'Observability: Latency, Match Rate & CSAT Logging', '19 min', 'Prove agent ROI to stakeholders using clean metrics.', 'hDKBREokidU', 'Python AI Voice Agent Tutorial (Deepgram, Twilio, Function Calling)', 'Tech With Tim', 'delivery', 'an anonymized telemetry dashboard tracking intent match rates', 'logging sensitive user PII alongside prompt evaluation traces'),
-          createAgentLesson('aa-34', 34, 'Scoping $50–$85+/hr AI Agent Proposals & Milestones', '22 min', 'Structure fixed-scope pilots and monthly retainer tiers.', 'qx6S7EadjeM', 'How to Create Your Own AI Voice Agent (Step-by-Step)', 'Kunal Kushwaha', 'delivery', 'a 2-week paid pilot scope + monthly maintenance retainer sheet', 'quoting open-ended builds without clear acceptance criteria'),
+          createAgentLesson('aa-34', 34, 'Scoping AI Agent Proposals & Milestones', '22 min', 'Structure fixed-scope pilots and monthly retainer tiers.', 'qx6S7EadjeM', 'How to Create Your Own AI Voice Agent (Step-by-Step)', 'Kunal Kushwaha', 'delivery', 'a 2-week paid pilot scope + monthly maintenance retainer sheet', 'quoting open-ended builds without clear acceptance criteria'),
           createAgentLesson('aa-35', 35, 'White-Label Deployment on Vercel, Cloudflare & Custom Domains', '20 min', 'Ship production copilot widgets without breaking existing AdSense/UI.', 'jPKTo1iGQiE', 'High-Throughput Video & Distributed Streaming Architecture', 'NeetCode', 'delivery', 'safe viewport positioning clearing bottom PWA and ad banners', 'overlapping fixed bottom widgets with mobile navigation or ads'),
           createAgentLesson('aa-36', 36, 'Writing Client Handoff Docs & Team Training Videos', '14 min', 'Deliver crisp SOPs so non-technical founders can manage prompts.', 'bTMPwUgLZf0', 'Build an AI Agent From Scratch in Python - Tutorial for Beginners', 'Tech With Tim', 'delivery', 'a client handoff playbook with prompt update checklists', 'delivering code repositories without non-technical admin instructions'),
           createAgentLesson('aa-37', 37, 'Capstone: Build & Ship a Full Zaragosa-Style Site Copilot', '32 min', 'Assemble voice, text, multi-page routing, and Gemini fallback end-to-end.', 'Zqno_vux6d8', 'AI agents explained: Build your first agent in 8 minutes', 'Google Cloud Tech', 'delivery', 'a complete voice-and-text site copilot with structured follow-ups', 'forgetting responsive mobile drawer height and safe bottom padding'),
@@ -414,7 +414,7 @@ export const FEATURED_CURRICULUM_TRACKS: CurriculumTrack[] = [
           createFunnelLesson('fb-19', 19, 'Tracking Funnel Drop-Off: CTR, Opt-In & Checkout Rates', '16 min', 'Diagnose whether traffic, copy, or pricing needs fixing first.', 'grEpanRXp94', 'How to Build a Sales Funnel: Complete Guide for Creators', 'Zenler', 'analytics', 'a step-by-step funnel conversion diagnostic sheet', 'stage-to-stage drop-off ratio'),
           createFunnelLesson('fb-20', 20, 'Running High-Impact Headline & CTA Split Tests', '15 min', 'Test one bold hypothesis at a time for clear conversion lifts.', 'YenARtK6cUE', 'Sales Funnel Landing Page Tutorial for Beginners (Step-by-Step)', 'Tutorials with Jordan', 'analytics', 'an A/B test log comparing value-prop headlines', 'statistically clear CTA lift percentage'),
           createFunnelLesson('fb-21', 21, 'Launching Micro-SaaS & Digital Product Waitlist Funnels', '18 min', 'Validate demand with real deposits before over-building.', 'oQw3MauKik8', 'Google AI Studio Mastery: Rapid SaaS Prototyping', 'proflead', 'analytics', 'a waitlist-to-early-access landing page with pre-order CTA', 'waitlist-to-paid validation rate'),
-          createFunnelLesson('fb-22', 22, 'Packaging & Pricing Freelance Funnel Audits for Clients', '19 min', 'Turn teardown Looms into $1,500–$4,000 landing page retainers.', 'Oq86E5cb6oI', 'How To Create A Sales Funnel For FREE: Step-by-Step Tutorial', 'Gillian Perkins', 'analytics', 'a 5-minute client teardown pitch & retainer proposal', 'outreach-to-retainer close rate'),
+          createFunnelLesson('fb-22', 22, 'Packaging & Pricing Freelance Funnel Audits for Clients', '19 min', 'Turn teardown Looms into landing page retainer offers.', 'Oq86E5cb6oI', 'How To Create A Sales Funnel For FREE: Step-by-Step Tutorial', 'Gillian Perkins', 'analytics', 'a 5-minute client teardown pitch & retainer proposal', 'outreach-to-retainer close rate'),
           createFunnelLesson('fb-23', 23, 'Capstone: Launch & QA Your Live Lead-to-Checkout Funnel', '25 min', 'Audit mobile responsiveness, payment verification, and analytics end-to-end.', 'grEpanRXp94', 'How to Build a Sales Funnel: Complete Guide for Creators', 'Zenler', 'analytics', 'a QA-verified production funnel ready for live traffic', 'end-to-end visitor-to-customer conversion'),
         ],
       },
@@ -467,18 +467,18 @@ const VA_VIDEOS: VaVideo[] = [
         'Lead every pitch with one specific bottleneck you noticed and offer a bounded 5-hour paid trial project.',
       ],
       takeaway:
-        'Positioning yourself around concrete founder time-savings lets first-time VAs skip $5/hr gig tiers and start directly at $18–$30/hr.',
+        'Positioning yourself around concrete founder time-savings helps first-time VAs stand out from low-priced gig listings.',
     },
   },
   {
     id: 'va-vid-2',
-    title: 'Foundational Virtual Assistant Skills to Charge $30–$35/hr',
+    title: 'Foundational Virtual Assistant Skills for Premium Clients',
     speaker: 'Marcus Vance • Remote Operations Director',
     category: 'Executive & Admin VA',
     youtubeId: 'JVZ227_OWaU',
     duration: '28 min',
     summary:
-      'Master the specialized technical stack and executive workflow management required to command $30 to $35+ per hour.',
+      'Master the specialized technical stack and executive workflow management required by premium clients.',
     studyNotes: [
       'Moving beyond basic data entry to high-leverage calendar architecture and CRM administration.',
       'Mastering Google Workspace, Notion, Slack, and Airtable power workflows.',
@@ -492,7 +492,7 @@ const VA_VIDEOS: VaVideo[] = [
     article: {
       readTime: '4 min study article',
       overview:
-        'Commanding $30–$35+/hr requires owning entire operational loops—calendars, CRMs, vendor coordination, and recurring reporting—with minimal founder supervision.',
+        'Premium client work requires owning entire operational loops—calendars, CRMs, vendor coordination, and recurring reporting—with minimal founder supervision.',
       steps: [
         'Standardize your core tech stack around Google Workspace, Notion databases, Slack async updates, and Airtable/CRM views.',
         'Document every recurring client task inside a clean SOP page with Loom walkthroughs so processes scale cleanly.',
@@ -500,7 +500,7 @@ const VA_VIDEOS: VaVideo[] = [
         'Package bundled operational hours into transparent monthly retainers instead of open-ended ad-hoc billing.',
       ],
       takeaway:
-        'Founders happily pay $30–$35+/hr for Chief-of-Staff reliability that eliminates daily micro-management.',
+        'Founders value Chief-of-Staff reliability that eliminates daily micro-management.',
     },
   },
   {
@@ -698,7 +698,7 @@ const VA_VIDEOS: VaVideo[] = [
         'Send a concise 2-hour post-call recap email with bulleted scope, start date, and invoice link.',
       ],
       takeaway:
-        'Consultative discovery calls turn hesitant prospects into long-term $1,500–$3,500/mo retainer partnerships.',
+        'Consultative discovery calls turn hesitant prospects into long-term retainer partnerships.',
     },
   },
   {
@@ -838,7 +838,7 @@ const VA_VIDEOS: VaVideo[] = [
 const VA_GUIDES: VaGuide[] = [
   {
     id: 'guide-1',
-    title: 'How to Land Your First $15–$30/hr Remote VA Client',
+    title: 'How to Land Your First Remote VA Client',
     subtitle:
       'A step-by-step roadmap to sourcing high-intent founders, crafting irresistible outreach, and bypassing low-wage platforms.',
     readTime: '8 min read',
@@ -908,7 +908,7 @@ const VA_GUIDES: VaGuide[] = [
     readTime: '9 min read',
     category: 'Pricing & Portfolio',
     content: [
-      'Introduction: Why Hourly Billing Keeps You Poor. If you bill $25/hour, your income is strictly capped by the number of hours in a week. Transitioning to monthly value-based retainers ($1,500 to $3,500/mo) decouples your income from time.',
+      'Introduction: Why Hourly Billing Keeps You Poor. If you bill $25/hour, your income is strictly capped by the number of hours in a week. Transitioning to monthly value-based retainers decouples your income from time.',
       'Structuring Your 3-Tier Service Packages. Package Tier 1 (Essential Admin: Inbox triage, calendar management, 10 hrs/mo), Package Tier 2 (Growth Operations: Admin + content repurposing + CRM updates, 25 hrs/mo), and Package Tier 3 (Chief of Staff: Full operational management, dedicated Slack sync, unlimited async support).',
       'Building a One-Page Notion Portfolio. Ditch traditional PDF resumes. Build a sleek, lightning-fast Notion public page featuring your bio, core tool stack, verified testimonials, case studies, and a Calendly booking embed.',
       'Navigating Invoicing & Cross-Border Payments. Set up professional invoicing via Stripe, Wise, or Deel to ensure fast, low-fee payouts from international clients in USD, EUR, or GBP.',
