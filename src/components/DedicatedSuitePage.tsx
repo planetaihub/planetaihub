@@ -174,7 +174,7 @@ export const DedicatedSuitePage: React.FC<DedicatedSuitePageProps> = ({
             </span>
           </div>
 
-          {/* Right: Quick Suite Switcher & Browse USD Roles */}
+          {/* Right: Quick Suite Switcher & Find jobs */}
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
@@ -183,7 +183,7 @@ export const DedicatedSuitePage: React.FC<DedicatedSuitePageProps> = ({
               className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-100 whitespace-nowrap"
             >
               <LayoutGrid className="h-3.5 w-3.5 text-[#1D4ED8]" aria-hidden="true" />
-              <span>Suites</span>
+              <span>Tools</span>
               {isSwitcherOpen ? (
                 <ChevronUp className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
               ) : (
@@ -197,7 +197,7 @@ export const DedicatedSuitePage: React.FC<DedicatedSuitePageProps> = ({
               className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#1D4ED8] px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1E40AF] whitespace-nowrap"
             >
               <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Browse USD Roles</span>
+              <span>Find jobs</span>
             </button>
           </div>
         </div>

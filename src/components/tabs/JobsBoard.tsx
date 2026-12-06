@@ -771,13 +771,13 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
           {todaysTier1Drops.length > 0 && (
             <div
               id="top-tier1-drops"
-              aria-label="Updated Today Top 3 US, Canada and UK Drops"
+              aria-label="Today’s top 3 US, Canada and UK picks"
               className="scroll-mt-24 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 shadow-2xs"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/80">
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="font-display text-sm font-bold tracking-tight text-slate-900">
-                    🔥 Updated Today · Top 3 US / CA / UK Drops
+                    🔥 Today’s Picks · Top 3 US / CA / UK
                   </h3>
                   <span className="text-xs font-medium text-slate-500">
                     · {formattedTodayLabel} · Auto-rotates daily

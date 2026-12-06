@@ -42,6 +42,20 @@ export const Footer: React.FC<FooterProps> = ({
 }) => {
   useEffect(() => {
     if (!legalModal) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onChangeLegalModal(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [legalModal, onChangeLegalModal]);
+
+  useEffect(() => {
+    if (!legalModal) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onChangeLegalModal(null);
     };
@@ -279,17 +293,15 @@ export const Footer: React.FC<FooterProps> = ({
       {/* Comprehensive AdSense-Compliant Legal & Info Modals */}
       {legalModal && (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/60 backdrop-blur-sm sm:items-center sm:p-4"
+          className="fixed inset-0 z-[10000] overflow-y-auto overscroll-contain bg-white"
           role="dialog"
           aria-modal="true"
           aria-labelledby="legal-modal-title"
-          onClick={() => onChangeLegalModal(null)}
         >
           <div
-            className="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-t-3xl border border-slate-200 bg-white p-6 text-slate-900 shadow-2xl sm:rounded-2xl sm:p-8"
-            onClick={(e) => e.stopPropagation()}
+            className="mx-auto min-h-full w-full max-w-3xl px-5 pb-12 text-slate-900 sm:px-8"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
+            <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-slate-200 bg-white py-4">
               <h2
                 id="legal-modal-title"
                 className="font-display text-2xl font-bold text-slate-900"
@@ -313,7 +325,7 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
 
             {legalModal === 'about' && (
-              <div className="mt-4 space-y-4 text-sm leading-relaxed text-slate-700">
+              <div className="mt-4 space-y-4 text-base leading-relaxed text-slate-700">
                 <p>
                   <strong>PlanetAI Hub</strong> (
                   <a
@@ -334,7 +346,7 @@ export const Footer: React.FC<FooterProps> = ({
             )}
 
             {legalModal === 'contact' && (
-              <div className="mt-4 space-y-4 text-sm leading-relaxed text-slate-700">
+              <div className="mt-4 space-y-4 text-base leading-relaxed text-slate-700">
                 <p>
                   We welcome inquiries from job seekers, hiring managers, and editorial partners. Whether you have questions about our remote listings, employer video spotlights, or technical feedback, our team is ready to assist you.
                 </p>
@@ -359,7 +371,7 @@ export const Footer: React.FC<FooterProps> = ({
             )}
 
             {legalModal === 'privacy' && (
-              <div className="mt-4 space-y-4 text-sm leading-relaxed text-slate-700">
+              <div className="mt-4 space-y-4 text-base leading-relaxed text-slate-700">
                 <p>
                   At PlanetAI Hub, accessible at{' '}
                   <a
@@ -392,6 +404,9 @@ export const Footer: React.FC<FooterProps> = ({
                   </a>{' '}
                   page.
                 </p>
+                <p>
+                  <strong>Referral Links:</strong> Some apply and platform links are referral links. PlanetAI Hub may earn a reward if you sign up through them.
+                </p>
                 <p className="text-xs text-slate-600">
                   If you have additional questions or require more information about our Privacy Policy, do not hesitate to contact us at{' '}
                   <a
@@ -406,7 +421,7 @@ export const Footer: React.FC<FooterProps> = ({
             )}
 
             {legalModal === 'terms' && (
-              <div className="mt-4 space-y-4 text-sm leading-relaxed text-slate-700">
+              <div className="mt-4 space-y-4 text-base leading-relaxed text-slate-700">
                 <p>
                   By accessing and using PlanetAI Hub (
                   <a

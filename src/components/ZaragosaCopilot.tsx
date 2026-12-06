@@ -2092,6 +2092,15 @@ export const ZaragosaCopilot: React.FC<ZaragosaCopilotProps> = ({
     }
   };
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen]);
+
   return (
     <>
       {/* Minimized Floating Orb */}
@@ -2121,7 +2130,7 @@ export const ZaragosaCopilot: React.FC<ZaragosaCopilotProps> = ({
       {isOpen && (
         <aside
           aria-label="Zaragosa AI Site Copilot"
-          className={`no-print pointer-events-auto visible opacity-100 fixed ${activeTab === 'jobs' ? 'bottom-24' : 'bottom-5'} right-3 left-3 z-[9999] flex max-h-[46vh] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-xl sm:left-auto sm:right-6 sm:w-[380px] sm:max-h-[440px] sm:bottom-6`}
+          className={`no-print pointer-events-auto visible opacity-100 fixed ${activeTab === 'jobs' ? 'bottom-24' : 'bottom-5'} right-3 left-3 z-[9999] flex h-[min(560px,70dvh)] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-xl sm:left-auto sm:right-6 sm:w-[400px] sm:h-[min(620px,calc(100dvh-6rem))] sm:bottom-6`}
         >
           {/* Header */}
           <div className="flex items-center justify-between gap-1.5 border-b border-slate-200 bg-slate-50 px-3.5 py-2.5">
@@ -2144,7 +2153,10 @@ export const ZaragosaCopilot: React.FC<ZaragosaCopilotProps> = ({
                 </div>
                 <p className="text-[11px] leading-tight text-slate-500">
                   {detectedTimeZone ? `${detectedTimeZone} · ` : ''}
-                  {activeTab === 'jobs' ? 'Remote Jobs' : activeTab}
+                  {activeTab
+                    .split('-')
+                    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+                    .join(' ')}
                 </p>
               </div>
             </div>
@@ -2191,7 +2203,7 @@ export const ZaragosaCopilot: React.FC<ZaragosaCopilotProps> = ({
           </div>
 
           {/* Messages Body */}
-          <div className="min-h-[88px] max-h-[150px] flex-1 space-y-3 overflow-y-auto bg-white px-3.5 pt-3.5 pb-3">
+          <div className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-white px-3.5 pt-3.5 pb-3">
             {(Array.isArray(messages) ? messages : []).map((msg) => {
               const safeReminders = Array.isArray(activeReminders)
                 ? activeReminders
@@ -2321,6 +2333,12 @@ export const ZaragosaCopilot: React.FC<ZaragosaCopilotProps> = ({
 
           {/* Quick-Action 2x2 Grid + Input Bar */}
           <div className="shrink-0 border-t border-slate-200 bg-slate-50">
+            <a
+              href="mailto:team@planetaihub.com"
+              className="block px-3.5 pt-2 text-right text-xs font-semibold text-blue-700 hover:underline"
+            >
+              Email the team
+            </a>
             <div className="grid grid-cols-2 gap-2 px-3.5 py-2.5">
               {QUICK_ACTION_CHIPS.map((chip) => (
                 <button
