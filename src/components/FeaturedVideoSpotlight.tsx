@@ -26,7 +26,7 @@ const DEFAULT_COMPANY: SpotlightVideoConfig = {
   tagline: 'Remote AI Training, RLHF & Software Engineering',
   summary:
     'micro1 connects global software engineers, data scientists, and domain experts directly with frontier AI labs for asynchronous model evaluation, code benchmarks, and full-time remote engineering teams.',
-  payRange: '$50 – $85 / hr',
+  payRange: 'See company site for pay',
   videoUrl: '',
 };
 

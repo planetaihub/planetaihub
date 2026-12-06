@@ -1074,10 +1074,8 @@ function buildDeterministicCatalog(): JobListing[] {
 
       const [minHourlyUsd, maxHourlyUsd] =
         spec.payBands[i % spec.payBands.length];
-      const payRange =
-        spec.tier === 'specialist' && maxHourlyUsd >= 85
-          ? `$${minHourlyUsd} - $${maxHourlyUsd}+ / hr`
-          : `$${minHourlyUsd} - $${maxHourlyUsd} / hr`;
+      // Real pay is set by each company and often differs, so no figure is shown.
+      const payRange = 'See company site for pay';
 
       const location = TIER1_PLATFORMS.has(platformKey)
         ? (serial + i) % 2 === 0

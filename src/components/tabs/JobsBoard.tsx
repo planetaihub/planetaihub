@@ -125,7 +125,6 @@ const QUICK_FILTERS: Array<{ key: QuickFilterKey; label: string }> = [
   { key: 'no-experience', label: 'No Experience Required' },
   { key: 'tier1-us-ca-uk', label: '🇺🇸🇨🇦🇬🇧 US / CA / UK' },
   { key: 'ph-apac', label: 'PH / APAC Friendly' },
-  { key: 'pay-shown', label: 'Example Pay' },
   { key: 'contract', label: 'Contract' },
   { key: 'full-time', label: 'Full-Time' },
 ];
@@ -716,7 +715,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
               {allJobs.length} Example Roles
             </span>
             <span aria-hidden="true">·</span>
-            <span>Illustrative USD Pay</span>
+            <span>Check Pay on Company Site</span>
           </div>
 
           <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
@@ -729,14 +728,14 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
               </h2>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
                 From{' '}
-                <strong className="font-semibold text-slate-800">$6/hr starter micro-tasks</strong>{' '}
+                <strong className="font-semibold text-slate-800">starter micro-tasks</strong>{' '}
                 and voice data roles up to{' '}
-                <strong className="font-semibold text-slate-800">$85+/hr AI engineering contracts</strong>{' '}
+                <strong className="font-semibold text-slate-800">AI engineering contracts</strong>{' '}
                 across{' '}
                 <strong className="font-mono text-emerald-700 tabular-nums">
                   {allJobs.length}
                 </strong>{' '}
-                example role profiles with illustrative pay.
+                example role profiles. Pay varies, so check each company.
               </p>
             </div>
           </div>
