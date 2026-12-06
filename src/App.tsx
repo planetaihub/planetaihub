@@ -7,6 +7,7 @@ import { useState, useEffect, Suspense } from 'react';
 import { CompanyMarquee } from './components/CompanyMarquee';
 import { DedicatedSuitePage } from './components/DedicatedSuitePage';
 import { FocusedPrepWorkspace } from './components/FocusedPrepWorkspace';
+import { BackToTop } from './components/BackToTop';
 import { HomeHero } from './components/HomeHero';
 import { Footer, type LegalModalType } from './components/Footer';
 import { HeroSpotlightShowcase } from './components/HeroSpotlightShowcase';
@@ -1253,6 +1254,7 @@ export default function App() {
         <span id="main-content" tabIndex={-1} />
         {renderCurrentView()}
       </div>
+      <BackToTop />
       <ReminderToastHost />
       <InstallAppModal />
       <ZaragosaCopilot

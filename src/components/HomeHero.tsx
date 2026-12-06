@@ -41,8 +41,8 @@ export const HomeHero: React.FC<HomeHeroProps> = ({ onBrowseJobs, onSelectTab })
           </div>
         </div>
 
-        <figure className="min-w-0 lg:col-span-7">
-          <ContainedVideoPlayer youtubeId={FEATURED_VIDEO.youtubeId} title={FEATURED_VIDEO.title} className="border-white/15 shadow-2xl" />
+        <figure className={`min-w-0 lg:col-span-7 ${FEATURED_VIDEO.vertical ? 'mx-auto w-full max-w-[300px] text-center' : ''}`}>
+          <ContainedVideoPlayer youtubeId={FEATURED_VIDEO.youtubeId} vertical={FEATURED_VIDEO.vertical} title={FEATURED_VIDEO.title} className="border-white/15 shadow-2xl" />
           <figcaption className="mt-3">
             <p className="text-sm font-semibold text-white">{FEATURED_VIDEO.title}</p>
             <p className="mt-1 text-sm text-slate-400">{FEATURED_VIDEO.summary}</p>

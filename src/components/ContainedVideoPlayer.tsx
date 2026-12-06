@@ -8,6 +8,7 @@ interface ContainedVideoPlayerProps {
   customVideoUrl?: string | null;
   resetKey?: string | number;
   className?: string;
+  vertical?: boolean;
 }
 
 export const ContainedVideoPlayer: React.FC<ContainedVideoPlayerProps> = ({
@@ -16,7 +17,9 @@ export const ContainedVideoPlayer: React.FC<ContainedVideoPlayerProps> = ({
   customVideoUrl,
   resetKey,
   className = '',
+  vertical = false,
 }) => {
+  const frame = vertical ? 'aspect-[9/16]' : 'aspect-video';
   const [isPlaying, setIsPlaying] = useState(false);
 
   const customSource = useMemo(
@@ -32,7 +35,7 @@ export const ContainedVideoPlayer: React.FC<ContainedVideoPlayerProps> = ({
   if (customSource?.kind === 'html5') {
     return (
       <div
-        className={`relative aspect-video w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-900 shadow-sm ${className}`}
+        className={`relative ${frame} w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-900 shadow-sm ${className}`}
       >
         <video
           key={customSource.src}
@@ -48,7 +51,7 @@ export const ContainedVideoPlayer: React.FC<ContainedVideoPlayerProps> = ({
   if (customSource?.kind === 'vimeo') {
     return (
       <div
-        className={`relative aspect-video w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-900 shadow-sm ${className}`}
+        className={`relative ${frame} w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-900 shadow-sm ${className}`}
       >
         <iframe
           key={customSource.embedUrl}
@@ -67,7 +70,7 @@ export const ContainedVideoPlayer: React.FC<ContainedVideoPlayerProps> = ({
 
   return (
     <div
-      className={`relative aspect-video w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-900 shadow-sm ${className}`}
+      className={`relative ${frame} w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-900 shadow-sm ${className}`}
     >
       {isPlaying ? (
         <iframe
