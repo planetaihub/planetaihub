@@ -47,6 +47,24 @@ const DEV_TOOLS: DevToolItem[] = [
     domain: 'google.com',
   },
   {
+    id: 'claude',
+    name: 'Claude by Anthropic',
+    category: 'AI App Builders',
+    description:
+      'Chat with Claude to draft, debug and build small apps, with a free plan available.',
+    url: 'https://claude.ai',
+    domain: 'anthropic.com',
+  },
+  {
+    id: 'chatgpt',
+    name: 'ChatGPT by OpenAI',
+    category: 'Coding & Validation',
+    description:
+      'Chat assistant for writing, explaining and debugging code, with a free plan available.',
+    url: 'https://chatgpt.com',
+    domain: 'openai.com',
+  },
+  {
     id: 'github-copilot',
     name: 'GitHub Copilot Free Tier',
     category: 'Coding & Validation',
