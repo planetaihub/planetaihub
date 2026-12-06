@@ -98,7 +98,7 @@ export const ContainedVideoPlayer: React.FC<ContainedVideoPlayerProps> = ({
             className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/35 to-slate-950/25 transition-opacity group-hover:via-slate-950/25"
           />
 
-          <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-slate-950/75 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-xs shadow-sm">
+          <span className={`${vertical ? 'hidden' : 'inline-flex'} absolute top-3 left-3 items-center gap-1.5 rounded-full border border-white/25 bg-slate-950/75 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-xs shadow-sm`}>
             <span
               aria-hidden="true"
               className="h-2 w-2 rounded-full bg-emerald-400"

@@ -1058,6 +1058,10 @@ export default function App() {
       {/* 1. HOMEPAGE HERO: EDUCATIONAL VIDEO */}
       <HomeHero
         onBrowseJobs={() => scrollToElement('jobs-directory-list', 80)}
+        onSearchJobs={(query) => {
+          setJobViewMode('all');
+          setJobsSearchTrigger({ query, nonce: Date.now() });
+        }}
         onSelectTab={(tab) => handleSelectTab(tab)}
       />
 
