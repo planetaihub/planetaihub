@@ -816,7 +816,7 @@ export function executeSiteCommand(
         matched: true,
         shouldAutoMinimize: false,
         reply:
-          'For passive earning, GlooTrain and Loggy3 offer passive-earning options. Rates change and vary by person, so check each company's site, then enter your own rate in the Live Earning timer.',
+          'For passive earning, GlooTrain and Loggy3 offer passive-earning options. Rates change and vary by person, so check each company site, then enter your own rate in the Live Earning timer.',
         suggestion: {
           label: '⏱️ Open Live Earning & Timer →',
           openShiftTimer: true,
