@@ -8,7 +8,6 @@ import { CompanyMarquee } from './components/CompanyMarquee';
 import { DedicatedSuitePage } from './components/DedicatedSuitePage';
 import { FocusedPrepWorkspace } from './components/FocusedPrepWorkspace';
 import { BackToTop } from './components/BackToTop';
-import { FollowUs } from './components/FollowUs';
 import { HowItWorks } from './components/HowItWorks';
 import { HomeHero } from './components/HomeHero';
 import { Footer, type LegalModalType } from './components/Footer';
@@ -1068,8 +1067,6 @@ export default function App() {
       />
 
       <HowItWorks />
-
-      <FollowUs links={SOCIAL_LINKS} />
 
       {/* Light-Slate Partner / Platform Marquee Strip */}
       <section

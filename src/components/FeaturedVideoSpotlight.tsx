@@ -103,7 +103,7 @@ export const FeaturedVideoSpotlight: React.FC<FeaturedVideoSpotlightProps> = ({
               <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[11px] text-slate-500">
                 <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
                   <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
-                  <span>100% Transparent Pay Standard</span>
+                  <span>Check pay on the company site</span>
                 </span>
                 <span>Direct Application Link</span>
               </div>

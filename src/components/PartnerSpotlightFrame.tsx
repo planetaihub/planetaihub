@@ -265,7 +265,7 @@ export const PartnerSpotlightFrame: React.FC<PartnerSpotlightFrameProps> = ({
 
           <div className="flex items-center justify-center gap-1.5 text-center text-[11px] font-semibold text-emerald-700">
             <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
-            <span>100% Transparent Pay Standard</span>
+            <span>Check pay on the company site</span>
           </div>
         </div>
       </div>
