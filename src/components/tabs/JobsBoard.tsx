@@ -105,12 +105,12 @@ const REGIONS: Array<'All' | RemoteRegion> = [
 ];
 
 const PAY_THRESHOLDS = [
-  { label: 'Any Hourly Pay', minHourly: 0 },
-  { label: '$6+ / hr (All)', minHourly: 6 },
-  { label: '$12+ / hr (Voice & Ops)', minHourly: 12 },
-  { label: '$18+ / hr (RLHF)', minHourly: 18 },
-  { label: '$35+ / hr (Domain)', minHourly: 35 },
-  { label: '$50+ / hr (Specialist)', minHourly: 50 },
+  { label: 'Any level', minHourly: 0 },
+  { label: 'Entry and up', minHourly: 6 },
+  { label: 'Voice & Ops and up', minHourly: 12 },
+  { label: 'RLHF and up', minHourly: 18 },
+  { label: 'Domain and up', minHourly: 35 },
+  { label: 'Specialist', minHourly: 50 },
 ];
 
 type QuickFilterKey =
@@ -131,11 +131,11 @@ const QUICK_FILTERS: Array<{ key: QuickFilterKey; label: string }> = [
 
 const PAY_TIER_PILLS: Array<{ key: PayTierFilterKey; label: string }> = [
   { key: 'all', label: 'All Roles' },
-  { key: 'starter', label: 'Starter ($6–$14/hr)' },
+  { key: 'starter', label: 'Starter' },
   { key: 'voice-bilingual', label: 'Voice & Bilingual' },
   { key: 'generalist-rlhf', label: 'Generalist RLHF' },
   { key: 'va-ai-ops', label: 'VA & AI Ops' },
-  { key: 'specialist', label: 'Specialist ($50+/hr)' },
+  { key: 'specialist', label: 'Specialist' },
 ];
 
 const JOBS_PER_PAGE = 15;
@@ -848,7 +848,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
                         className="inline-flex min-h-[34px] items-center justify-center gap-1 rounded-full border border-blue-200 bg-blue-50/70 px-3 py-1.5 text-xs font-semibold text-[#2563EB] transition-colors hover:bg-[#2563EB] hover:text-white whitespace-nowrap"
                       >
                         <Play className="h-3 w-3 fill-current shrink-0" aria-hidden="true" />
-                        <span>Play Video</span>
+                        <span>View Details</span>
                       </button>
                     </div>
                   </article>
@@ -1039,7 +1039,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
                         className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-full bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-[#1D4ED8] whitespace-nowrap"
                       >
                         <Play className="h-3 w-3 fill-current shrink-0" aria-hidden="true" />
-                        <span>Play Video</span>
+                        <span>View Details</span>
                       </button>
                       <button
                         type="button"
@@ -1534,7 +1534,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
                                 className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-full bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-[#1D4ED8] whitespace-nowrap"
                               >
                                 <Play className="h-3 w-3 fill-current shrink-0" aria-hidden="true" />
-                                <span>Play Video</span>
+                                <span>View Details</span>
                               </button>
                               <button
                                 type="button"

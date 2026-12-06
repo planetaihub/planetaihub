@@ -5,14 +5,11 @@ import {
   Clock,
   ExternalLink,
   MapPin,
-  PlayCircle,
   Share2,
   X,
 } from 'lucide-react';
-import { resolvePrepVideoForJob } from '../data/jobs';
 import type { JobListing } from '../types';
 import { BrandAvatar } from './BrandAvatar';
-import { ContainedVideoPlayer } from './ContainedVideoPlayer';
 import { resolveApplyUrl } from '../utils/referralLinks';
 import { shareContent } from '../utils/shareHelper';
 
@@ -44,7 +41,6 @@ export const JobDetailModal: React.FC<JobDetailModalProps> = ({
 
   if (!job) return null;
 
-  const prepVideo = job.prepVideo || resolvePrepVideoForJob(job);
 
   return (
     <div
@@ -111,31 +107,6 @@ export const JobDetailModal: React.FC<JobDetailModalProps> = ({
         </div>
 
         <div className="mt-6 space-y-6 text-sm leading-relaxed text-slate-700">
-          {/* Category-Matched Candidate Prep Video Walkthrough */}
-          <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider text-[#1D4ED8]">
-                <PlayCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>
-                  Candidate Prep Video · {job.category || prepVideo.categoryLabel}
-                </span>
-              </span>
-              <span className="text-[11px] font-medium text-slate-500">
-                {prepVideo.instructor} · {prepVideo.duration}
-              </span>
-            </div>
-
-            <ContainedVideoPlayer
-              youtubeId={prepVideo.youtubeId}
-              title={prepVideo.title}
-              resetKey={job.id}
-            />
-
-            <p className="text-xs font-semibold text-slate-800">
-              {prepVideo.title}
-            </p>
-          </div>
-
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
               Role Overview
