@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ArrowRight, PlayCircle } from 'lucide-react';
 import { FEATURED_VIDEO } from '../data/featuredVideo';
 import type { TabId } from '../types';
@@ -26,49 +26,16 @@ const COPY = {
     jobs: 'Browse remote jobs',
     lessons: 'More lessons',
   },
-  fil: {
-    eyebrow: 'Matuto · Maghanda · Mag-apply',
-    heading: 'Simulan dito ang iyong remote AI career',
-    intro: 'Maghanap ng remote na trabaho sa AI at tech, alamin kung paano ang screening, at ihanda ang iyong application gamit ang mga libreng tool.',
-    placeholder: 'Trabaho, kompanya o skill',
-    search: 'Hanapin',
-    jobs: 'Tingnan ang mga trabaho',
-    lessons: 'Iba pang aralin',
-  },
-};
-
-type Language = keyof typeof COPY;
-
-const readLanguage = (): Language => {
-  try {
-    return localStorage.getItem('planetai:language') === 'fil' ? 'fil' : 'en';
-  } catch {
-    return 'en';
-  }
 };
 
 export const HomeHero: React.FC<HomeHeroProps> = ({ onBrowseJobs, onSearchJobs, onSelectTab }) => {
-  const [language, setLanguage] = useState<Language>(readLanguage);
-  const copy = COPY[language];
-  const chooseLanguage = (next: Language) => {
-    setLanguage(next);
-    try {
-      localStorage.setItem('planetai:language', next);
-    } catch {}
-  };
+  const copy = COPY.en;
 
   return (
   <section aria-labelledby="home-hero-heading" className="no-print bg-gradient-to-br from-slate-950 via-blue-950 to-slate-950 text-white">
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16">
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-5" lang={language}>
-          <div role="group" aria-label="Language" className="mb-5 inline-flex rounded-full border border-white/20 p-1">
-            {(['en', 'fil'] as const).map((code) => (
-              <button key={code} type="button" aria-pressed={language === code} onClick={() => chooseLanguage(code)} className={`min-h-[36px] rounded-full px-4 text-xs font-semibold ${language === code ? 'bg-white text-slate-900' : 'text-slate-200 hover:bg-white/10'}`}>
-                {code === 'en' ? 'English' : 'Filipino'}
-              </button>
-            ))}
-          </div>
+        <div className="lg:col-span-5">
           <p className="text-xs font-semibold uppercase tracking-widest text-blue-300">
             {copy.eyebrow}
           </p>
