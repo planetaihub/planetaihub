@@ -240,19 +240,19 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
   const syncLiveAtsFeeds = async (signal?: AbortSignal) => {
     setAtsSyncStatus('syncing');
     try {
-      const [remotiveRes, jobicyRes] = await Promise.allSettled([
-        fetch(
-          'https://remotive.com/api/remote-jobs?category=software-dev&limit=6',
-          { signal }
-        ),
-        fetch(
-          'https://jobicy.com/api/v2/remote-jobs?count=6&industry=tech',
-          { signal }
-        ),
-      ]);
+      const [remotiveAi, remotiveDev, jobicyAi, jobicyTech] =
+        await Promise.allSettled([
+          fetch('https://remotive.com/api/remote-jobs?search=AI&limit=40', { signal }),
+          fetch('https://remotive.com/api/remote-jobs?category=software-dev&limit=30', { signal }),
+          fetch('https://jobicy.com/api/v2/remote-jobs?count=40&tag=ai', { signal }),
+          fetch('https://jobicy.com/api/v2/remote-jobs?count=30&industry=tech', { signal }),
+        ]);
+      const remotiveResults = [remotiveAi, remotiveDev];
+      const jobicyResults = [jobicyAi, jobicyTech];
 
       const synced: JobListing[] = [];
 
+      for (const remotiveRes of remotiveResults) {
       if (remotiveRes.status === 'fulfilled' && remotiveRes.value.ok) {
         const data = (await remotiveRes.value.json()) as {
           jobs?: Array<{
@@ -266,8 +266,8 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
             url: string;
           }>;
         };
-        for (const item of (Array.isArray(data.jobs) ? data.jobs : []).slice(0, 6)) {
-          const pay = item.salary?.trim() || 'USD Salary (ATS)';
+        for (const item of (Array.isArray(data.jobs) ? data.jobs : []).slice(0, 40)) {
+          const pay = item.salary?.trim() || 'See employer listing for pay';
           synced.push({
             id: `remotive-${item.id}`,
             title: item.title,
@@ -296,7 +296,9 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
           });
         }
       }
+      }
 
+      for (const jobicyRes of jobicyResults) {
       if (jobicyRes.status === 'fulfilled' && jobicyRes.value.ok) {
         const data = (await jobicyRes.value.json()) as {
           jobs?: Array<{
@@ -312,13 +314,13 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
             url: string;
           }>;
         };
-        for (const item of (Array.isArray(data.jobs) ? data.jobs : []).slice(0, 6)) {
+        for (const item of (Array.isArray(data.jobs) ? data.jobs : []).slice(0, 40)) {
           const minNum = Number(item.annualSalaryMin || 0);
           const maxNum = Number(item.annualSalaryMax || 0);
           const hasPay = minNum > 0 || maxNum > 0;
           const payRange = hasPay
             ? `$${Math.round((minNum || maxNum) / 1000)}k - $${Math.round((maxNum || minNum) / 1000)}k / yr`
-            : 'Competitive Remote Pay';
+            : 'See employer listing for pay';
           synced.push({
             id: `jobicy-${item.id}`,
             title: item.jobTitle,
@@ -344,9 +346,17 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
           });
         }
       }
+      }
 
-      if (synced.length > 0) {
-        setLiveAtsJobs(synced);
+      const seen = new Set<string>();
+      const unique = synced.filter((job) => {
+        if (seen.has(job.id)) return false;
+        seen.add(job.id);
+        return true;
+      });
+
+      if (unique.length > 0) {
+        setLiveAtsJobs(unique);
         setAtsSyncStatus('synced');
       } else {
         setAtsSyncStatus('offline');
@@ -355,6 +365,14 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
       setAtsSyncStatus('offline');
     }
   };
+
+  // Load real openings from public job feeds as soon as the page opens
+  useEffect(() => {
+    const controller = new AbortController();
+    void syncLiveAtsFeeds(controller.signal);
+    return () => controller.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Reset pagination back to page 1 whenever filter criteria change
   useEffect(() => {
@@ -377,8 +395,8 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
   const allJobs = useMemo(
     () => [
       ...safePostedJobs.filter((j) => Boolean(j && typeof j === 'object')),
-      ...(Array.isArray(REMOTE_JOBS) ? REMOTE_JOBS : []),
       ...(Array.isArray(liveAtsJobs) ? liveAtsJobs : []),
+      ...(Array.isArray(REMOTE_JOBS) ? REMOTE_JOBS : []),
     ],
     [safePostedJobs, liveAtsJobs]
   );
@@ -985,6 +1003,11 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
                       <span className="inline-flex items-center rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-mono text-xs font-bold text-emerald-700 tabular-nums">
                         {job.payRange}
                       </span>
+                      {job.source?.startsWith('Live') && (
+                        <span className="rounded-md border border-emerald-300 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-800">
+                          Live opening
+                        </span>
+                      )}
                       <span className="rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#1D4ED8]">
                         Featured
                       </span>
@@ -1444,6 +1467,11 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
                               <span className="inline-flex items-center rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-mono text-xs font-bold text-emerald-700 tabular-nums">
                                 {job.payRange}
                               </span>
+                      {job.source?.startsWith('Live') && (
+                        <span className="rounded-md border border-emerald-300 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-800">
+                          Live opening
+                        </span>
+                      )}
                               {job.experienceLevel && (
                                 <span
                                   className={`rounded-md border px-2 py-0.5 text-[11px] font-semibold ${
