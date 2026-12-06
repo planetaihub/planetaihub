@@ -18,7 +18,7 @@ export const ShareAppButton: React.FC<ActionButtonProps> = ({
       typeof window !== 'undefined' ? window.location.origin : 'https://planetaihub.com';
     void shareContent({
       title: 'PlanetAI Hub — Remote AI Jobs & Career Suite',
-      text: 'Remote AI & tech jobs with transparent USD pay, career tools, and offline utilities on PlanetAI Hub.',
+      text: 'Remote AI and tech career guide, free career tools and offline utilities on PlanetAI Hub.',
       url: origin,
     });
   };

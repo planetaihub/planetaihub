@@ -15,7 +15,7 @@ const POINTS = [
   },
   {
     title: 'Some links are referral links',
-    text: 'PlanetAI Hub may earn a reward if you sign up. It never changes the price for you. Never pay anyone to get a job.',
+    text: 'PlanetAI Hub may earn a reward if you sign up. PlanetAI Hub never charges you. Never pay anyone to get a job.',
   },
 ];
 
