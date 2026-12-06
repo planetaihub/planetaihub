@@ -8,7 +8,6 @@ import {
 } from 'lucide-react';
 import { MICRO1_COMPANY_REFERRAL_URL } from '../utils/referralLinks';
 import { BrandAvatar } from './BrandAvatar';
-import { ContainedVideoPlayer } from './ContainedVideoPlayer';
 
 interface VettingTrack {
   code: string;
@@ -181,7 +180,7 @@ export const PartnerSpotlightFrame: React.FC<PartnerSpotlightFrameProps> = ({
               </span>
             </div>
             <p className="truncate text-[11px] font-medium text-slate-600">
-              PlanetAI Hub × {company} Partner Spotlight
+              Referral link · PlanetAI Hub may earn a reward
             </p>
           </div>
         </div>
@@ -194,19 +193,13 @@ export const PartnerSpotlightFrame: React.FC<PartnerSpotlightFrameProps> = ({
 
       {/* Contained Click-to-Play Partner Walkthrough Video */}
       <div className="space-y-2">
-        <ContainedVideoPlayer
-          youtubeId={resolvedYoutubeId}
-          title={`${company} — ${resolvedVideoTitle}`}
-          resetKey={resetKey || `${company}-${resolvedYoutubeId}`}
-        />
-
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-slate-50/75 px-3.5 py-2 text-xs">
           <div className="min-w-0 flex-1">
             <p className="truncate font-semibold text-slate-800">
-              {resolvedVideoTitle}
+              {roleTitle}
             </p>
             <p className="truncate text-[11px] text-slate-500">
-              {roleTitle} · Plays directly inside PlanetAI Hub
+              Example role profile · check the company site for current openings
             </p>
           </div>
           <button

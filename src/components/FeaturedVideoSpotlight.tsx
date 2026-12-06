@@ -150,7 +150,7 @@ export const FeaturedVideoSpotlight: React.FC<FeaturedVideoSpotlightProps> = ({
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-800">
                   <ShieldCheck className="h-4 w-4 text-emerald-700" aria-hidden="true" />
-                  <span>Listed USD Pay</span>
+                  <span>Pay</span>
                 </span>
                 <span className="font-mono text-base font-bold text-emerald-700 tabular-nums">
                   {activeCompany.payRange}

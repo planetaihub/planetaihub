@@ -70,7 +70,7 @@ export const HeroSpotlightShowcase: React.FC<HeroSpotlightShowcaseProps> = ({
   const displayRequirements = isCustomActive && customSpotlight
     ? [
         customSpotlight.summary || `${displayCompany} remote role opening`,
-        `Listed USD compensation (${displayPayBand})`,
+        'Pay is set by the company; check their site',
         'Direct employer ATS link with async remote screening',
       ]
     : selectedPreset.requirements;
@@ -234,7 +234,7 @@ export const HeroSpotlightShowcase: React.FC<HeroSpotlightShowcaseProps> = ({
             <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-600">
               <div className="flex items-center gap-2 min-w-0">
                 <span className="font-semibold text-[#1D4ED8] shrink-0">
-                  {isCustomActive ? 'Featured Commercial' : 'Official Partner'}
+                  {isCustomActive ? 'Featured Commercial' : 'Featured'}
                 </span>
                 <span aria-hidden="true" className="text-slate-300">
                   ·
@@ -248,7 +248,7 @@ export const HeroSpotlightShowcase: React.FC<HeroSpotlightShowcaseProps> = ({
               {isCustomActive ? (
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 shrink-0">
                   <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
-                  <span>100% Transparent Pay Standard</span>
+                  <span>Check pay with the company</span>
                 </span>
               ) : (
                 <span className="text-[11px] font-medium text-slate-500 shrink-0">
@@ -285,7 +285,7 @@ export const HeroSpotlightShowcase: React.FC<HeroSpotlightShowcaseProps> = ({
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
                     <ShieldCheck className="h-4 w-4 text-emerald-700" aria-hidden="true" />
-                    <span>Listed USD Pay</span>
+                    <span>Pay</span>
                   </span>
                   <span className="font-mono text-base font-bold text-emerald-700 tabular-nums">
                     {displayPayBand}

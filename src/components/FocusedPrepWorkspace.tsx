@@ -128,7 +128,7 @@ export const FocusedPrepWorkspace: React.FC<FocusedPrepWorkspaceProps> = ({
             <div className="w-full max-w-full overflow-hidden rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3.5 text-left sm:px-5 lg:w-auto lg:shrink-0 lg:text-right">
               <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-800">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
-                <span>Listed USD Pay</span>
+                <span>Pay</span>
               </p>
               <p className="mt-1 font-mono text-lg sm:text-2xl font-bold text-emerald-700 tabular-nums break-words leading-tight">
                 {profile.payBand}

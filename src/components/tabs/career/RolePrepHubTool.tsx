@@ -294,7 +294,7 @@ export const RolePrepHubTool: React.FC<RolePrepHubToolProps> = ({
           <div className="shrink-0 rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-left lg:text-right">
             <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-800">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Listed USD Pay</span>
+              <span>Pay</span>
             </p>
             <p className="mt-0.5 font-mono text-lg font-bold text-emerald-700 tabular-nums whitespace-nowrap">
               {displayPayBand}
