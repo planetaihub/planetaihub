@@ -9,6 +9,7 @@ export type TabId =
   | 'live-earning'
   | 'video-academy'
   | 'va-academy'
+  | 'ai-education'
   | 'security-vault'
   | 'editorial-briefings'
   | 'workspace-studio';

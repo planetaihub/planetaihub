@@ -1,0 +1,215 @@
+import React, { useState } from 'react';
+import { BookOpen, CheckCircle2, ChevronDown, Clock, ExternalLink, GraduationCap, History, XCircle } from 'lucide-react';
+import {
+  AI_GLOSSARY,
+  AI_LESSONS,
+  AI_MODELS,
+  AI_QUIZ,
+  AI_TIMELINE,
+} from '../../data/aiEducation';
+import { AdBanner } from '../AdBanner';
+
+interface AIEducationTabProps {
+  onOpenAssistants?: () => void;
+  onOpenJobs?: () => void;
+}
+
+const LEVEL_STYLE: Record<string, string> = {
+  'Start here': 'border-emerald-200 bg-emerald-50 text-emerald-800',
+  'Go deeper': 'border-blue-200 bg-blue-50 text-blue-800',
+  'Stay safe': 'border-amber-200 bg-amber-50 text-amber-800',
+};
+
+export const AIEducationTab: React.FC<AIEducationTabProps> = ({ onOpenAssistants, onOpenJobs }) => {
+  const [openId, setOpenId] = useState<string | null>(AI_LESSONS[0].id);
+  const [picked, setPicked] = useState<Record<number, number>>({});
+  const answered = Object.keys(picked).length;
+  const score = AI_QUIZ.reduce((n, q, i) => (picked[i] === q.answer ? n + 1 : n), 0);
+
+  return (
+    <section aria-labelledby="ai-edu-heading" className="w-full max-w-full space-y-12 overflow-x-hidden pb-12">
+      <div className="rounded-3xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-blue-50/80 p-6 shadow-sm sm:p-10">
+        <div className="max-w-3xl space-y-3">
+          <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
+            <GraduationCap className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>AI Education</span>
+          </div>
+          <h1 id="ai-edu-heading" className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            Understand AI, no tech background needed
+          </h1>
+          <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
+            Short, plain-language lessons on what AI is, how it started, which assistants exist, and how to use them
+            well and safely. Free to read, no sign-up.
+          </p>
+          <div className="flex flex-wrap gap-2 pt-1 text-xs font-semibold">
+            <a href="#ai-lessons" className="rounded-full bg-[#1D4ED8] px-4 py-2 text-white hover:bg-[#1E40AF]">Start learning</a>
+            <a href="#ai-timeline" className="rounded-full border border-slate-200 bg-white px-4 py-2 text-slate-700 hover:bg-slate-50">How AI started</a>
+            <a href="#ai-models" className="rounded-full border border-slate-200 bg-white px-4 py-2 text-slate-700 hover:bg-slate-50">Meet the assistants</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="ai-lessons" className="scroll-mt-24 space-y-4">
+        <h2 className="font-display text-2xl font-bold text-slate-900">Lessons</h2>
+        <div className="space-y-3">
+          {AI_LESSONS.map((l, i) => {
+            const open = openId === l.id;
+            return (
+              <article key={l.id} className="rounded-2xl border border-slate-200 bg-white shadow-xs">
+                <button
+                  type="button"
+                  onClick={() => setOpenId(open ? null : l.id)}
+                  aria-expanded={open}
+                  className="flex w-full items-start justify-between gap-4 p-5 text-left"
+                >
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+                      <span className="text-slate-400">Lesson {i + 1}</span>
+                      <span className={`rounded-full border px-2.5 py-0.5 ${LEVEL_STYLE[l.level]}`}>{l.level}</span>
+                      <span className="inline-flex items-center gap-1 text-slate-500">
+                        <Clock className="h-3 w-3" aria-hidden="true" />
+                        {l.minutes} min read
+                      </span>
+                    </div>
+                    <h3 className="font-display text-lg font-bold text-slate-900">{l.title}</h3>
+                    <p className="text-sm text-slate-600">{l.summary}</p>
+                  </div>
+                  <ChevronDown className={`mt-1 h-5 w-5 shrink-0 text-slate-400 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+                </button>
+                {open && (
+                  <div className="space-y-4 border-t border-slate-100 px-5 pb-5 pt-4">
+                    {l.paragraphs.map((p) => (
+                      <p key={p.slice(0, 24)} className="text-sm leading-relaxed text-slate-700">{p}</p>
+                    ))}
+                    <div className="rounded-xl border border-blue-100 bg-blue-50/60 p-4">
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">Key takeaways</p>
+                      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700">
+                        {l.takeaways.map((t) => <li key={t}>{t}</li>)}
+                      </ul>
+                    </div>
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </div>
+
+      <AdBanner />
+
+      <div id="ai-timeline" className="scroll-mt-24 space-y-4">
+        <div className="flex items-center gap-2">
+          <History className="h-5 w-5 text-[#1D4ED8]" aria-hidden="true" />
+          <h2 className="font-display text-2xl font-bold text-slate-900">How AI started: a short timeline</h2>
+        </div>
+        <ol className="relative space-y-4 border-l-2 border-blue-100 pl-5">
+          {AI_TIMELINE.map((e) => (
+            <li key={e.year} className="relative">
+              <span className="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-[#1D4ED8]" aria-hidden="true" />
+              <p className="text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">{e.year}</p>
+              <h3 className="font-display text-base font-bold text-slate-900">{e.title}</h3>
+              <p className="text-sm leading-relaxed text-slate-600">{e.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div id="ai-models" className="scroll-mt-24 space-y-4">
+        <h2 className="font-display text-2xl font-bold text-slate-900">Meet the main AI assistants</h2>
+        <p className="max-w-3xl text-sm text-slate-600">
+          These are well-known options. Features and free plans change often, so check each official site. Trying two
+          or three on the same question is the best way to find what suits you.
+        </p>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {AI_MODELS.map((m) => (
+            <article key={m.name} className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-display text-lg font-bold text-slate-900">{m.name}</h3>
+                  {m.open && <span className="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600">Open weights</span>}
+                </div>
+                <p className="text-xs font-semibold text-slate-500">by {m.maker}</p>
+                <p className="text-sm leading-relaxed text-slate-600">{m.text}</p>
+              </div>
+              <a href={m.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D4ED8] hover:underline">
+                Visit official site <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </article>
+          ))}
+        </div>
+        {onOpenAssistants && (
+          <button type="button" onClick={onOpenAssistants} className="text-sm font-semibold text-[#1D4ED8] hover:underline">
+            See the full AI assistants directory →
+          </button>
+        )}
+      </div>
+
+      <div className="space-y-4">
+        <div className="flex items-center gap-2">
+          <BookOpen className="h-5 w-5 text-[#1D4ED8]" aria-hidden="true" />
+          <h2 className="font-display text-2xl font-bold text-slate-900">AI words made simple</h2>
+        </div>
+        <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {AI_GLOSSARY.map((g) => (
+            <div key={g.term} className="rounded-xl border border-slate-200 bg-white p-4">
+              <dt className="text-sm font-bold text-slate-900">{g.term}</dt>
+              <dd className="mt-1 text-sm text-slate-600">{g.meaning}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div className="space-y-4">
+        <h2 className="font-display text-2xl font-bold text-slate-900">Quick check: 5 questions</h2>
+        <div className="space-y-4">
+          {AI_QUIZ.map((q, i) => {
+            const chosen = picked[i];
+            const done = chosen !== undefined;
+            return (
+              <fieldset key={q.q} className="rounded-2xl border border-slate-200 bg-white p-5">
+                <legend className="px-1 text-sm font-bold text-slate-900">{i + 1}. {q.q}</legend>
+                <div className="mt-3 space-y-2">
+                  {q.options.map((o, oi) => {
+                    const isRight = oi === q.answer;
+                    const isChosen = chosen === oi;
+                    return (
+                      <button
+                        key={o}
+                        type="button"
+                        disabled={done}
+                        onClick={() => setPicked((p) => ({ ...p, [i]: oi }))}
+                        className={`flex w-full items-center justify-between gap-2 rounded-xl border px-4 py-2.5 text-left text-sm transition-colors ${
+                          done && isRight ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
+                          : done && isChosen ? 'border-red-300 bg-red-50 text-red-900'
+                          : 'border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50/40'
+                        }`}
+                      >
+                        <span>{o}</span>
+                        {done && isRight && <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />}
+                        {done && isChosen && !isRight && <XCircle className="h-4 w-4 shrink-0" aria-hidden="true" />}
+                      </button>
+                    );
+                  })}
+                </div>
+                {done && <p className="mt-3 text-sm text-slate-600">{q.why}</p>}
+              </fieldset>
+            );
+          })}
+        </div>
+        {answered === AI_QUIZ.length && (
+          <p className="rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm font-semibold text-[#1D4ED8]" role="status">
+            You scored {score} out of {AI_QUIZ.length}.{' '}
+            <button type="button" onClick={() => setPicked({})} className="underline">Try again</button>
+          </p>
+        )}
+      </div>
+
+      {onOpenJobs && (
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-600">
+          Want to put what you learned to use? Browse{' '}
+          <button type="button" onClick={onOpenJobs} className="font-semibold text-[#1D4ED8] hover:underline">AI-related job profiles and live openings</button>.
+        </div>
+      )}
+    </section>
+  );
+};

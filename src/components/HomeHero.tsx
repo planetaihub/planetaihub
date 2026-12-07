@@ -11,7 +11,7 @@ interface HomeHeroProps {
 }
 
 const STEPS: Array<{ title: string; text: string; cta: string; tab: TabId }> = [
-  { title: '1. Learn', text: 'Watch lessons on AI screening and interviews.', cta: 'Video Academy', tab: 'video-academy' },
+  { title: '1. Learn', text: 'Understand AI in plain words, from how it started to which assistants to try.', cta: 'AI Education', tab: 'ai-education' },
   { title: '2. Prepare', text: 'Build your resume and practise your answers.', cta: 'Career Studio', tab: 'career-studio' },
   { title: '3. Grow', text: 'Follow structured virtual assistant study tracks.', cta: 'VA Academy', tab: 'va-academy' },
 ];

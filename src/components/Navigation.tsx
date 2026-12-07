@@ -16,6 +16,7 @@ import {
   X,
   BookOpen,
   Layers,
+  GraduationCap,
 } from 'lucide-react';
 import type { TabId } from '../types';
 import { PWAInstallButton, ShareAppButton } from './PWAInstallBanner';
@@ -85,6 +86,13 @@ export const TABS: NavTabItem[] = [
     desktopLabel: 'Live Earning',
     shortLabel: 'Earning',
     icon: Coins,
+  },
+  {
+    id: 'ai-education',
+    label: 'AI Education',
+    desktopLabel: 'AI Education',
+    shortLabel: 'Learn AI',
+    icon: GraduationCap,
   },
   {
     id: 'video-academy',

@@ -81,6 +81,9 @@ const LiveEarningTab = lazyWithReload(() =>
 const ProductivityTab = lazyWithReload(() =>
   import('./components/tabs/ProductivityTab').then((m) => ({ default: m.ProductivityTab }))
 );
+const AIEducationTab = lazyWithReload(() =>
+  import('./components/tabs/AIEducationTab').then((m) => ({ default: m.AIEducationTab }))
+);
 const VideoAcademyTab = lazyWithReload(() =>
   import('./components/tabs/VideoAcademyTab').then((m) => ({ default: m.VideoAcademyTab }))
 );
@@ -99,7 +102,7 @@ const EditorialBriefings = lazyWithReload(() =>
 
 const TOOL_GROUPS: Array<{ title: string; tabs: TabId[] }> = [
   { title: 'Jobs & career', tabs: ['jobs', 'career-studio', 'live-earning'] },
-  { title: 'Learn', tabs: ['video-academy', 'va-academy', 'editorial-briefings'] },
+  { title: 'Learn', tabs: ['ai-education', 'video-academy', 'va-academy', 'editorial-briefings'] },
   { title: 'Work tools', tabs: ['ai-assistants', 'dev-tools', 'workspace-studio', 'productivity'] },
   { title: 'Money & wellbeing', tabs: ['finance-docs', 'security-vault', 'health-weather'] },
 ];
@@ -159,6 +162,10 @@ const normalizeRouteToTab = (routeCandidate: string): RouteResolution => {
 
   if (clean.startsWith('ai-assistants') || clean === 'ai') {
     return { tab: 'ai-assistants' };
+  }
+
+  if (clean.startsWith('ai-education') || clean === 'learn-ai') {
+    return { tab: 'ai-education' };
   }
 
   if (clean.startsWith('video-academy') || clean === 'academy') {
@@ -929,6 +936,16 @@ export default function App() {
         return (
           <LiveEarningTab
             onNavigateRoutineTab={(tab) => handleSelectTab(tab)}
+          />
+        );
+      case 'ai-education':
+        return (
+          <AIEducationTab
+            onOpenAssistants={() => handleSelectTab('ai-assistants')}
+            onOpenJobs={() => {
+              setJobViewMode('all');
+              handleSelectTab('jobs');
+            }}
           />
         );
       case 'video-academy':

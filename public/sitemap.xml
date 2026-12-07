@@ -94,6 +94,14 @@
     <priority>0.80</priority>
   </url>
 
+  <!-- AI Education -->
+  <url>
+    <loc>https://planetaihub.com/ai-education</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
   <!-- Video Academy & Interview Masterclasses -->
   <url>
     <loc>https://planetaihub.com/video-academy</loc>

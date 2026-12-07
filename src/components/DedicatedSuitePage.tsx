@@ -19,6 +19,14 @@ interface SuiteEditorialCopy {
 }
 
 const SUITE_EDITORIAL_GUIDES: Record<Exclude<TabId, 'jobs'>, SuiteEditorialCopy> = {
+  'ai-education': {
+    heading: 'AI Education for Beginners: Understand AI in Plain Language',
+    tagline: 'How AI Started, How Chatbots Work, Which Assistants Exist & How to Stay Safe',
+    paragraph1:
+      'Artificial intelligence learns patterns from large numbers of examples. Modern chatbots are built on language models that predict useful text, which is why they can draft, summarise and explain but can also be confidently wrong. Knowing this helps you get more from them and check what matters.',
+    paragraph2:
+      'These lessons are written for people without a technical background. Read them in any order, explore the timeline from Alan Turing to today\'s assistants, compare the main AI tools, and test yourself with the quick quiz. Always verify important facts and never share passwords or private documents with a chatbot.',
+  },
   'va-academy': {
     heading: 'Virtual Assistant Academy & Remote Operations Guide',
     tagline: 'Structured Training, Masterclass Modules & Client Retention Playbooks',

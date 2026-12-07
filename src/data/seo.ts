@@ -46,6 +46,11 @@ export const SUITE_SEO_DATA: Record<TabId, { title: string; description: string 
     description:
       'Curated video masterclasses on passing AI screening rounds, STAR behavioral interviews, and RLHF grading benchmarks.',
   },
+  'ai-education': {
+    title: 'AI Education for Beginners — How AI Works & Which Assistants to Use | PlanetAI Hub',
+    description:
+      'Plain-language AI lessons: what AI is, how it started, how chatbots work, the main AI assistants, good prompts and staying safe. No tech background needed.',
+  },
   'va-academy': {
     title: 'Virtual Assistant Academy & Remote Ops Certification | PlanetAI Hub',
     description:
