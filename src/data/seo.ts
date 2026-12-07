@@ -2,9 +2,9 @@ import type { TabId } from '../types';
 
 export const SUITE_SEO_DATA: Record<TabId, { title: string; description: string }> = {
   jobs: {
-    title: 'PlanetAI Hub — Remote AI Jobs & USD Tech Careers',
+    title: 'PlanetAI Hub — Remote AI Jobs, Free AI Tools & AI Education',
     description:
-      'Explore example remote AI, RLHF, voice AI and software engineering roles, with links to company sites to check current openings.',
+      'Learn AI in plain language, explore remote AI and tech role profiles with live openings, and find free tools. Check each company\'s own site for current pay.',
   },
   'career-studio': {
     title: 'Remote Career Studio — Resume Builder & Interview Prep | PlanetAI Hub',
