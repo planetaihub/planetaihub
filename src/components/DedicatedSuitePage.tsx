@@ -9,6 +9,8 @@ import {
 } from 'lucide-react';
 import type { TabId } from '../types';
 import { TABS } from './Navigation';
+import { ToolGuideSection } from './ToolGuideSection';
+import { isToolGuideTab } from '../data/toolGuides';
 import { Footer, type LegalModalType, type SocialLinksConfig } from './Footer';
 
 interface SuiteEditorialCopy {
@@ -293,6 +295,8 @@ export const DedicatedSuitePage: React.FC<DedicatedSuitePageProps> = ({
             <p>{guide.paragraph2}</p>
           </div>
         </article>
+
+        {isToolGuideTab(activeTab) && <ToolGuideSection tab={activeTab} />}
       </main>
 
       <Footer
