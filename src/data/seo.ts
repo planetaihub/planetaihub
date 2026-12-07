@@ -1,5 +1,24 @@
 import type { TabId } from '../types';
 
+export const LEGAL_SEO_DATA: Record<'about' | 'contact' | 'privacy' | 'terms', { title: string; description: string }> = {
+  about: {
+    title: 'About PlanetAI Hub — Free AI Career Guide & Education',
+    description: 'PlanetAI Hub is an independent guide to remote AI careers, free AI tools and plain-language AI education. Learn who we are and how the site works.',
+  },
+  contact: {
+    title: 'Contact PlanetAI Hub',
+    description: 'Get in touch with the PlanetAI Hub team with questions, corrections or partnership enquiries.',
+  },
+  privacy: {
+    title: 'Privacy Policy | PlanetAI Hub',
+    description: 'How PlanetAI Hub handles data, cookies, advertising (Google AdSense) and referral links.',
+  },
+  terms: {
+    title: 'Terms of Service | PlanetAI Hub',
+    description: 'The terms for using PlanetAI Hub, including our disclaimers about job listings, referral links and third-party sites.',
+  },
+};
+
 export const SUITE_SEO_DATA: Record<TabId, { title: string; description: string }> = {
   jobs: {
     title: 'PlanetAI Hub — Remote AI Jobs, Free AI Tools & AI Education',

@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
-import {SUITE_SEO_DATA} from './src/data/seo';
+import {LEGAL_SEO_DATA, SUITE_SEO_DATA} from './src/data/seo';
 import {applyPageMeta} from './src/utils/prerenderMeta';
 
 export default defineConfig(() => {
@@ -31,6 +31,11 @@ export default defineConfig(() => {
             for (const [tab, seo] of Object.entries(SUITE_SEO_DATA)) {
               const url = `https://planetaihub.com/${tab}`;
               fs.writeFileSync(path.join(distDir, `${tab}.html`), applyPageMeta(indexHtml, {...seo, url}));
+            }
+
+            for (const [page, seo] of Object.entries(LEGAL_SEO_DATA)) {
+              const url = `https://planetaihub.com/${page}`;
+              fs.writeFileSync(path.join(distDir, `${page}.html`), applyPageMeta(indexHtml, {...seo, url}));
             }
 
             // Guarantee all static files from public/ are copied to root of dist/

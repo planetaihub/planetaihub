@@ -33,7 +33,7 @@ import type { ProductivityToolId } from './components/tabs/ProductivityTab';
 import type { CurriculumTrackId } from './components/tabs/VaAcademyTab';
 import { ZaragosaCopilot } from './components/ZaragosaCopilot';
 import { REMOTE_JOBS, resolvePrepVideoForJob } from './data/jobs';
-import { SUITE_SEO_DATA } from './data/seo';
+import { LEGAL_SEO_DATA, SUITE_SEO_DATA } from './data/seo';
 import type {
   ApplicationStatus,
   JobListing,
@@ -199,6 +199,17 @@ const normalizeRouteToTab = (routeCandidate: string): RouteResolution => {
   return { tab: 'jobs' };
 };
 
+const LEGAL_PAGES = ['about', 'contact', 'privacy', 'terms'] as const;
+
+const resolveLegalFromLocation = (): LegalModalType => {
+  if (typeof window === 'undefined') return null;
+  const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  const fromPath = LEGAL_PAGES.find((p) => p === path);
+  if (fromPath) return fromPath;
+  const m = new URLSearchParams(window.location.search).get('modal');
+  return LEGAL_PAGES.find((p) => p === m) ?? null;
+};
+
 const resolveInitialTab = (): TabId => {
   if (typeof window !== 'undefined') {
     const params = new URLSearchParams(window.location.search);
@@ -285,18 +296,49 @@ export default function App() {
     useState<DevToolsExternalTrigger | null>(null);
   const [jobsSearchTrigger, setJobsSearchTrigger] =
     useState<JobsSearchTriggerPayload | null>(null);
-  const [legalModal, setLegalModal] = useState<LegalModalType>(() => {
-    if (typeof window !== 'undefined') {
-      const m = new URLSearchParams(window.location.search).get('modal');
-      if (m === 'about' || m === 'contact' || m === 'privacy' || m === 'terms') {
-        return m;
-      }
+  const [legalModal, setLegalModal] = useState<LegalModalType>(resolveLegalFromLocation);
+
+  // Legal pages have their own addresses (/privacy, /terms, /about, /contact)
+  const changeLegalModal = (modal: LegalModalType) => {
+    setLegalModal(modal);
+    if (typeof window === 'undefined') return;
+    const target = modal ? `/${modal}` : activeTab === 'jobs' ? '/' : `/${activeTab}`;
+    if (window.location.pathname !== target || window.location.search) {
+      window.history.pushState(null, '', target);
     }
-    return null;
-  });
+  };
+
+  // Old ?modal=privacy style links move to the clean address
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const m = new URLSearchParams(window.location.search).get('modal');
+    if (LEGAL_PAGES.some((p) => p === m)) {
+      window.history.replaceState(null, '', `/${m}`);
+    }
+  }, []);
+
+  // Title, description and canonical for the open legal page
+  useEffect(() => {
+    if (!legalModal) return;
+    const seo = LEGAL_SEO_DATA[legalModal];
+    const prevTitle = document.title;
+    const desc = document.querySelector('meta[name="description"]');
+    const prevDesc = desc?.getAttribute('content') ?? null;
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const prevCanonical = canonical?.getAttribute('href') ?? null;
+    document.title = seo.title;
+    desc?.setAttribute('content', seo.description);
+    canonical?.setAttribute('href', `https://planetaihub.com/${legalModal}`);
+    return () => {
+      document.title = prevTitle;
+      if (prevDesc !== null) desc?.setAttribute('content', prevDesc);
+      if (prevCanonical !== null) canonical?.setAttribute('href', prevCanonical);
+    };
+  }, [legalModal]);
 
   // Synchronize document title, meta descriptions, and clean canonical links per active suite
   useEffect(() => {
+    if (legalModal) return; // legal pages set their own title and canonical
     const seo = SUITE_SEO_DATA[activeTab];
     if (!seo) return;
 
@@ -336,7 +378,7 @@ export default function App() {
 
       canonicalEl.setAttribute('href', `${origin}${currentPath}`);
     }
-  }, [activeTab]);
+  }, [activeTab, legalModal]);
 
   // Listen to browser navigation (back/forward & clean path / legacy hash routing)
   useEffect(() => {
@@ -345,6 +387,9 @@ export default function App() {
       const path = window.location.pathname.replace(/^\/+/, '');
       const hash = window.location.hash.replace(/^#\/?/, '');
       const candidate = path || hash;
+      const legalNow = resolveLegalFromLocation();
+      setLegalModal(legalNow);
+      if (legalNow) return;
 
       const routeInfo = normalizeRouteToTab(candidate);
       if (routeInfo.isBriefing) {
@@ -1031,7 +1076,7 @@ export default function App() {
             onScrollToBriefings={handleScrollToBriefings}
             onOpenPostJob={() => handleOpenPostJob('featured')}
             legalModal={legalModal}
-            onChangeLegalModal={setLegalModal}
+            onChangeLegalModal={changeLegalModal}
             socialLinks={SOCIAL_LINKS}
           >
             <Suspense
@@ -1068,7 +1113,7 @@ export default function App() {
         onOpenSavedJobs={handleOpenSavedJobs}
         onScrollToWorkspace={handleScrollToWorkspace}
         onScrollToBriefings={handleScrollToBriefings}
-        onOpenAbout={() => setLegalModal('about')}
+        onOpenAbout={() => changeLegalModal('about')}
       />
 
       <OfflineIndicator />
@@ -1249,7 +1294,7 @@ export default function App() {
         onScrollToBriefings={handleScrollToBriefings}
         onOpenPostJob={() => handleOpenPostJob('featured')}
         legalModal={legalModal}
-        onChangeLegalModal={setLegalModal}
+        onChangeLegalModal={changeLegalModal}
         socialLinks={SOCIAL_LINKS}
       />
 

@@ -187,40 +187,52 @@ export const Footer: React.FC<FooterProps> = ({
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-slate-600">
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onChangeLegalModal('about')}
+                  <a
+                    href="/about"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onChangeLegalModal('about');
+                    }}
                     className="text-left font-medium text-slate-600 transition-colors hover:text-[#1D4ED8] whitespace-nowrap"
                   >
                     About Us
-                  </button>
+                  </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onChangeLegalModal('contact')}
+                  <a
+                    href="/contact"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onChangeLegalModal('contact');
+                    }}
                     className="text-left font-medium text-slate-600 transition-colors hover:text-[#1D4ED8] whitespace-nowrap"
                   >
                     Contact Us
-                  </button>
+                  </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onChangeLegalModal('privacy')}
+                  <a
+                    href="/privacy"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onChangeLegalModal('privacy');
+                    }}
                     className="text-left font-medium text-slate-600 transition-colors hover:text-[#1D4ED8] whitespace-nowrap"
                   >
                     Privacy Policy
-                  </button>
+                  </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onChangeLegalModal('terms')}
+                  <a
+                    href="/terms"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onChangeLegalModal('terms');
+                    }}
                     className="text-left font-medium text-slate-600 transition-colors hover:text-[#1D4ED8] whitespace-nowrap"
                   >
                     Terms of Service
-                  </button>
+                  </a>
                 </li>
               </ul>
             </div>
