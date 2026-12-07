@@ -133,6 +133,23 @@ export const AI_LESSONS: AiLesson[] = [
     ],
   },
   {
+    id: 'ai-for-freelancers',
+    level: 'Use it',
+    title: 'AI for freelancers: work faster without losing your voice',
+    minutes: 4,
+    summary: 'Use AI for proposals, replies and planning, and keep client data private and the final say yours.',
+    paragraphs: [
+      'Freelancers wear every hat: sales, delivery, admin and support. AI can take the first pass on the routine writing, such as a proposal outline, a polite reply to a client, a project plan, an invoice reminder or a summary of meeting notes. You still decide what is sent.',
+      'Give it real details and ask for a draft in your own tone, for example: "Write a friendly, professional reply to a client asking for a deadline extension. Keep it under 120 words and offer two new dates." Then edit it so it sounds like you and every fact, price and date is right.',
+      'Protect your clients. Do not paste confidential documents, private contact details or anything covered by an agreement into a chatbot. Check your contracts and the tool\'s privacy settings, and tell clients when AI is part of the work if they would expect to know. Never present AI-written work as something it is not, and always review it before delivery.',
+    ],
+    takeaways: [
+      'Let AI draft the routine writing; you review and approve everything.',
+      'Keep client secrets and personal data out of chats.',
+      'Check contracts and disclose AI use where it matters to the client.',
+    ],
+  },
+  {
     id: 'ai-for-small-business',
     level: 'Use it',
     title: 'AI for small business: save time on everyday tasks',
