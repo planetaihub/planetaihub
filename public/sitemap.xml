@@ -100,6 +100,10 @@
   <url><loc>https://planetaihub.com/privacy</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.30</priority></url>
   <url><loc>https://planetaihub.com/terms</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.30</priority></url>
 
+  <!-- Scam Shield & Remote Work Guide -->
+  <url><loc>https://planetaihub.com/scam-shield</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://planetaihub.com/remote-work</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+
   <!-- AI Education -->
   <url>
     <loc>https://planetaihub.com/ai-education</loc>

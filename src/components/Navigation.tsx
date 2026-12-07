@@ -17,6 +17,8 @@ import {
   BookOpen,
   Layers,
   GraduationCap,
+  ShieldAlert,
+  Laptop,
 } from 'lucide-react';
 import type { TabId } from '../types';
 import { PWAInstallButton, ShareAppButton } from './PWAInstallBanner';
@@ -86,6 +88,20 @@ export const TABS: NavTabItem[] = [
     desktopLabel: 'Live Earning',
     shortLabel: 'Earning',
     icon: Coins,
+  },
+  {
+    id: 'scam-shield',
+    label: 'Scam Shield',
+    desktopLabel: 'Scam Shield',
+    shortLabel: 'Scams',
+    icon: ShieldAlert,
+  },
+  {
+    id: 'remote-work',
+    label: 'Remote Work Guide',
+    desktopLabel: 'Remote Work Guide',
+    shortLabel: 'Remote',
+    icon: Laptop,
   },
   {
     id: 'ai-education',

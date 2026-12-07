@@ -10,6 +10,8 @@ export type TabId =
   | 'video-academy'
   | 'va-academy'
   | 'ai-education'
+  | 'scam-shield'
+  | 'remote-work'
   | 'security-vault'
   | 'editorial-briefings'
   | 'workspace-studio';

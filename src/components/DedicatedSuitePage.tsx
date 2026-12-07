@@ -19,6 +19,22 @@ interface SuiteEditorialCopy {
 }
 
 const SUITE_EDITORIAL_GUIDES: Record<Exclude<TabId, 'jobs'>, SuiteEditorialCopy> = {
+  'scam-shield': {
+    heading: 'Scam Shield: Check a Job or Online Offer for Scam Warning Signs',
+    tagline: 'Free Red-Flag Checker, Verification Steps & What To Do If You Were Scammed',
+    paragraph1:
+      'Fake job offers, task scams, cheque overpayment tricks, fake recruiters and AI voice fakes target people looking for remote or online work. Tick the warning signs that match your situation to see how risky an offer looks. Nothing you tick leaves your browser.',
+    paragraph2:
+      'Real employers do not charge you to be hired, and nobody legitimate needs gift cards, crypto or your bank login before a verified offer. Use the verification steps and the recovery checklist if something already went wrong. This is general guidance, not legal advice.',
+  },
+  'remote-work': {
+    heading: 'Remote Work Starter Guide: Time Zones, Setup, Templates & First 30 Days',
+    tagline: 'A Practical Free Guide For People Starting Remote or Online Work',
+    paragraph1:
+      'Starting remote work is easier with a plan. Use the time zone planner to find overlapping working hours with a team or client, set up a comfortable workspace and backup internet, and copy ready-made templates for daily updates, asking for help and flagging a deadline at risk.',
+    paragraph2:
+      'A simple first-30-days plan helps you settle in, and the self-check shows which skills to build. The guide makes no income promises: always confirm pay and terms on the employer\'s own site, and use Scam Shield before sharing personal details.',
+  },
   'ai-education': {
     heading: 'AI Education for Beginners: Understand AI in Plain Language',
     tagline: 'How AI Started, How Chatbots Work, Which Assistants Exist & How to Stay Safe',

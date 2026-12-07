@@ -81,6 +81,12 @@ const LiveEarningTab = lazyWithReload(() =>
 const ProductivityTab = lazyWithReload(() =>
   import('./components/tabs/ProductivityTab').then((m) => ({ default: m.ProductivityTab }))
 );
+const ScamShieldTab = lazyWithReload(() =>
+  import('./components/tabs/ScamShieldTab').then((m) => ({ default: m.ScamShieldTab }))
+);
+const RemoteWorkTab = lazyWithReload(() =>
+  import('./components/tabs/RemoteWorkTab').then((m) => ({ default: m.RemoteWorkTab }))
+);
 const AIEducationTab = lazyWithReload(() =>
   import('./components/tabs/AIEducationTab').then((m) => ({ default: m.AIEducationTab }))
 );
@@ -101,10 +107,10 @@ const EditorialBriefings = lazyWithReload(() =>
 );
 
 const TOOL_GROUPS: Array<{ title: string; tabs: TabId[] }> = [
-  { title: 'Jobs & career', tabs: ['jobs', 'career-studio', 'live-earning'] },
+  { title: 'Jobs & career', tabs: ['jobs', 'career-studio', 'live-earning', 'remote-work'] },
   { title: 'Learn', tabs: ['ai-education', 'video-academy', 'va-academy', 'editorial-briefings'] },
   { title: 'Work tools', tabs: ['ai-assistants', 'dev-tools', 'workspace-studio', 'productivity'] },
-  { title: 'Money & wellbeing', tabs: ['finance-docs', 'security-vault', 'health-weather'] },
+  { title: 'Money & wellbeing', tabs: ['finance-docs', 'security-vault', 'scam-shield', 'health-weather'] },
 ];
 
 export const SOCIAL_LINKS = {
@@ -162,6 +168,14 @@ const normalizeRouteToTab = (routeCandidate: string): RouteResolution => {
 
   if (clean.startsWith('ai-assistants') || clean === 'ai') {
     return { tab: 'ai-assistants' };
+  }
+
+  if (clean.startsWith('scam-shield') || clean === 'scams') {
+    return { tab: 'scam-shield' };
+  }
+
+  if (clean.startsWith('remote-work') || clean === 'remote') {
+    return { tab: 'remote-work' };
   }
 
   if (clean.startsWith('ai-education') || clean === 'learn-ai') {
@@ -981,6 +995,27 @@ export default function App() {
         return (
           <LiveEarningTab
             onNavigateRoutineTab={(tab) => handleSelectTab(tab)}
+          />
+        );
+      case 'scam-shield':
+        return (
+          <ScamShieldTab
+            onOpenEducation={() => handleSelectTab('ai-education')}
+            onOpenJobs={() => {
+              setJobViewMode('all');
+              handleSelectTab('jobs');
+            }}
+          />
+        );
+      case 'remote-work':
+        return (
+          <RemoteWorkTab
+            onOpenScamShield={() => handleSelectTab('scam-shield')}
+            onOpenHealth={() => handleSelectTab('health-weather')}
+            onOpenJobs={() => {
+              setJobViewMode('all');
+              handleSelectTab('jobs');
+            }}
           />
         );
       case 'ai-education':

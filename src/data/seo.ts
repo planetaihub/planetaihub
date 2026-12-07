@@ -65,6 +65,14 @@ export const SUITE_SEO_DATA: Record<TabId, { title: string; description: string 
     description:
       'Curated video masterclasses on passing AI screening rounds, STAR behavioral interviews, and RLHF grading benchmarks.',
   },
+  'scam-shield': {
+    title: 'Scam Shield — Check a Job or Online Offer for Red Flags | PlanetAI Hub',
+    description: 'Free scam checker for job offers, task scams, fake recruiters and AI voice fakes. Tick the warning signs, learn how to verify an employer, and what to do if it already happened.',
+  },
+  'remote-work': {
+    title: 'Remote Work Starter Guide — Time Zone Planner & Templates | PlanetAI Hub',
+    description: 'A practical guide to starting remote work: time zone planner, workspace setup, copy-ready message templates and a first-30-days plan.',
+  },
   'ai-education': {
     title: 'AI Education for Beginners — How AI Works & Which Assistants to Use | PlanetAI Hub',
     description:
