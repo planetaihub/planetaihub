@@ -1,6 +1,6 @@
 export interface AiLesson {
   id: string;
-  level: 'Start here' | 'Go deeper' | 'Stay safe';
+  level: 'Start here' | 'Go deeper' | 'Stay safe' | 'Use it';
   title: string;
   minutes: number;
   summary: string;
@@ -115,6 +115,123 @@ export const AI_LESSONS: AiLesson[] = [
       'Be suspicious of anything that asks you to pay to get work.',
     ],
   },
+  {
+    id: 'ai-for-students',
+    level: 'Use it',
+    title: 'AI for students: a study helper, not an answer machine',
+    minutes: 4,
+    summary: 'Use it to understand, practise and organise. Do the thinking yourself.',
+    paragraphs: [
+      'AI can explain a hard idea in simpler words, give you extra examples, quiz you before a test, or help you plan a study schedule. Ask it, "Explain this like I am 12, then give me three practice questions", and you learn more than from a ready-made answer.',
+      'Copying its answer straight into homework is risky. It may be wrong, it teaches you nothing, and many schools have rules about AI use. Check your school\'s policy, and use AI to help you understand rather than to do the work for you.',
+      'When you use a fact, a date or a quote from AI, confirm it in your textbook or a trusted source. AI sometimes invents sources that look real.',
+    ],
+    takeaways: [
+      'Ask it to explain, quiz and give examples.',
+      'Follow your school\'s rules on AI use.',
+      'Confirm facts and sources before you rely on them.',
+    ],
+  },
+  {
+    id: 'ai-for-small-business',
+    level: 'Use it',
+    title: 'AI for small business: save time on everyday tasks',
+    minutes: 4,
+    summary: 'Drafts, replies, product descriptions and ideas, with you reviewing everything before it goes out.',
+    paragraphs: [
+      'Small business owners often use AI for the routine writing: customer replies, product descriptions, social posts, simple policies, and meeting summaries. It is also handy for brainstorming names, offers and answers to common customer questions.',
+      'Give it your real details (what you sell, who your customers are, your tone) and ask for a draft. Then edit it so it sounds like you and the facts are right. Prices, delivery times, legal wording and promises should always be checked by you.',
+      'Do not paste customers\' private details into a chatbot. Use general examples instead, and check the privacy settings of the tool you choose.',
+    ],
+    takeaways: [
+      'Great for first drafts and ideas; you approve the final version.',
+      'Check prices, dates and legal wording yourself.',
+      'Keep customers\' personal details out of chats.',
+    ],
+  },
+  {
+    id: 'ai-for-parents',
+    level: 'Stay safe',
+    title: 'AI for parents: talking to kids about AI',
+    minutes: 4,
+    summary: 'Explain what AI is, set simple rules, and stay involved.',
+    paragraphs: [
+      'Children meet AI in homework help, games, video apps and chat tools. A simple explanation helps: AI is a very good pattern tool that can be wrong, and it is not a friend or a doctor.',
+      'Useful family rules: use AI together at first, never share full names, addresses, school details or photos, ask an adult before using a new AI app, and check answers against a book or a trusted website. Many AI services have minimum age requirements, so read the terms of each one.',
+      'Talk about fake images and voices too. Agree that if anyone, even someone who sounds familiar, asks for money or secrets online, your child tells you first.',
+    ],
+    takeaways: [
+      'Explain that AI can be wrong and is not a person.',
+      'Set rules about personal details and photos.',
+      'Check each service\'s minimum age and privacy settings.',
+    ],
+  },
+  {
+    id: 'ai-and-your-job',
+    level: 'Use it',
+    title: 'AI and your job: skills that stay useful',
+    minutes: 4,
+    summary: 'Many jobs will change. Judgement, communication and knowing how to work with AI help.',
+    paragraphs: [
+      'AI is changing how many jobs are done, mostly by taking on repetitive parts of the work. Nobody can say exactly how every job will change, so be cautious about anyone who promises it will make you rich or replace everyone.',
+      'Skills that tend to stay valuable: clear communication, checking quality, understanding customers, and good judgement. Learning to work with AI tools is becoming one more everyday skill, like using a spreadsheet.',
+      'There are also work opportunities connected to AI, such as reviewing or rating AI answers. Pay and availability vary a lot, so always check the company\'s own site and terms, and never pay a fee to be hired.',
+    ],
+    takeaways: [
+      'Practise using AI as a helper in your own field.',
+      'Build skills AI cannot replace: judgement and communication.',
+      'Treat income promises with suspicion and check official sources.',
+    ],
+  },
+  {
+    id: 'free-or-paid',
+    level: 'Go deeper',
+    title: 'Free or paid AI: how to choose',
+    minutes: 3,
+    summary: 'Start free, test on your real tasks, and pay only if you hit limits.',
+    paragraphs: [
+      'Most popular assistants offer a free plan. These are usually enough to learn and for everyday questions. Paid plans typically offer higher usage limits, access to more capable models, and extra features, but plans and prices change often, so check the official site.',
+      'A simple way to choose: try two or three assistants on the same real task, such as summarising an article or drafting an email, and see which answer you prefer. Switch to paid only if you keep running into limits you care about.',
+      'Whichever you use, read how the service handles your data, and avoid putting anything private into it.',
+    ],
+    takeaways: [
+      'Start with free plans and compare on your own tasks.',
+      'Pay only for limits or features you actually need.',
+      'Check privacy and data settings before you start.',
+    ],
+  },
+  {
+    id: 'spot-fake-content',
+    level: 'Stay safe',
+    title: 'How to spot fake or AI-made content',
+    minutes: 4,
+    summary: 'Slow down, check the source, and look for a second confirmation.',
+    paragraphs: [
+      'AI can make convincing pictures, videos and voices. There is no single reliable giveaway, and the tools improve fast, so the best defence is habits rather than tricks.',
+      'Ask: who posted this, and is it from a source I recognise? Do other trustworthy outlets report it? Does it push strong emotion or urgency? Does a search for the claim or a reverse image search turn up the original? Be extra careful with shocking news, celebrity endorsements and offers that sound too good to be true.',
+      'If something matters, wait before sharing it. A short pause is the most effective check you have.',
+    ],
+    takeaways: [
+      'Check the source and look for a second confirmation.',
+      'Be careful with urgent, shocking or too-good-to-be-true content.',
+      'When unsure, do not share it.',
+    ],
+  },
+];
+
+export interface AiVideo {
+  id: string;
+  title: string;
+  seconds: number;
+  file: string;
+  poster: string;
+  summary: string;
+}
+
+export const AI_VIDEOS: AiVideo[] = [
+  { id: 'what-is-ai', title: 'What is AI? In 30 seconds', seconds: 24, file: '/videos/ai-what-is-ai.mp4', poster: '/videos/ai-what-is-ai.jpg', summary: 'AI learns patterns from many examples. It is a powerful pattern tool, not a thinking person.' },
+  { id: 'good-prompts', title: 'How to ask AI better', seconds: 28, file: '/videos/ai-good-prompts.mp4', poster: '/videos/ai-good-prompts.jpg', summary: 'Four habits for a better prompt: role, background, task and format. Then refine with follow-ups.' },
+  { id: 'stay-safe', title: 'Using AI safely', seconds: 24, file: '/videos/ai-stay-safe.mp4', poster: '/videos/ai-stay-safe.jpg', summary: 'Keep secrets out of chats, verify urgent money requests, check facts, and never pay to get hired.' },
 ];
 
 export const AI_TIMELINE: TimelineEntry[] = [

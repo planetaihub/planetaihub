@@ -1,5 +1,5 @@
-const STATIC_CACHE = 'planetai-static-v31';
-const DATA_CACHE = 'planetai-data-v31';
+const STATIC_CACHE = 'planetai-static-v32';
+const DATA_CACHE = 'planetai-data-v32';
 
 const APP_SHELL_ASSETS = [
   '/',
@@ -75,6 +75,8 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+  // Let the browser stream videos itself (range requests do not suit the cache)
+  if (url.pathname.startsWith('/videos/')) return;
   if (!url.protocol.startsWith('http') || shouldBypassCache(url)) {
     return;
   }

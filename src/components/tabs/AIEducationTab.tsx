@@ -5,6 +5,7 @@ import {
   AI_LESSONS,
   AI_MODELS,
   AI_QUIZ,
+  AI_VIDEOS,
   AI_TIMELINE,
 } from '../../data/aiEducation';
 import { AdBanner } from '../AdBanner';
@@ -18,11 +19,14 @@ const LEVEL_STYLE: Record<string, string> = {
   'Start here': 'border-emerald-200 bg-emerald-50 text-emerald-800',
   'Go deeper': 'border-blue-200 bg-blue-50 text-blue-800',
   'Stay safe': 'border-amber-200 bg-amber-50 text-amber-800',
+  'Use it': 'border-violet-200 bg-violet-50 text-violet-800',
 };
 
 export const AIEducationTab: React.FC<AIEducationTabProps> = ({ onOpenAssistants, onOpenJobs }) => {
   const [openId, setOpenId] = useState<string | null>(AI_LESSONS[0].id);
   const [picked, setPicked] = useState<Record<number, number>>({});
+  const [filter, setFilter] = useState<string>('All');
+  const visibleLessons = filter === 'All' ? AI_LESSONS : AI_LESSONS.filter((l) => l.level === filter);
   const answered = Object.keys(picked).length;
   const score = AI_QUIZ.reduce((n, q, i) => (picked[i] === q.answer ? n + 1 : n), 0);
 
@@ -49,10 +53,51 @@ export const AIEducationTab: React.FC<AIEducationTabProps> = ({ onOpenAssistants
         </div>
       </div>
 
+      <div id="ai-videos" className="scroll-mt-24 space-y-4">
+        <h2 className="font-display text-2xl font-bold text-slate-900">Watch: AI in under 30 seconds</h2>
+        <p className="max-w-3xl text-sm text-slate-600">Short captioned videos. They play without sound.</p>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {AI_VIDEOS.map((v) => (
+            <article key={v.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+              <video
+                controls
+                playsInline
+                preload="none"
+                poster={v.poster}
+                className="aspect-[9/16] w-full bg-slate-900 object-contain"
+                aria-label={v.title}
+              >
+                <source src={v.file} type="video/mp4" />
+              </video>
+              <div className="space-y-1 p-4">
+                <h3 className="font-display text-base font-bold text-slate-900">{v.title}</h3>
+                <p className="text-xs text-slate-500">{v.seconds} seconds</p>
+                <p className="text-sm text-slate-600">{v.summary}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
       <div id="ai-lessons" className="scroll-mt-24 space-y-4">
         <h2 className="font-display text-2xl font-bold text-slate-900">Lessons</h2>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter lessons">
+          {['All', 'Start here', 'Go deeper', 'Use it', 'Stay safe'].map((f) => (
+            <button
+              key={f}
+              type="button"
+              onClick={() => setFilter(f)}
+              aria-pressed={filter === f}
+              className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                filter === f ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              {f}
+            </button>
+          ))}
+        </div>
         <div className="space-y-3">
-          {AI_LESSONS.map((l, i) => {
+          {visibleLessons.map((l) => {
             const open = openId === l.id;
             return (
               <article key={l.id} className="rounded-2xl border border-slate-200 bg-white shadow-xs">
@@ -64,7 +109,7 @@ export const AIEducationTab: React.FC<AIEducationTabProps> = ({ onOpenAssistants
                 >
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-                      <span className="text-slate-400">Lesson {i + 1}</span>
+                      <span className="text-slate-400">Lesson {AI_LESSONS.indexOf(l) + 1}</span>
                       <span className={`rounded-full border px-2.5 py-0.5 ${LEVEL_STYLE[l.level]}`}>{l.level}</span>
                       <span className="inline-flex items-center gap-1 text-slate-500">
                         <Clock className="h-3 w-3" aria-hidden="true" />
