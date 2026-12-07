@@ -246,6 +246,20 @@ export const AI_CHANNELS = {
   tiktok: 'https://www.tiktok.com/@planetai_hub',
 };
 
+export const lessonPath = (id: string) => `/ai-education/${id}`;
+
+export const lessonSeo = (l: AiLesson) => ({
+  title: `${l.title} | AI Education | PlanetAI Hub`,
+  description: l.summary.length > 150 ? `${l.summary.slice(0, 147)}...` : l.summary,
+});
+
+export const findLesson = (id: string | undefined | null) => AI_LESSONS.find((l) => l.id === id);
+
+export const lessonIdFromPath = (pathname: string): string | null => {
+  const m = pathname.replace(/\/+$/, '').toLowerCase().match(/^\/ai-education\/([a-z0-9-]+)$/);
+  return m && findLesson(m[1]) ? m[1] : null;
+};
+
 export const AI_TIMELINE: TimelineEntry[] = [
   { year: '1950', title: 'Can machines think?', text: 'Alan Turing publishes "Computing Machinery and Intelligence" and proposes a test of whether a machine can hold a conversation that is hard to tell from a human\'s.' },
   { year: '1956', title: 'The name is born', text: 'At a summer workshop at Dartmouth College, researchers including John McCarthy launch the field and the term "artificial intelligence".' },

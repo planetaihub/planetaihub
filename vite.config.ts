@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 import {LEGAL_SEO_DATA, SUITE_SEO_DATA} from './src/data/seo';
+import {AI_LESSONS, lessonSeo} from './src/data/aiEducation';
 import {applyPageMeta} from './src/utils/prerenderMeta';
 
 export default defineConfig(() => {
@@ -31,6 +32,16 @@ export default defineConfig(() => {
             for (const [tab, seo] of Object.entries(SUITE_SEO_DATA)) {
               const url = `https://planetaihub.com/${tab}`;
               fs.writeFileSync(path.join(distDir, `${tab}.html`), applyPageMeta(indexHtml, {...seo, url}));
+            }
+
+            // One HTML file per AI Education lesson
+            fs.mkdirSync(path.join(distDir, 'ai-education'), {recursive: true});
+            for (const lesson of AI_LESSONS) {
+              const url = `https://planetaihub.com/ai-education/${lesson.id}`;
+              fs.writeFileSync(
+                path.join(distDir, 'ai-education', `${lesson.id}.html`),
+                applyPageMeta(indexHtml, {...lessonSeo(lesson), url})
+              );
             }
 
             for (const [page, seo] of Object.entries(LEGAL_SEO_DATA)) {

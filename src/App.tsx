@@ -34,6 +34,7 @@ import type { CurriculumTrackId } from './components/tabs/VaAcademyTab';
 import { ZaragosaCopilot } from './components/ZaragosaCopilot';
 import { REMOTE_JOBS, resolvePrepVideoForJob } from './data/jobs';
 import { LEGAL_SEO_DATA, SUITE_SEO_DATA } from './data/seo';
+import { findLesson, lessonIdFromPath, lessonSeo } from './data/aiEducation';
 import type {
   ApplicationStatus,
   JobListing,
@@ -353,7 +354,11 @@ export default function App() {
   // Synchronize document title, meta descriptions, and clean canonical links per active suite
   useEffect(() => {
     if (legalModal) return; // legal pages set their own title and canonical
-    const seo = SUITE_SEO_DATA[activeTab];
+    const lessonSeoNow =
+      activeTab === 'ai-education' && typeof window !== 'undefined'
+        ? findLesson(lessonIdFromPath(window.location.pathname))
+        : undefined;
+    const seo = lessonSeoNow ? lessonSeo(lessonSeoNow) : SUITE_SEO_DATA[activeTab];
     if (!seo) return;
 
     document.title = seo.title;

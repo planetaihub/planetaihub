@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { BookOpen, CheckCircle2, ChevronDown, Clock, ExternalLink, GraduationCap, History, XCircle } from 'lucide-react';
 import {
   AI_GLOSSARY,
@@ -8,8 +8,14 @@ import {
   AI_CHANNELS,
   AI_VIDEOS,
   AI_TIMELINE,
+  findLesson,
+  lessonIdFromPath,
+  lessonPath,
+  lessonSeo,
 } from '../../data/aiEducation';
 import { AdBanner } from '../AdBanner';
+import { setPageMeta } from '../../utils/runtimeMeta';
+import { SUITE_SEO_DATA } from '../../data/seo';
 
 interface AIEducationTabProps {
   onOpenAssistants?: () => void;
@@ -24,7 +30,35 @@ const LEVEL_STYLE: Record<string, string> = {
 };
 
 export const AIEducationTab: React.FC<AIEducationTabProps> = ({ onOpenAssistants, onOpenJobs }) => {
-  const [openId, setOpenId] = useState<string | null>(AI_LESSONS[0].id);
+  const [openId, setOpenId] = useState<string | null>(() =>
+    typeof window !== 'undefined' ? lessonIdFromPath(window.location.pathname) ?? AI_LESSONS[0].id : AI_LESSONS[0].id
+  );
+
+  // Each lesson has its own address, title and description
+  const selectLesson = (id: string | null) => {
+    setOpenId(id);
+    const lesson = findLesson(id);
+    const path = lesson ? lessonPath(lesson.id) : '/ai-education';
+    if (window.location.pathname !== path) window.history.pushState(null, '', path);
+    if (lesson) setPageMeta({ ...lessonSeo(lesson), path });
+    else setPageMeta({ ...SUITE_SEO_DATA['ai-education'], path });
+  };
+
+  useEffect(() => {
+    // Direct visit to a lesson address: scroll to it and set its page details
+    const id = lessonIdFromPath(window.location.pathname);
+    const lesson = findLesson(id);
+    if (lesson) {
+      setPageMeta({ ...lessonSeo(lesson), path: lessonPath(lesson.id) });
+      window.setTimeout(() => document.getElementById(`lesson-${lesson.id}`)?.scrollIntoView({ block: 'start' }), 300);
+    }
+    const onPop = () => {
+      const popId = lessonIdFromPath(window.location.pathname);
+      if (window.location.pathname.startsWith('/ai-education')) setOpenId(popId ?? null);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
   const [picked, setPicked] = useState<Record<number, number>>({});
   const [showAllVideos, setShowAllVideos] = useState(false);
   const shownVideos = showAllVideos ? AI_VIDEOS : AI_VIDEOS.slice(0, 4);
@@ -113,10 +147,10 @@ export const AIEducationTab: React.FC<AIEducationTabProps> = ({ onOpenAssistants
           {visibleLessons.map((l) => {
             const open = openId === l.id;
             return (
-              <article key={l.id} className="rounded-2xl border border-slate-200 bg-white shadow-xs">
+              <article key={l.id} id={`lesson-${l.id}`} className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white shadow-xs">
                 <button
                   type="button"
-                  onClick={() => setOpenId(open ? null : l.id)}
+                  onClick={() => selectLesson(open ? null : l.id)}
                   aria-expanded={open}
                   className="flex w-full items-start justify-between gap-4 p-5 text-left"
                 >
@@ -139,6 +173,12 @@ export const AIEducationTab: React.FC<AIEducationTabProps> = ({ onOpenAssistants
                     {l.paragraphs.map((p) => (
                       <p key={p.slice(0, 24)} className="text-sm leading-relaxed text-slate-700">{p}</p>
                     ))}
+                    <p className="text-xs text-slate-500">
+                      Link to this lesson:{' '}
+                      <a href={lessonPath(l.id)} onClick={(e) => e.preventDefault()} className="font-semibold text-[#1D4ED8] hover:underline">
+                        planetaihub.com{lessonPath(l.id)}
+                      </a>
+                    </p>
                     <div className="rounded-xl border border-blue-100 bg-blue-50/60 p-4">
                       <p className="text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">Key takeaways</p>
                       <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700">
@@ -152,6 +192,28 @@ export const AIEducationTab: React.FC<AIEducationTabProps> = ({ onOpenAssistants
           })}
         </div>
       </div>
+
+      <nav aria-labelledby="lesson-index-heading" className="space-y-3">
+        <h2 id="lesson-index-heading" className="font-display text-xl font-bold text-slate-900">All lessons</h2>
+        <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {AI_LESSONS.map((l) => (
+            <li key={l.id}>
+              <a
+                href={lessonPath(l.id)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  selectLesson(l.id);
+                  setFilter('All');
+                  window.setTimeout(() => document.getElementById(`lesson-${l.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+                }}
+                className="block rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:border-blue-300 hover:text-[#1D4ED8]"
+              >
+                {l.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <AdBanner />
 
