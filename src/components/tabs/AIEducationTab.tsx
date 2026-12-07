@@ -5,6 +5,7 @@ import {
   AI_LESSONS,
   AI_MODELS,
   AI_QUIZ,
+  AI_CHANNELS,
   AI_VIDEOS,
   AI_TIMELINE,
 } from '../../data/aiEducation';
@@ -25,6 +26,8 @@ const LEVEL_STYLE: Record<string, string> = {
 export const AIEducationTab: React.FC<AIEducationTabProps> = ({ onOpenAssistants, onOpenJobs }) => {
   const [openId, setOpenId] = useState<string | null>(AI_LESSONS[0].id);
   const [picked, setPicked] = useState<Record<number, number>>({});
+  const [showAllVideos, setShowAllVideos] = useState(false);
+  const shownVideos = showAllVideos ? AI_VIDEOS : AI_VIDEOS.slice(0, 4);
   const [filter, setFilter] = useState<string>('All');
   const visibleLessons = filter === 'All' ? AI_LESSONS : AI_LESSONS.filter((l) => l.level === filter);
   const answered = Object.keys(picked).length;
@@ -56,8 +59,8 @@ export const AIEducationTab: React.FC<AIEducationTabProps> = ({ onOpenAssistants
       <div id="ai-videos" className="scroll-mt-24 space-y-4">
         <h2 className="font-display text-2xl font-bold text-slate-900">Watch: AI in under 30 seconds</h2>
         <p className="max-w-3xl text-sm text-slate-600">Short captioned videos. They play without sound.</p>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {AI_VIDEOS.map((v) => (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {shownVideos.map((v) => (
             <article key={v.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
               <video
                 controls
@@ -75,7 +78,17 @@ export const AIEducationTab: React.FC<AIEducationTabProps> = ({ onOpenAssistants
                 <p className="text-sm text-slate-600">{v.summary}</p>
               </div>
             </article>
-          ))}
+ ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-3 text-sm">
+          {AI_VIDEOS.length > 4 && (
+            <button type="button" onClick={() => setShowAllVideos((v) => !v)} className="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+              {showAllVideos ? 'Show fewer videos' : `Show all ${AI_VIDEOS.length} videos`}
+            </button>
+          )}
+          <span className="text-slate-500">Follow for new ones:</span>
+          <a href={AI_CHANNELS.youtube} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#1D4ED8] hover:underline">YouTube</a>
+          <a href={AI_CHANNELS.tiktok} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#1D4ED8] hover:underline">TikTok</a>
         </div>
       </div>
 

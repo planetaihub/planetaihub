@@ -232,7 +232,19 @@ export const AI_VIDEOS: AiVideo[] = [
   { id: 'what-is-ai', title: 'What is AI? In 30 seconds', seconds: 24, file: '/videos/ai-what-is-ai.mp4', poster: '/videos/ai-what-is-ai.jpg', summary: 'AI learns patterns from many examples. It is a powerful pattern tool, not a thinking person.' },
   { id: 'good-prompts', title: 'How to ask AI better', seconds: 28, file: '/videos/ai-good-prompts.mp4', poster: '/videos/ai-good-prompts.jpg', summary: 'Four habits for a better prompt: role, background, task and format. Then refine with follow-ups.' },
   { id: 'stay-safe', title: 'Using AI safely', seconds: 24, file: '/videos/ai-stay-safe.mp4', poster: '/videos/ai-stay-safe.jpg', summary: 'Keep secrets out of chats, verify urgent money requests, check facts, and never pay to get hired.' },
+  { id: 'meet-assistants', title: 'Who makes the big AI assistants?', seconds: 20, file: '/videos/ai-meet-assistants.mp4', poster: '/videos/ai-meet-assistants.jpg', summary: 'Six well-known assistants and who makes them: ChatGPT, Claude, Gemini, Copilot, Perplexity and Llama.' },
+  { id: 'ai-timeline', title: 'How AI started in 5 dates', seconds: 28, file: '/videos/ai-ai-timeline.mp4', poster: '/videos/ai-ai-timeline.jpg', summary: 'From Alan Turing in 1950 to the launch of ChatGPT in 2022.' },
+  { id: 'why-ai-wrong', title: 'Why AI gets things wrong', seconds: 24, file: '/videos/ai-why-ai-wrong.mp4', poster: '/videos/ai-why-ai-wrong.jpg', summary: 'AI predicts likely text, so confident answers can still be wrong. Check what matters.' },
+  { id: 'ai-for-students', title: 'AI for students: 3 smart ways', seconds: 24, file: '/videos/ai-ai-for-students.mp4', poster: '/videos/ai-ai-for-students.jpg', summary: 'Use AI to explain, quiz and plan, not to copy answers.' },
+  { id: 'spot-fake', title: 'Spot fake AI content', seconds: 24, file: '/videos/ai-spot-fake.mp4', poster: '/videos/ai-spot-fake.jpg', summary: 'Four habits: check the source, find a second report, try a reverse image search, and pause before sharing.' },
+  { id: 'free-or-paid', title: 'Free or paid AI?', seconds: 24, file: '/videos/ai-free-or-paid.mp4', poster: '/videos/ai-free-or-paid.jpg', summary: 'Start free, compare on the same task, and pay only for limits you actually hit.' },
+  { id: 'ai-and-jobs', title: 'AI and your job', seconds: 24, file: '/videos/ai-ai-and-jobs.mp4', poster: '/videos/ai-ai-and-jobs.jpg', summary: 'Three skills that stay valuable: communication, checking quality and judgement.' },
 ];
+
+export const AI_CHANNELS = {
+  youtube: 'https://youtube.com/@planetaihub',
+  tiktok: 'https://www.tiktok.com/@planetai_hub',
+};
 
 export const AI_TIMELINE: TimelineEntry[] = [
   { year: '1950', title: 'Can machines think?', text: 'Alan Turing publishes "Computing Machinery and Intelligence" and proposes a test of whether a machine can hold a conversation that is hard to tell from a human\'s.' },
