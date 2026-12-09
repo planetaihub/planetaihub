@@ -358,6 +358,16 @@ export const AI_VIDEOS: AiVideo[] = [
   { id: 'spot-fake', title: 'Spot fake AI content', seconds: 24, file: '/videos/ai-spot-fake.mp4', poster: '/videos/ai-spot-fake.jpg', summary: 'Four habits: check the source, find a second report, try a reverse image search, and pause before sharing.' },
   { id: 'free-or-paid', title: 'Free or paid AI?', seconds: 24, file: '/videos/ai-free-or-paid.mp4', poster: '/videos/ai-free-or-paid.jpg', summary: 'Start free, compare on the same task, and pay only for limits you actually hit.' },
   { id: 'ai-and-jobs', title: 'AI and your job', seconds: 24, file: '/videos/ai-ai-and-jobs.mp4', poster: '/videos/ai-ai-and-jobs.jpg', summary: 'Three skills that stay valuable: communication, checking quality and judgement.' },
+  { id: 'choose-assistant', title: 'ChatGPT, Claude or Gemini? How to choose', seconds: 24, file: '/videos/ai-choose-assistant.mp4', poster: '/videos/ai-choose-assistant.jpg', summary: 'Test two or three assistants on the same task and compare accuracy, tone and limits.' },
+  { id: 'never-tell-chatbot', title: '5 things never to tell a chatbot', seconds: 20, file: '/videos/ai-never-tell-chatbot.mp4', poster: '/videos/ai-never-tell-chatbot.jpg', summary: 'Keep passwords, card details, ID numbers, private details and other people\'s data out of chats.' },
+  { id: 'what-is-agent', title: 'What is an AI agent?', seconds: 24, file: '/videos/ai-what-is-agent.mp4', poster: '/videos/ai-what-is-agent.jpg', summary: 'An AI that plans steps and uses tools to finish a task, not just answer a question.' },
+  { id: 'what-is-token', title: 'What is a token?', seconds: 20, file: '/videos/ai-what-is-token.mp4', poster: '/videos/ai-what-is-token.jpg', summary: 'AI reads in small chunks of text and can only handle so much at once.' },
+  { id: 'ai-glossary', title: 'AI words made simple', seconds: 28, file: '/videos/ai-ai-glossary.mp4', poster: '/videos/ai-ai-glossary.jpg', summary: 'Prompt, model, LLM, hallucination and agent, each explained in one line.' },
+  { id: 'image-generators', title: 'How AI makes images', seconds: 24, file: '/videos/ai-image-generators.mp4', poster: '/videos/ai-image-generators.jpg', summary: 'AI learns from many images, then builds a brand-new picture from your description.' },
+  { id: 'why-answers-change', title: 'Why AI answers differently each time', seconds: 20, file: '/videos/ai-why-answers-change.mp4', poster: '/videos/ai-why-answers-change.jpg', summary: 'AI builds text with some variety, so check facts against a source.' },
+  { id: 'ai-memory', title: 'Does AI remember you?', seconds: 20, file: '/videos/ai-ai-memory.mp4', poster: '/videos/ai-ai-memory.jpg', summary: 'It depends on the assistant. Check memory and history settings, and never share secrets.' },
+  { id: 'ai-at-work', title: 'Is AI safe to use at work?', seconds: 20, file: '/videos/ai-ai-at-work.mp4', poster: '/videos/ai-ai-at-work.jpg', summary: 'Read your employer\'s policy, keep confidential data out and review everything.' },
+  { id: 'five-uses', title: '5 ways to use AI this week', seconds: 28, file: '/videos/ai-five-uses.mp4', poster: '/videos/ai-five-uses.jpg', summary: 'Draft, summarise, explain, plan and brainstorm, with you checking the result.' },
 ];
 
 export const AI_CHANNELS = {
