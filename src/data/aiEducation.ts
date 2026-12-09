@@ -234,6 +234,108 @@ export const AI_LESSONS: AiLesson[] = [
       'When unsure, do not share it.',
     ],
   },
+  {
+    id: "choose-an-assistant",
+    level: "Go deeper",
+    title: "ChatGPT, Claude or Gemini? How to choose an AI assistant",
+    minutes: 4,
+    summary: "There is no single best assistant. Test two or three on your own tasks and compare.",
+    paragraphs: [
+      "Popular assistants such as ChatGPT, Claude and Gemini can all draft, summarise, explain and brainstorm. They differ in writing style, how they handle long documents, what extra tools they offer (such as web search, file uploads or connections to other apps), and what their free plans allow.",
+      "Features and limits change often, so a comparison from last month can be out of date. The most reliable method is a quick test: give each assistant the same real task, such as summarising an article or drafting a reply, and compare accuracy, clarity and tone.",
+      "Also compare the practical points: the free plan limits, the privacy settings, whether it can show sources, and how it fits the apps you already use. Choose the one you find most useful and trustworthy, and check the official site before paying for anything.",
+    ],
+    takeaways: [
+      "Test two or three assistants on the same task.",
+      "Compare accuracy and tone, and verify the facts.",
+      "Check free limits and privacy settings on the official site.",
+    ],
+  },
+  {
+    id: "what-not-to-share",
+    level: "Stay safe",
+    title: "5 things you should never tell a chatbot",
+    minutes: 3,
+    summary: "Keep passwords, card details, ID numbers, private health details and other people's data out of chats.",
+    paragraphs: [
+      "A chatbot is a service run by a company, and what you type may be stored, reviewed or used according to that service's settings and policies. The simple rule is to treat the chat box like a public place by default.",
+      "Five things to keep out of it: passwords and login codes; bank, card and payment details; ID, passport and tax numbers; private medical or legal details you would not want shared; and other people's personal information or your employer's confidential files.",
+      "If you need help with something sensitive, replace real details with made-up ones, for example \"Customer A\" instead of a name. Review the privacy and data settings of the assistant you use, and use the option to turn off history or training where one exists.",
+    ],
+    takeaways: [
+      "Never share passwords, card numbers or ID numbers.",
+      "Use made-up details in place of real names and data.",
+      "Check the privacy settings of every assistant you use.",
+    ],
+  },
+  {
+    id: "ai-agents",
+    level: "Go deeper",
+    title: "What is an AI agent?",
+    minutes: 3,
+    summary: "An AI that can take several steps and use tools to finish a task, not just answer a question.",
+    paragraphs: [
+      "A normal chatbot answers a message and waits. An AI agent is set up to pursue a goal: it can plan steps, use tools such as search, files or other apps, check its progress and keep going until the task is done or it needs your input.",
+      "For example, you might ask an agent to research three options, compare them in a table and draft an email. Along the way it may search the web, read pages and write the document, instead of you doing each step.",
+      "Agents can still make mistakes, and because they can take actions, mistakes can matter more. Give them narrow tasks, review what they produce, and be careful about the permissions you give, such as access to your email, files or payments.",
+    ],
+    takeaways: [
+      "An agent plans steps and uses tools; a chatbot mostly replies.",
+      "They can still be wrong, so review the results.",
+      "Give only the access a task really needs.",
+    ],
+  },
+  {
+    id: "tokens-and-limits",
+    level: "Go deeper",
+    title: "What is a token, and why does AI have limits?",
+    minutes: 3,
+    summary: "AI reads and writes small chunks of text called tokens, and can only handle so much at one time.",
+    paragraphs: [
+      "AI models do not read whole words the way you do. They break text into small pieces called tokens, which can be a word, part of a word or a punctuation mark. A short word is often one token, and a long or unusual word can be several.",
+      "Models can handle only a limited amount of text at one time. This is often called the context window, and it covers what you send and what the assistant writes back. In a very long chat, early details can be missed or dropped.",
+      "Usage limits and prices for some services are also counted in tokens. Practical tips: keep requests focused, start a new chat for a new topic, and repeat key details if a long conversation drifts.",
+    ],
+    takeaways: [
+      "Tokens are small chunks of text that AI reads and writes.",
+      "There is a limit to how much it can handle at once.",
+      "Start fresh chats for new topics and restate key facts.",
+    ],
+  },
+  {
+    id: "image-generators",
+    level: "Start here",
+    title: "How do AI image generators work?",
+    minutes: 4,
+    summary: "They learn from huge numbers of images and descriptions, then build a new picture from your prompt.",
+    paragraphs: [
+      "AI image generators are trained on very large collections of images paired with text descriptions. They learn which visual patterns go with which words. When you describe a picture, they build a new image that matches the description rather than copying a single existing photo.",
+      "Many systems start from random visual noise and refine it step by step until it matches the prompt. Clear prompts help: describe the subject, the style, the lighting and the mood. Details such as hands, text inside images and exact counts can still go wrong.",
+      "Because the results can look very real, be careful with images you see online, and label AI-made images when you share them. Rules about copyright and permitted use differ by country and by tool, so read each tool's terms before using images for work.",
+    ],
+    takeaways: [
+      "They create new images from patterns learned in training.",
+      "Clear prompts describe subject, style and mood.",
+      "Label AI images and check the tool's terms before commercial use.",
+    ],
+  },
+  {
+    id: "ai-at-work",
+    level: "Use it",
+    title: "Is it safe to use AI at work?",
+    minutes: 4,
+    summary: "Often yes for low-risk tasks, if you follow your employer's rules and keep confidential data out.",
+    paragraphs: [
+      "Many workplaces now allow AI for tasks such as drafting, summarising public information and brainstorming. Others restrict it. The first step is to read your employer's policy, or ask your manager, before you use any AI tool for work.",
+      "Do not paste confidential company data, customer details, passwords or unreleased plans into a public chatbot unless your organisation has approved that tool for it. Company-approved tools sometimes have different data protections than free consumer apps.",
+      "Treat AI output as a draft. Check facts, numbers and tone, and remember you remain responsible for what you send. Where it matters, tell colleagues or clients that AI helped, and keep a record of how you used it.",
+    ],
+    takeaways: [
+      "Check your employer's AI policy first.",
+      "Keep confidential and customer data out of public tools.",
+      "Review everything; you are responsible for the final result.",
+    ],
+  },
 ];
 
 export interface AiVideo {
