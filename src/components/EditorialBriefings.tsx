@@ -498,7 +498,7 @@ const MARKET_PULSE_ITEMS: MarketPulseItem[] = [
     kicker: 'Tier-1 & Global Rate Benchmark',
     title: 'How to Compare Pay Across Remote AI Platforms',
     summary:
-      'US, Canada (CAD C$), and UK (GBP £) specialist AI evaluation and code review contracts differ widely by platform, skill and country. Compare each company's published terms and your own effective hourly rate, and check how 1099 / IR35 contractor rules apply to you.',
+      'US, Canada (CAD C$), and UK (GBP £) specialist AI evaluation and code review contracts differ widely by platform, skill and country. Compare each company\'s published terms and your own effective hourly rate, and check how 1099 / IR35 contractor rules apply to you.',
     ctaLabel: '💰 Check 1099 / IR35 Tax Rate →',
     actionKey: 'finance',
   },
