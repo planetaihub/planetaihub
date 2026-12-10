@@ -6,6 +6,7 @@ import {defineConfig} from 'vite';
 import {LEGAL_SEO_DATA, SUITE_SEO_DATA} from './src/data/seo';
 import {AI_LESSONS, lessonSeo} from './src/data/aiEducation';
 import {applyPageMeta} from './src/utils/prerenderMeta';
+import {REFERENCE_PAGES, refPath, refSeo} from './src/data/aiReference';
 
 export default defineConfig(() => {
   return {
@@ -41,6 +42,28 @@ export default defineConfig(() => {
               fs.writeFileSync(
                 path.join(distDir, 'ai-education', `${lesson.id}.html`),
                 applyPageMeta(indexHtml, {...lessonSeo(lesson), url})
+              );
+            }
+
+            // Glossary and cheat-sheet pages, plus their index pages
+            for (const sub of ['glossary', 'cheat-sheets']) {
+              fs.mkdirSync(path.join(distDir, 'ai-education', sub), {recursive: true});
+              const isG = sub === 'glossary';
+              fs.writeFileSync(
+                path.join(distDir, 'ai-education', `${sub}.html`),
+                applyPageMeta(indexHtml, {
+                  title: isG ? 'AI Glossary: AI words in plain English | PlanetAI Hub' : 'Printable AI cheat sheets | PlanetAI Hub',
+                  description: isG
+                    ? 'Plain-English meanings of AI words such as prompt, token, hallucination, LLM and AI agent, each with a simple example.'
+                    : 'Free one-page AI cheat sheets: prompts to try, what not to share with a chatbot, how to spot fake content and study tips.',
+                  url: `https://planetaihub.com/ai-education/${sub}`,
+                })
+              );
+            }
+            for (const page of REFERENCE_PAGES) {
+              fs.writeFileSync(
+                path.join(distDir, `${refPath(page).slice(1)}.html`),
+                applyPageMeta(indexHtml, {...refSeo(page), url: `https://planetaihub.com${refPath(page)}`})
               );
             }
 

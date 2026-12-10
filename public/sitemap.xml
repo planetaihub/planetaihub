@@ -142,4 +142,31 @@
     <priority>0.85</priority>
   </url>
 
+  <url><loc>https://planetaihub.com/ai-education/glossary</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/cheat-sheets</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/glossary/model</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/glossary/llm</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/glossary/prompt</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/glossary/hallucination</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/glossary/training-data</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/glossary/generative-ai</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/glossary/multimodal</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/glossary/token</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/glossary/ai-agent</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/glossary/open-weights</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/glossary/context-window</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/glossary/neural-network</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/glossary/machine-learning</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/glossary/deep-learning</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/glossary/chatbot</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/glossary/fine-tuning</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/glossary/bias</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/glossary/temperature</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/glossary/transformer</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/glossary/prompt-injection</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/glossary/free-vs-paid</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/cheat-sheets/safe-prompts</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/cheat-sheets/never-share-with-ai</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/cheat-sheets/spot-fake-ai-content</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://planetaihub.com/ai-education/cheat-sheets/ai-homework-helper</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.55</priority></url>
 </urlset>

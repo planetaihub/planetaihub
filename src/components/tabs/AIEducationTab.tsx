@@ -16,6 +16,8 @@ import {
 import { AdBanner } from '../AdBanner';
 import { setPageMeta } from '../../utils/runtimeMeta';
 import { SUITE_SEO_DATA } from '../../data/seo';
+import { CHEAT_BASE, GLOSSARY_BASE, refRouteFromPath } from '../../data/aiReference';
+import { AIReferenceView } from './AIReferenceView';
 
 interface AIEducationTabProps {
   onOpenAssistants?: () => void;
@@ -30,6 +32,7 @@ const LEVEL_STYLE: Record<string, string> = {
 };
 
 export const AIEducationTab: React.FC<AIEducationTabProps> = ({ onOpenAssistants, onOpenJobs }) => {
+  const [ref, setRef] = useState(() => (typeof window !== 'undefined' ? refRouteFromPath(window.location.pathname) : null));
   const [openId, setOpenId] = useState<string | null>(() =>
     typeof window !== 'undefined' ? lessonIdFromPath(window.location.pathname) ?? AI_LESSONS[0].id : AI_LESSONS[0].id
   );
@@ -53,6 +56,7 @@ export const AIEducationTab: React.FC<AIEducationTabProps> = ({ onOpenAssistants
       window.setTimeout(() => document.getElementById(`lesson-${lesson.id}`)?.scrollIntoView({ block: 'start' }), 300);
     }
     const onPop = () => {
+      setRef(refRouteFromPath(window.location.pathname));
       const popId = lessonIdFromPath(window.location.pathname);
       if (window.location.pathname.startsWith('/ai-education')) setOpenId(popId ?? null);
     };
@@ -66,6 +70,20 @@ export const AIEducationTab: React.FC<AIEducationTabProps> = ({ onOpenAssistants
   const visibleLessons = filter === 'All' ? AI_LESSONS : AI_LESSONS.filter((l) => l.level === filter);
   const answered = Object.keys(picked).length;
   const score = AI_QUIZ.reduce((n, q, i) => (picked[i] === q.answer ? n + 1 : n), 0);
+
+  if (ref) {
+    return (
+      <AIReferenceView
+        initial={ref}
+        onClose={() => {
+          window.history.pushState(null, '', '/ai-education');
+          setPageMeta({ ...SUITE_SEO_DATA['ai-education'], path: '/ai-education' });
+          setRef(null);
+          window.scrollTo({ top: 0 });
+        }}
+      />
+    );
+  }
 
   return (
     <section aria-labelledby="ai-edu-heading" className="w-full max-w-full space-y-12 overflow-x-hidden pb-12">
@@ -277,6 +295,25 @@ export const AIEducationTab: React.FC<AIEducationTabProps> = ({ onOpenAssistants
             </div>
           ))}
         </dl>
+        <p className="text-sm font-semibold">
+          {[
+            { href: GLOSSARY_BASE, label: 'Browse the full AI glossary →' },
+            { href: CHEAT_BASE, label: 'Printable AI cheat sheets →' },
+          ].map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              onClick={(e) => {
+                e.preventDefault();
+                window.history.pushState(null, '', l.href);
+                setRef(refRouteFromPath(l.href));
+              }}
+              className="mr-5 text-[#1D4ED8] hover:underline"
+            >
+              {l.label}
+            </a>
+          ))}
+        </p>
       </div>
 
       <div className="space-y-4">

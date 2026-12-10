@@ -36,6 +36,7 @@ import { ZaragosaCopilot } from './components/ZaragosaCopilot';
 import { REMOTE_JOBS, resolvePrepVideoForJob } from './data/jobs';
 import { LEGAL_SEO_DATA, SUITE_SEO_DATA } from './data/seo';
 import { findLesson, lessonIdFromPath, lessonSeo } from './data/aiEducation';
+import { findRef, refRouteFromPath, refSeo } from './data/aiReference';
 import type {
   ApplicationStatus,
   JobListing,
@@ -359,7 +360,16 @@ export default function App() {
       activeTab === 'ai-education' && typeof window !== 'undefined'
         ? findLesson(lessonIdFromPath(window.location.pathname))
         : undefined;
-    const seo = lessonSeoNow ? lessonSeo(lessonSeoNow) : SUITE_SEO_DATA[activeTab];
+    const refNow =
+      activeTab === 'ai-education' && typeof window !== 'undefined'
+        ? refRouteFromPath(window.location.pathname)
+        : null;
+    const refPageNow = refNow ? findRef(refNow.kind, refNow.id) : undefined;
+    const seo = refPageNow
+      ? refSeo(refPageNow)
+      : lessonSeoNow
+      ? lessonSeo(lessonSeoNow)
+      : SUITE_SEO_DATA[activeTab];
     if (!seo) return;
 
     document.title = seo.title;
