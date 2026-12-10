@@ -6,6 +6,7 @@ export const REFERRAL_URLS = {
   mercor:
     'https://work.mercor.com/?referralCode=ee37f724-518c-8ff4-ca32-91ca53eb7bc5&utm_campaign=platform&utm_medium=direct&utm_source=referral',
   visora: 'https://visora.com/r/u_i4v_ctHMBD80',
+  glootrain: 'https://train.gloo.computer/f/bjvq32b',
   spout:
     'https://withspout.com/login?mode=signup&ref=bc7c8ff9-63db-4dd9-b6d2-cce48dd993d8',
 } as const;

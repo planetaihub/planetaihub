@@ -104,7 +104,7 @@ export const EARNING_OPPORTUNITIES: EarningOpportunity[] = [
     description:
       'Participate in a paid computer-use and eye-tracking research study for up to 20 hours per week.',
     ctaLabel: 'Apply on GlooTrain ↗',
-    url: 'https://glootrain.com',
+    url: 'https://train.gloo.computer/f/bjvq32b',
     bgImageUrl:
       'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=80',
   },

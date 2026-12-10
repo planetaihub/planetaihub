@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
+import { REFERRAL_URLS } from '../../utils/referralLinks';
 import { DailyCheckInBar, type DailyRoutineStepId } from '../DailyCheckInBar';
 import { PublisherReferenceGuide } from '../PublisherReferenceGuide';
 import { Tier1TeamClocksStrip } from '../Tier1TeamClocksStrip';
@@ -74,7 +75,7 @@ export const EARNING_PLATFORMS: EarningPlatform[] = [
     schedule: 'Research Lab · Requires Mac laptop + iPhone (USB cable)',
     description:
       'Get paid for using your computer while helping an accessibility research lab map eye-tracking interactions. 5-minute setup.',
-    url: 'https://train.gloo.computer/',
+    url: REFERRAL_URLS.glootrain,
     badge: 'VERIFIED',
     active: true,
     domain: 'train.gloo.computer',
