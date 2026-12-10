@@ -41,6 +41,15 @@ export const ToolGuideSection: React.FC<ToolGuideSectionProps> = ({ tab }) => {
           </section>
         </div>
 
+        {g.deepDive?.map((d) => (
+          <section key={d.heading} className="mt-6">
+            <h3 className="font-display text-base font-bold text-slate-900">{d.heading}</h3>
+            <div className="mt-2 space-y-3 text-sm leading-relaxed text-slate-700">
+              {d.text.map((t) => <p key={t.slice(0, 30)}>{t}</p>)}
+            </div>
+          </section>
+        ))}
+
         <section aria-labelledby="tool-guide-faq" className="mt-6">
           <h3 id="tool-guide-faq" className="flex items-center gap-2 font-display text-base font-bold text-slate-900">
             <HelpCircle className="h-4 w-4 text-[#1D4ED8]" aria-hidden="true" /> Frequently asked questions

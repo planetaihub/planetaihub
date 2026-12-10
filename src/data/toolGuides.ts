@@ -7,6 +7,7 @@ export interface ToolGuide {
   tips: string[];
   faq: Array<{ q: string; a: string }>;
   note?: string;
+  deepDive?: Array<{ heading: string; text: string[] }>;
 }
 
 export const TOOL_GUIDE_TABS = [
@@ -68,6 +69,22 @@ export const TOOL_GUIDES: Record<ToolGuideTab, ToolGuide> = {
       'Tools with web search can show sources. Open the sources, because AI can misread them.',
       'Plans, limits and features change often, so check the official site before paying for anything.',
       'Ask follow-up questions instead of starting over. It is the fastest way to a better answer.',
+    ],
+    deepDive: [
+      {
+        heading: 'How to run a fair three-way test',
+        text: [
+          'Pick one real task, such as "explain this contract clause in simple words" or "plan a three-day trip on a small budget". Paste the same request into each assistant and keep the wording identical. Score each answer on four things: is it correct, is it clear, does it fit your tone, and does it admit what it does not know? Write the scores down. After two or three tasks a favourite usually appears.',
+          'Repeat the test every few months. Assistants improve and plans change, so the best choice today may not be the best choice next year.',
+        ],
+      },
+      {
+        heading: 'Matching the assistant to the job',
+        text: [
+          'Some tools are strongest at writing and long documents, some at searching the web and showing sources, and some at working inside apps you already use, such as email, documents or spreadsheets. If you need sources you can open and check, choose a tool that cites them. If you work in a particular office suite, an assistant built into it may save steps.',
+          'For anything involving health, money, law or school work, treat the answer as a starting point. Verify the key facts with an official source before you act on them.',
+        ],
+      },
     ],
     faq: [
       { q: 'Which AI assistant is best?', a: 'It depends on the job. Try several on the same task and keep the one that gives you the most useful, accurate result.' },
@@ -144,6 +161,22 @@ export const TOOL_GUIDES: Record<ToolGuideTab, ToolGuide> = {
       'Notes are stored in your own browser, so clearing site data can remove them. Copy anything important somewhere safe.',
       'Use the clock to check overlap with clients in other time zones before you schedule a call.',
       'Quiet background sound helps some people focus. Use whatever works for you.',
+    ],
+    deepDive: [
+      {
+        heading: 'A one-hour example you can copy',
+        text: [
+          'Say you have an hour to work on a report. Write the single outcome you want in Notes, for example "finish the first draft of section two". Set a 25-minute timer and work only on that. When it ends, stand up for five minutes, then run a second 25-minute block to review and fix what you wrote. Finish by writing one line about where to restart tomorrow. This small ritual removes the hardest part of work, which is deciding where to begin.',
+          'If you work with people in other countries, open the clock before you reply to a message. Checking whether it is morning or midnight for the other person takes seconds and avoids awkward late-night meeting requests.',
+        ],
+      },
+      {
+        heading: 'Why short, timed blocks work',
+        text: [
+          'Many people find it easier to start a task when it has a clear end. A timer turns an open-ended job into a small agreement with yourself. It also makes breaks feel earned instead of guilty. There is no single perfect length, so try 15, 25 and 50 minutes across a week and keep the one that fits your attention.',
+          'Reusable snippets help in the same way. If you write the same polite reminder or status update every week, saving it once removes a small decision and keeps your tone consistent.',
+        ],
+      },
     ],
     faq: [
       { q: 'Do I need an account?', a: 'No. The tools work without signing up.' },
@@ -245,6 +278,22 @@ export const TOOL_GUIDES: Record<ToolGuideTab, ToolGuide> = {
       'Never reuse a password across important accounts such as email and banking.',
       'Crack-time results are estimates. Real attacks vary a lot.',
       'If you forget the passphrase used to encrypt text, it cannot be recovered. Keep a safe backup.',
+    ],
+    deepDive: [
+      {
+        heading: 'Passwords, passphrases and why length wins',
+        text: [
+          'Attackers do not guess one password at a time by hand. They use software that tries enormous numbers of guesses, starting with common words, names and patterns such as a capital first letter and a number at the end. A short password with substitutions like "@" for "a" is far easier to guess than it looks. A passphrase made of four or more unrelated words is long, harder to guess and easier to remember.',
+          'The entropy lab shows this visually. Compare an eight-character password with a four-word passphrase and watch how the estimate changes. The numbers are only estimates, but the lesson holds: add length first, and make every important account unique.',
+        ],
+      },
+      {
+        heading: 'A simple security routine for ordinary people',
+        text: [
+          'Start with your email account, because most other accounts can be reset through it. Give it a long unique passphrase and turn on two-step verification with an authenticator app instead of text messages where possible. Then repeat for banking, social media and shopping accounts. Use a reputable password manager so you only need to remember one strong passphrase.',
+          'Keep your recovery codes somewhere offline, such as a printed copy in a safe place. If someone messages you urgently asking for a code, a payment or a password, stop and contact the person or company through an official channel you already trust.',
+        ],
+      },
     ],
     faq: [
       { q: 'Is my password sent to PlanetAI Hub?', a: 'The tools are designed to work in your browser. Even so, do not enter your real account passwords into any website tool you do not fully trust. Use the generator to create new ones.' },
