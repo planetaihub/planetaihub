@@ -9,6 +9,7 @@ import { DedicatedSuitePage } from './components/DedicatedSuitePage';
 import { FocusedPrepWorkspace } from './components/FocusedPrepWorkspace';
 import { BackToTop } from './components/BackToTop';
 import { HowItWorks } from './components/HowItWorks';
+import { FeaturedPartners } from './components/FeaturedPartners';
 import { HomeHero } from './components/HomeHero';
 import { Footer, type LegalModalType } from './components/Footer';
 import { HeroSpotlightShowcase } from './components/HeroSpotlightShowcase';
@@ -1169,6 +1170,8 @@ export default function App() {
       />
 
       <HowItWorks />
+
+      <FeaturedPartners onSeeAll={() => handleSelectTab('live-earning')} />
 
       {/* Light-Slate Partner / Platform Marquee Strip */}
       <section
