@@ -7,6 +7,7 @@ import {LEGAL_SEO_DATA, SUITE_SEO_DATA} from './src/data/seo';
 import {AI_LESSONS, lessonSeo} from './src/data/aiEducation';
 import {applyPageMeta} from './src/utils/prerenderMeta';
 import {REFERENCE_PAGES, refPath, refSeo} from './src/data/aiReference';
+import {educationBody, homeBody, injectBody, lessonBody, refBody, refIndexBody} from './src/utils/prerenderBody';
 
 export default defineConfig(() => {
   return {
@@ -32,8 +33,11 @@ export default defineConfig(() => {
             const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
             for (const [tab, seo] of Object.entries(SUITE_SEO_DATA)) {
               const url = `https://planetaihub.com/${tab}`;
-              fs.writeFileSync(path.join(distDir, `${tab}.html`), applyPageMeta(indexHtml, {...seo, url}));
+              const base = applyPageMeta(indexHtml, {...seo, url});
+              fs.writeFileSync(path.join(distDir, `${tab}.html`), tab === 'ai-education' ? injectBody(base, educationBody()) : base);
             }
+
+            fs.writeFileSync(path.join(distDir, 'index.html'), injectBody(indexHtml, homeBody()));
 
             // One HTML file per AI Education lesson
             fs.mkdirSync(path.join(distDir, 'ai-education'), {recursive: true});
@@ -41,7 +45,7 @@ export default defineConfig(() => {
               const url = `https://planetaihub.com/ai-education/${lesson.id}`;
               fs.writeFileSync(
                 path.join(distDir, 'ai-education', `${lesson.id}.html`),
-                applyPageMeta(indexHtml, {...lessonSeo(lesson), url})
+                injectBody(applyPageMeta(indexHtml, {...lessonSeo(lesson), url}), lessonBody(lesson))
               );
             }
 
@@ -51,19 +55,19 @@ export default defineConfig(() => {
               const isG = sub === 'glossary';
               fs.writeFileSync(
                 path.join(distDir, 'ai-education', `${sub}.html`),
-                applyPageMeta(indexHtml, {
+                injectBody(applyPageMeta(indexHtml, {
                   title: isG ? 'AI Glossary: AI words in plain English | PlanetAI Hub' : 'Printable AI cheat sheets | PlanetAI Hub',
                   description: isG
                     ? 'Plain-English meanings of AI words such as prompt, token, hallucination, LLM and AI agent, each with a simple example.'
                     : 'Free one-page AI cheat sheets: prompts to try, what not to share with a chatbot, how to spot fake content and study tips.',
                   url: `https://planetaihub.com/ai-education/${sub}`,
-                })
+                }), refIndexBody(sub as 'glossary' | 'cheat-sheets'))
               );
             }
             for (const page of REFERENCE_PAGES) {
               fs.writeFileSync(
                 path.join(distDir, `${refPath(page).slice(1)}.html`),
-                applyPageMeta(indexHtml, {...refSeo(page), url: `https://planetaihub.com${refPath(page)}`})
+                injectBody(applyPageMeta(indexHtml, {...refSeo(page), url: `https://planetaihub.com${refPath(page)}`}), refBody(page))
               );
             }
 

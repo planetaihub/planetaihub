@@ -1,0 +1,56 @@
+import {AI_LESSONS, lessonPath, type AiLesson} from '../data/aiEducation';
+import {GLOSSARY_PAGES, CHEAT_SHEETS, refPath, type RefPage} from '../data/aiReference';
+
+const esc = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const shell = (inner: string) =>
+  `<main style="max-width:760px;margin:0 auto;padding:24px 16px;font-family:Inter,Arial,sans-serif;color:#334155;line-height:1.65">${inner}</main>`;
+const nav =
+  '<p><a href="/">PlanetAI Hub</a> · <a href="/ai-education">AI Education</a> · <a href="/ai-education/glossary">AI Glossary</a> · <a href="/ai-education/cheat-sheets">Cheat sheets</a></p>';
+
+export const lessonBody = (l: AiLesson) =>
+  shell(
+    `${nav}<h1>${esc(l.title)}</h1><p>${esc(l.summary)}</p>` +
+      l.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('') +
+      `<h2>Key takeaways</h2><ul>${l.takeaways.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`
+  );
+
+export const refBody = (p: RefPage) =>
+  shell(
+    `${nav}<h1>${esc(p.kind === 'glossary' ? `${p.title}: meaning in plain English` : p.title)}</h1><p>${esc(p.short)}</p>` +
+      p.sections
+        .map(
+          (s) =>
+            `<h2>${esc(s.heading)}</h2>` +
+            (s.text ?? []).map((t) => `<p>${esc(t)}</p>`).join('') +
+            (s.list ? `<ul>${s.list.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '')
+        )
+        .join('')
+  );
+
+export const refIndexBody = (kind: 'glossary' | 'cheat-sheets') => {
+  const list = kind === 'glossary' ? GLOSSARY_PAGES : CHEAT_SHEETS;
+  return shell(
+    `${nav}<h1>${kind === 'glossary' ? 'AI Glossary: AI words in plain English' : 'Printable AI cheat sheets'}</h1><ul>` +
+      list.map((p) => `<li><a href="${refPath(p)}">${esc(p.title)}</a>: ${esc(p.short)}</li>`).join('') +
+      '</ul>'
+  );
+};
+
+export const educationBody = () =>
+  shell(
+    `${nav}<h1>AI Education: understand AI, no tech background needed</h1>` +
+      '<p>Free, plain-English lessons on how AI started, how chatbots work, how to write good prompts, how to stay safe and how to use AI for study, work and business. Written for people who are not technical.</p><ul>' +
+      AI_LESSONS.map((l) => `<li><a href="${lessonPath(l.id)}">${esc(l.title)}</a>: ${esc(l.summary)}</li>`).join('') +
+      '</ul>'
+  );
+
+export const homeBody = () =>
+  shell(
+    `<h1>PlanetAI Hub: learn AI and find remote work</h1>` +
+      '<p>PlanetAI Hub is an independent guide. It teaches AI in plain English, lists remote jobs from public company job boards, and offers free tools for resumes, interview practice, scam checking and remote work planning. We do not hire or pay anyone; applications go to each company.</p>' +
+      '<ul><li><a href="/ai-education">AI Education: free lessons, glossary and cheat sheets</a></li><li><a href="/jobs">Remote jobs</a></li><li><a href="/career-studio">Career Studio</a></li><li><a href="/scam-shield">Scam Shield</a></li><li><a href="/remote-work">Remote Work Starter Guide</a></li><li><a href="/live-earning">Live Earning platforms</a></li><li><a href="/about">About</a></li></ul>'
+  );
+
+/** Places static content inside the empty React root so crawlers that skip JavaScript can read it. */
+export const injectBody = (html: string, body: string) =>
+  html.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
