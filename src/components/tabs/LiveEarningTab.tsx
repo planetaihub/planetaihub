@@ -80,8 +80,9 @@ export const EARNING_PLATFORMS: EarningPlatform[] = [
     active: true,
     domain: 'train.gloo.computer',
     ctaLabel: 'Apply on GlooTrain ↗',
-    bgImageUrl:
-      'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=80',
+    referralNote:
+      'Referral link: I may earn a reward if you sign up. It costs you nothing. Check GlooTrain for current pay and requirements.',
+    bgImageUrl: '/images/glootrain-card.jpg',
   },
   {
     id: 'micro1',
@@ -535,6 +536,10 @@ export const LiveEarningTab: React.FC<LiveEarningTabProps> = ({
                   </p>
 
                   {/* Interactive Referral Code Box */}
+                  {!item.referralCode && item.referralNote && (
+                    <p className="mt-3 text-xs leading-relaxed text-slate-500">{item.referralNote}</p>
+                  )}
+
                   {item.referralCode && (
                     <div className="mt-4 rounded-xl border border-blue-200 bg-blue-50/70 p-4">
                       <div className="flex flex-wrap items-center justify-between gap-3">
