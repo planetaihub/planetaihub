@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { BookOpen, CheckCircle2, ChevronDown, Clock, ExternalLink, GraduationCap, History, XCircle } from 'lucide-react';
 import {
+  AI_EDU_BYLINE,
+  AI_EDU_UPDATED,
   AI_GLOSSARY,
   AI_LESSONS,
   AI_MODELS,
@@ -191,6 +193,7 @@ export const AIEducationTab: React.FC<AIEducationTabProps> = ({ onOpenAssistants
                     {l.paragraphs.map((p) => (
                       <p key={p.slice(0, 24)} className="text-sm leading-relaxed text-slate-700">{p}</p>
                     ))}
+                    <p className="text-xs text-slate-500">{AI_EDU_BYLINE} · Updated {AI_EDU_UPDATED}</p>
                     <p className="text-xs text-slate-500">
                       Link to this lesson:{' '}
                       <a href={lessonPath(l.id)} onClick={(e) => e.preventDefault()} className="font-semibold text-[#1D4ED8] hover:underline">

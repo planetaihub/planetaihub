@@ -375,6 +375,9 @@ export const AI_CHANNELS = {
   tiktok: 'https://www.tiktok.com/@planetai_hub',
 };
 
+export const AI_EDU_UPDATED = 'December 2026';
+export const AI_EDU_BYLINE = 'Written and reviewed by the PlanetAI Hub editorial team';
+
 export const lessonPath = (id: string) => `/ai-education/${id}`;
 
 export const lessonSeo = (l: AiLesson) => ({

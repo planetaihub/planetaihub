@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, Printer } from 'lucide-react';
-import { AI_LESSONS, lessonPath } from '../../data/aiEducation';
+import { AI_EDU_BYLINE, AI_EDU_UPDATED, AI_LESSONS, lessonPath } from '../../data/aiEducation';
 import {
   CHEAT_BASE,
   CHEAT_SHEETS,
@@ -95,6 +95,7 @@ export const AIReferenceView: React.FC<Props> = ({ initial, onClose }) => {
               {page.kind === 'glossary' ? `${page.title}: meaning in plain English` : page.title}
             </h1>
             <p className="text-lg text-slate-600">{page.short}</p>
+            <p className="text-xs text-slate-500">{AI_EDU_BYLINE} · Updated {AI_EDU_UPDATED}</p>
             {page.kind === 'cheat' && (
               <button
                 type="button"
