@@ -13,6 +13,7 @@ const PARTNERS = [
     note: 'Referral code: 794MC8',
     url: 'https://loggy3.com',
     cta: 'Visit Loggy3',
+    position: 'object-top',
   },
   {
     name: 'GlooTrain',
@@ -21,6 +22,7 @@ const PARTNERS = [
     note: 'Check the site for current pay and requirements',
     url: REFERRAL_URLS.glootrain,
     cta: 'Visit GlooTrain',
+    position: 'object-top',
   },
 ];
 
@@ -49,7 +51,7 @@ export function FeaturedPartners({ onSeeAll }: FeaturedPartnersProps) {
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
           {PARTNERS.map((p) => (
             <article key={p.name} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-              <img src={p.image} alt={`${p.name} preview`} loading="lazy" className="h-44 w-full object-cover" />
+              <img src={p.image} alt={`${p.name} preview`} loading="lazy" className={`h-48 w-full object-cover ${p.position}`} />
               <div className="p-5">
                 <h3 className="text-lg font-bold text-slate-900">{p.name}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{p.blurb}</p>

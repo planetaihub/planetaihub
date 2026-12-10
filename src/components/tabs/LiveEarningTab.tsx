@@ -472,7 +472,7 @@ export const LiveEarningTab: React.FC<LiveEarningTabProps> = ({
                   <img
                     src={item.bgImageUrl}
                     alt={item.name}
-                    className="absolute inset-0 h-full w-full object-cover opacity-75 transition-transform duration-700 group-hover:scale-105"
+                    className="absolute inset-0 h-full w-full object-cover object-top opacity-75 transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/95 via-[#0F172A]/65 to-[#0F172A]/25" />
 
