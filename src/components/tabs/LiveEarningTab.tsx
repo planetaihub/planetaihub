@@ -50,14 +50,14 @@ export const EARNING_PLATFORMS: EarningPlatform[] = [
     id: 'loggy3',
     name: 'Loggy3',
     category: 'Passive',
-    hourlyRate: 1.0,
-    payDisplay: 'Up to $100 / mo ($0.10 – $1.00 / hr tiered)',
-    schedule: 'Windows & macOS · Pays 1st & 15th · PH, KE, IN, PK',
+    hourlyRate: 0,
+    payDisplay: 'See the platform site for current pay',
+    schedule: 'Windows & macOS · Check supported countries on the site',
     description:
       'Get paid to record your screen while using your computer normally (work, browse, or play).',
     referralCode: '794MC8',
     referralNote:
-      'Enter code 794MC8 before your first recording + upload 20 hrs in your first 2 weeks for 10 bonus hours of pay.',
+      'Referral code: 794MC8. Check Loggy3\'s site for the current referral terms and any bonus conditions.',
     url: 'https://loggy3.com',
     badge: 'VERIFIED',
     active: true,
@@ -70,9 +70,9 @@ export const EARNING_PLATFORMS: EarningPlatform[] = [
     id: 'glootrain',
     name: 'GlooTrain',
     category: 'Passive',
-    hourlyRate: 5.0,
-    payDisplay: '$5.00 / hr (Mac + iPhone) · $1.00 / hr (Windows waitlist)',
-    schedule: 'Research Lab · Requires Mac laptop + iPhone (USB cable)',
+    hourlyRate: 0,
+    payDisplay: 'See the platform site for current pay',
+    schedule: 'Research study · Device requirements apply, see the site',
     description:
       'Get paid for using your computer while helping an accessibility research lab map eye-tracking interactions. 5-minute setup.',
     url: REFERRAL_URLS.glootrain,
@@ -87,9 +87,9 @@ export const EARNING_PLATFORMS: EarningPlatform[] = [
     id: 'micro1',
     name: 'micro1',
     category: 'AI Training',
-    hourlyRate: 35.0,
-    payDisplay: '$20 – $70+ / hr',
-    schedule: 'Web / Desktop · Worldwide Remote · USD Payouts',
+    hourlyRate: 0,
+    payDisplay: 'See the platform site for current pay',
+    schedule: 'Web / Desktop · Remote',
     description:
       'Complete a quick AI interview to unlock global remote AI training, video annotation, and tech contracts.',
     url: 'https://micro1.ai',
@@ -104,9 +104,9 @@ export const EARNING_PLATFORMS: EarningPlatform[] = [
     id: 'babel-audio',
     name: 'Babel Audio',
     category: 'Voice & Audio',
-    hourlyRate: 18.0,
-    payDisplay: 'Flexible USD Rates',
-    schedule: 'PC / Laptop + Mic · Worldwide Remote',
+    hourlyRate: 0,
+    payDisplay: 'See the platform site for current pay',
+    schedule: 'PC / laptop with microphone · Remote',
     description:
       'Get paid to record natural conversations and voice scripts to help train next-generation AI speech models.',
     url: 'https://babel.audio',
@@ -308,7 +308,7 @@ export const LiveEarningTab: React.FC<LiveEarningTabProps> = ({
     }
 
     setToastMessage(
-      `Loaded ${item.name} ($${item.hourlyRate.toFixed(2)}/hr) into your Shift Timer.`
+      `Loaded ${item.name} into your Shift Timer. Enter your own hourly rate from the platform.`
     );
     if (toastTimerRef.current !== null && typeof window !== 'undefined') {
       window.clearTimeout(toastTimerRef.current);
@@ -599,8 +599,8 @@ export const LiveEarningTab: React.FC<LiveEarningTabProps> = ({
                 >
                   <span>
                     {isLoadedInTimer
-                      ? `✓ Loaded ($${item.hourlyRate.toFixed(2)}/hr)`
-                      : '⏱️ Load Rate in Timer'}
+                      ? '✓ Loaded in timer'
+                      : '⏱️ Load in Timer (add your rate)'}
                   </span>
                 </button>
 

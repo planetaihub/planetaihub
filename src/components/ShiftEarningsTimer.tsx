@@ -972,9 +972,9 @@ export const ShiftEarningsTimer: React.FC<ShiftEarningsTimerProps> = ({
               aria-hidden="true"
             />
             <span>
-              Recommended for 1h–4h background shifts:{' '}
+              Background platforms such as GlooTrain and Loggy3 are listed below.{' '}
               <strong className="font-semibold">
-                GlooTrain ($5.00/hr) · Loggy3 ($0.10–$1.00/hr)
+                Enter your own hourly rate from the platform you use.
               </strong>
             </span>
           </div>
