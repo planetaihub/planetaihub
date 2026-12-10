@@ -1,5 +1,5 @@
-const STATIC_CACHE = 'planetai-static-v51';
-const DATA_CACHE = 'planetai-data-v51';
+const STATIC_CACHE = 'planetai-static-v52';
+const DATA_CACHE = 'planetai-data-v52';
 
 const APP_SHELL_ASSETS = [
   '/',

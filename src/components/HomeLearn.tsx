@@ -74,6 +74,10 @@ export function HomeLearn() {
               <a href={CHEAT_BASE} onClick={(e) => go(e, CHEAT_BASE)} className="mr-5 text-[#1D4ED8] hover:underline">Cheat sheets →</a>
               <a href={GLOSSARY_BASE} onClick={(e) => go(e, GLOSSARY_BASE)} className="text-[#1D4ED8] hover:underline">AI glossary →</a>
             </p>
+            <p className="mt-2 text-sm font-semibold">
+              <a href="/downloads/30-safe-ai-prompts.pdf" download className="mr-5 text-[#1D4ED8] hover:underline">Free: 30 Safe AI Prompts (PDF)</a>
+              <a href="/downloads/ai-for-teachers-and-parents.pdf" download className="text-[#1D4ED8] hover:underline">Free: AI for Teachers and Parents (PDF)</a>
+            </p>
           </div>
         </div>
       </div>

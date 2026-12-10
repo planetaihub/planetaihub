@@ -423,6 +423,9 @@ export const Footer: React.FC<FooterProps> = ({
                 <p>
                   <strong>Referral Links:</strong> Some apply and platform links are referral links. PlanetAI Hub may earn a reward if you sign up through them.
                 </p>
+                <p>
+                  <strong>Newsletter:</strong> If you choose to subscribe to our free newsletter, your email address is collected and managed by Substack, not stored on PlanetAI Hub. You can unsubscribe at any time using the link in every email. Substack's own privacy policy applies to that data.
+                </p>
                 <p className="text-xs text-slate-600">
                   If you have additional questions or require more information about our Privacy Policy, do not hesitate to contact us at{' '}
                   <a

@@ -20,6 +20,7 @@ import { setPageMeta } from '../../utils/runtimeMeta';
 import { SUITE_SEO_DATA } from '../../data/seo';
 import { CHEAT_BASE, GLOSSARY_BASE, refRouteFromPath } from '../../data/aiReference';
 import { AIReferenceView } from './AIReferenceView';
+import { FreeGuides } from '../FreeGuides';
 
 interface AIEducationTabProps {
   onOpenAssistants?: () => void;
@@ -318,6 +319,8 @@ export const AIEducationTab: React.FC<AIEducationTabProps> = ({ onOpenAssistants
           ))}
         </p>
       </div>
+
+      <FreeGuides />
 
       <div className="space-y-4">
         <h2 className="font-display text-2xl font-bold text-slate-900">Quick check: 5 questions</h2>
