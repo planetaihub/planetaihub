@@ -63,8 +63,7 @@ export const EARNING_PLATFORMS: EarningPlatform[] = [
     active: true,
     domain: 'loggy3.com',
     ctaLabel: 'Download at Loggy3 ↗',
-    bgImageUrl:
-      'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80',
+    bgImageUrl: '/images/loggy3-card.jpg',
   },
   {
     id: 'glootrain',
