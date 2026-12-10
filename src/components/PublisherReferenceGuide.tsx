@@ -143,9 +143,9 @@ const PUBLISHER_GUIDES: Record<PublisherGuideId, PublisherGuideContent> = {
       },
     ],
     scenarioTitle:
-      'Real-World Remote Contractor Scenario: Structuring a $65/hr Cross-Border AI Retainer',
+      'Illustrative Scenario: Structuring a Cross-Border AI Contract',
     scenarioBody:
-      'A remote Python evaluation specialist based in Toronto lands a 25-hour/week contract with a San Francisco AI lab at $65/hr USD (~$6,500/month). Instead of accepting PayPal payouts that would lose ~4.4% plus FX markups (~$350/month lost), the contractor configures an itemized Net-15 USD invoice routed to a Wise USD local ACH account, sets aside 28% automatically for CRA T2125 income and CPP contributions, and tracks deductible home-office and GPU expenses monthly.',
+      'Hypothetical example, not tax advice (rules vary by country): a remote Python evaluation specialist based in Toronto lands a 25-hour/week contract with a San Francisco AI lab at $65/hr USD (~$6,500/month). Instead of accepting PayPal payouts that would lose ~4.4% plus FX markups (~$350/month lost), the contractor configures an itemized Net-15 USD invoice routed to a Wise USD local ACH account, sets aside 28% automatically for CRA T2125 income and CPP contributions, and tracks deductible home-office and GPU expenses monthly.',
     faqs: [
       {
         question: 'How much should a new US 1099 contractor set aside for taxes?',
@@ -180,8 +180,8 @@ const PUBLISHER_GUIDES: Record<PublisherGuideId, PublisherGuideContent> = {
       {
         heading: '1. Measuring Effective Hourly Rate (EHR) Beyond Headline Pay',
         paragraphs: [
-          'When evaluating platforms ranging from $6–$14/hr starter tasks to $45–$85/hr specialist coding and domain audits, experienced contributors track Effective Hourly Rate (EHR): total verified payouts divided by every minute invested, including unpaid onboarding quizzes, rubric reading, queue waiting time, and payout transfer fees.',
-          'For example, a project advertising $30/hr that requires 45 minutes of unpaid guideline calibration for a 90-minute task batch yields an effective rate of $20/hr—whereas a recurring $24/hr project with stable queues and clean rubrics delivers higher weekly earnings with less cognitive friction. Logging active session blocks with a live shift timer reveals which platforms and task queues consistently reward your skill profile.',
+          'When evaluating platforms, from entry-level tasks to specialist coding and domain audits, experienced contributors track Effective Hourly Rate (EHR): total verified payouts divided by every minute invested, including unpaid onboarding quizzes, rubric reading, queue waiting time, and payout transfer fees.',
+          'Hypothetical example: a project advertising $30/hr that requires 45 minutes of unpaid guideline calibration for a 90-minute task batch yields an effective rate of $20/hr—whereas a recurring $24/hr project with stable queues and clean rubrics delivers higher weekly earnings with less cognitive friction. Logging active session blocks with a live shift timer reveals which platforms and task queues consistently reward your skill profile.',
         ],
         bullets: [
           'Calculate EHR weekly by dividing net settled payouts by total logged workstation hours (active + prep time).',
@@ -209,9 +209,9 @@ const PUBLISHER_GUIDES: Record<PublisherGuideId, PublisherGuideContent> = {
       },
     ],
     scenarioTitle:
-      'Real-World Contributor Scenario: Lifting Effective Pay From $16/hr to $38/hr',
+      'Illustrative Scenario: Raising Your Effective Hourly Rate',
     scenarioBody:
-      'A bilingual engineering graduate starts on general annotation queues averaging $16/hr while spending excessive time hunting for open batches. By logging two weeks in the Shift Earnings Timer, she notices her STEM debugging and bilingual voice tasks yield 2.4x higher net hourly output with zero unpaid idle time. She focuses exclusively on two specialist pipelines during the 9:00 AM EST batch release window, saves reusable failure-localization checklists, and doubles her weekly net income in fewer total hours.',
+      'Hypothetical example: a bilingual engineering graduate starts on general annotation queues averaging $16/hr while spending excessive time hunting for open batches. By logging two weeks in the Shift Earnings Timer, she notices her STEM debugging and bilingual voice tasks yield 2.4x higher net hourly output with zero unpaid idle time. She focuses exclusively on two specialist pipelines during the 9:00 AM EST batch release window, saves reusable failure-localization checklists, and doubles her weekly net income in fewer total hours.',
     faqs: [
       {
         question: 'How many active platforms should a remote AI contributor keep on roster?',
@@ -229,7 +229,7 @@ const PUBLISHER_GUIDES: Record<PublisherGuideId, PublisherGuideContent> = {
           'No. Your hourly rate, elapsed shift time, and daily totals stay strictly in your browser’s localStorage with zero account login required.',
       },
       {
-        question: 'What is the best way to bridge from $10/hr microtasks to $45+/hr specialist roles?',
+        question: 'What is the best way to move from microtasks to specialist roles?',
         answer:
           'Build verifiable domain proof—such as clean Python/TypeScript debugging samples, structured RLHF rubrics, or studio-quiet bilingual audio tests—and apply directly through specialist ATS portals.',
       },

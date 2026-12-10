@@ -844,11 +844,11 @@ const VA_GUIDES: VaGuide[] = [
     readTime: '8 min read',
     category: 'Client Acquisition',
     content: [
-      'Introduction: The Evolution of Virtual Assistance in the AI Era. Gone are the days when virtual assistants were merely digital typists handling basic data entry. Today’s top-earning remote VAs act as strategic Chief of Staff partners to founders, venture capitalists, and creators. By mastering specialized tools and workflow automation, skilled virtual assistants regularly command $25 to $50 per hour.',
+      'Introduction: The Evolution of Virtual Assistance in the AI Era. Gone are the days when virtual assistants were merely digital typists handling basic data entry. Today’s top-earning remote VAs act as strategic Chief of Staff partners to founders, venture capitalists, and creators. By mastering specialized tools and workflow automation, skilled virtual assistants can make a stronger case for higher rates. Rates vary widely by client and country.',
       'Step 1: Identifying Your High-Value Skill Stack. To command premium rates, you must move beyond generic administrative tasks. Focus on high-leverage domains: executive calendar & inbox curation, Notion workspace architecture, customer support triage, podcast and newsletter production, or AI-assisted content distribution.',
       'Step 2: Abandoning Race-to-the-Bottom Gig Sites. While platforms like Upwork and Fiverr can serve as temporary stepping stones, they are plagued by intense price competition and heavy commission fees. Instead, focus on direct outbound prospecting via LinkedIn, Twitter/X, and niche startup communities (Product Hunt, Indie Hackers, Y Combinator Work at a Startup).',
       'Step 3: Crafting the 3-Sentence Cold Outreach Message. Busy founders do not have time to read paragraphs of fluff. Your outreach must immediately identify a specific bottleneck and propose a concrete solution. Example: "Hi [Name], loved your recent launch on X. Noticed your support queue is climbing—I help technical founders triage GitHub & Zendesk tickets in 2 hours daily. Worth a 10-minute chat?"',
-      'Step 4: Converting Prospects with Paid Trial Tasks. When pitching high-ticket clients, reduce their perceived risk by offering a paid trial week. Propose a defined 5-hour project (e.g., cleaning up their CRM or organizing their Notion knowledge base) for a flat fee. 80% of founders who experience your competence during a trial will immediately convert to a $2,000+/mo retainer.',
+      'Step 4: Converting Prospects with Paid Trial Tasks. When pitching high-ticket clients, reduce their perceived risk by offering a paid trial week. Propose a defined 5-hour project (e.g., cleaning up their CRM or organizing their Notion knowledge base) for a flat fee. Clients who see your competence during a trial are often more open to continuing, but results vary.',
       'Conclusion: Consistency and Professionalism. Treat your freelance VA practice like a world-class enterprise. Maintain immaculate punctuality, document every recurring task in an SOP (Standard Operating Procedure), and consistently over-deliver on communication.',
     ],
   },
@@ -908,7 +908,7 @@ const VA_GUIDES: VaGuide[] = [
     readTime: '9 min read',
     category: 'Pricing & Portfolio',
     content: [
-      'Introduction: Why Hourly Billing Keeps You Poor. If you bill $25/hour, your income is strictly capped by the number of hours in a week. Transitioning to monthly value-based retainers decouples your income from time.',
+      'Introduction: Why Hourly Billing Keeps You Poor. If you bill by the hour, your income is strictly capped by the number of hours in a week. Transitioning to monthly value-based retainers decouples your income from time.',
       'Structuring Your 3-Tier Service Packages. Package Tier 1 (Essential Admin: Inbox triage, calendar management, 10 hrs/mo), Package Tier 2 (Growth Operations: Admin + content repurposing + CRM updates, 25 hrs/mo), and Package Tier 3 (Chief of Staff: Full operational management, dedicated Slack sync, unlimited async support).',
       'Building a One-Page Notion Portfolio. Ditch traditional PDF resumes. Build a sleek, lightning-fast Notion public page featuring your bio, core tool stack, verified testimonials, case studies, and a Calendly booking embed.',
       'Navigating Invoicing & Cross-Border Payments. Set up professional invoicing via Stripe, Wise, or Deel to ensure fast, low-fee payouts from international clients in USD, EUR, or GBP.',

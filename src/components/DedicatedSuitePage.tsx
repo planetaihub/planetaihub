@@ -49,7 +49,7 @@ const SUITE_EDITORIAL_GUIDES: Record<Exclude<TabId, 'jobs'>, SuiteEditorialCopy>
     heading: 'Virtual Assistant Academy & Remote Operations Guide',
     tagline: 'Structured Training, Masterclass Modules & Client Retention Playbooks',
     paragraph1:
-      'Modern remote virtual assistants act as strategic executive partners who protect founder focus time through disciplined inbox triage, calendar architecture, and async SOP documentation. Mastering these core systems allows independent contractors to transition away from low-rate marketplaces into $25–$50/hr monthly retainers with global startups.',
+      'Modern remote virtual assistants act as strategic executive partners who protect founder focus time through disciplined inbox triage, calendar architecture, and async SOP documentation. Mastering these core systems allows independent contractors to transition away from low-rate marketplaces into monthly retainers with global startups.',
     paragraph2:
       'Use the 12 curated masterclass modules above to practice executive email workflows, Notion command centers, and discovery-call scripts before pitching prospective founders. Paired with our 6 step-by-step career playbooks, every module is designed for practical execution right from your browser.',
   },

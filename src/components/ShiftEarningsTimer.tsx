@@ -988,7 +988,7 @@ export const ShiftEarningsTimer: React.FC<ShiftEarningsTimerProps> = ({
             />
             <span>
               Recommended for 25m–1h focus sprints:{' '}
-              <strong className="font-semibold">micro1 ($20–$70+/hr)</strong>
+              <strong className="font-semibold">micro1 (check the site for pay)</strong>
             </span>
           </div>
         )}

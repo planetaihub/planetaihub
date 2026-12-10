@@ -13,12 +13,6 @@
   </url>
 
   <!-- Curated Remote AI & Tech Jobs Board -->
-  <url>
-    <loc>https://planetaihub.com/jobs</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
-  </url>
 
   <!-- High-CPC B2B Cloud & Developer Utilities -->
   <url>
@@ -27,30 +21,6 @@
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
-  <url>
-    <loc>https://planetaihub.com/dev-tools/cloud-cost</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://planetaihub.com/dev-tools/jwt-codec</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://planetaihub.com/dev-tools/json-yaml</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://planetaihub.com/dev-tools/cron-builder</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
 
   <!-- High-CPC Freelance Business Insurance & Legal Desk -->
   <url>
@@ -58,24 +28,6 @@
     <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://planetaihub.com/finance-docs/insurance</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://planetaihub.com/finance-docs/w2-vs-1099</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://planetaihub.com/finance-docs/contract-terms</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
   </url>
 
   <!-- Local-First Career Studio -->

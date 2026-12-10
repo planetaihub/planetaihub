@@ -496,9 +496,9 @@ const MARKET_PULSE_ITEMS: MarketPulseItem[] = [
   {
     id: 'pulse-rates',
     kicker: 'Tier-1 & Global Rate Benchmark',
-    title: '$6–$14/hr Starter to $50–$85+/hr Specialist',
+    title: 'How to Compare Pay Across Remote AI Platforms',
     summary:
-      'US, Canada (CAD C$), and UK (GBP £) specialist AI evaluation and code review contracts average $40–$85+/hr with direct 1099 / IR35 contractor flexibility.',
+      'US, Canada (CAD C$), and UK (GBP £) specialist AI evaluation and code review contracts differ widely by platform, skill and country. Compare each company's published terms and your own effective hourly rate, and check how 1099 / IR35 contractor rules apply to you.',
     ctaLabel: '💰 Check 1099 / IR35 Tax Rate →',
     actionKey: 'finance',
   },
@@ -520,7 +520,7 @@ const BRIEFINGS: EditorialBriefing[] = [
     badge: 'FEATURED',
     readTime: '5 min read',
     publishedAt: 'Nov 2026',
-    title: 'Inside $50/hr+ RLHF Rubrics: How Frontier Labs Grade Reasoning Chains',
+    title: 'Inside RLHF Rubrics: How AI Labs Grade Reasoning Chains',
     excerpt:
       'Why frontier model teams moved beyond simple A/B preference clicks toward structured diagnostic rubrics—and how specialist reviewers qualify.',
     imageUrl: evalsImg,
@@ -539,7 +539,7 @@ const BRIEFINGS: EditorialBriefing[] = [
       },
       {
         heading: 'What Separates Top-Quartile Reviewers',
-        body: 'Reviewers earning $45 to $85 per hour treat each prompt as a reproducible specification. Instead of writing generic critiques, they supply minimal counterexamples, verified code diffs, and concise rubric explanations that automated grading harnesses can validate reliably.',
+        body: 'Strong reviewers treat each prompt as a reproducible specification. Instead of writing generic critiques, they supply minimal counterexamples, verified code diffs, and concise rubric explanations that automated grading harnesses can validate reliably.',
       },
     ],
   },
@@ -638,7 +638,7 @@ const BRIEFINGS: EditorialBriefing[] = [
     publishedAt: 'Nov 2026',
     title: 'Red-Teaming Frontier Models: How Safety Evaluators Catch Policy Failures',
     excerpt:
-      'Inside adversarial testing sprints, multi-turn jailbreak taxonomies, and why calm analytical reporting pays $55–$90/hr remote contracts.',
+      'Inside adversarial testing sprints, multi-turn jailbreak taxonomies, and why calm analytical reporting matters in remote contracts.',
     imageUrl: safetyRedteamImg,
     imageAlt:
       'Cybersecurity and AI safety research terminal inside a dark glass studio',
@@ -664,7 +664,7 @@ const BRIEFINGS: EditorialBriefing[] = [
     category: 'Remote Culture',
     readTime: '5 min read',
     publishedAt: 'Nov 2026',
-    title: 'Async-First Engineering: Writing Habits That Win $140k+ Distributed Offers',
+    title: 'Async-First Engineering: Writing Habits That Win Distributed Offers',
     excerpt:
       'Why distributed AI startups screen candidates for written RFC clarity long before live coding rounds—and how to showcase it.',
     imageUrl: asyncDeskImg,
@@ -694,7 +694,7 @@ const BRIEFINGS: EditorialBriefing[] = [
     publishedAt: 'Nov 2026',
     title: 'SWE-Bench & Unit-Test Synthesis: High-Tier Coding Specialist Roles',
     excerpt:
-      'A closer look at $60–$100/hr remote coding contributor tracks focused on Dockerized bug reproduction and multi-file patches.',
+      'A closer look at remote coding contributor tracks focused on Dockerized bug reproduction and multi-file patches.',
     imageUrl: codeBenchmarkImg,
     imageAlt:
       'Mechanical keyboard and dual-monitor coding workstation under cool cyan rim lighting',
@@ -722,7 +722,7 @@ const BRIEFINGS: EditorialBriefing[] = [
     publishedAt: 'Nov 2026',
     title: 'Tagalog, Spanish & Japanese AI Training: Qualifying for Bilingual Tracks',
     excerpt:
-      'Why regional nuance, code-switching fluency, and cultural idiom checks open steady $25–$48/hr remote opportunities across APAC and LATAM.',
+      'Why regional nuance, code-switching fluency, and cultural idiom checks open remote opportunities across APAC and LATAM.',
     imageUrl: bilingualStudioImg,
     imageAlt:
       'Multilingual AI researcher with headphones and reference books in a navy-lit study',
@@ -918,7 +918,7 @@ const BRIEFINGS: EditorialBriefing[] = [
     publishedAt: 'Nov 2026',
     title: 'Breaking Into Remote Developer Relations With Interactive Demos',
     excerpt:
-      'How engineers transition into $120k–$175k remote DevRel roles by shipping reproducible starter kits and clear technical guides.',
+      'How engineers transition into remote DevRel roles by shipping reproducible starter kits and clear technical guides.',
     imageUrl: devrelStageImg,
     imageAlt:
       'Developer workshop desk with laptop and external display in a dark industrial loft',
@@ -1031,7 +1031,7 @@ const BRIEFINGS: EditorialBriefing[] = [
     publishedAt: 'Nov 2026',
     title: 'US 1099 Remote AI Contracting: Quarterly Tax & Rate Guide',
     excerpt:
-      'IRS Form 1040-ES safe-harbor deadlines, 15.3% SECA self-employment math, Schedule C deductions, and how to price $50–$95/hr contracts accurately.',
+      'IRS Form 1040-ES safe-harbor deadlines, 15.3% SECA self-employment math, Schedule C deductions, and how to price your contracts accurately.',
     imageUrl: globalInvoicingImg,
     imageAlt:
       'US remote contractor workstation organizing quarterly 1099 tax documents and invoices',
@@ -1102,7 +1102,7 @@ const BRIEFINGS: EditorialBriefing[] = [
     sections: [
       {
         heading: 'Translating USD Platform Rates Into CAD Purchasing Power',
-        body: 'A $40–$75 USD/hr AI training or engineering contract translates to roughly C$55–C$103/hr at 1 USD = 1.38 CAD. Use the CAD C$ toggle inside Finance & Docs to benchmark salaried Canadian offers against independent remote contracts accurately.',
+        body: 'An hourly contract paid in US dollars converts to a different Canadian-dollar figure depending on the exchange rate that day. Check the current rate, and use the CAD C$ toggle inside Finance & Docs to benchmark salaried Canadian offers against independent remote contracts accurately.',
       },
       {
         heading: 'Year-Round CRA Instalment & T2125 Readiness',
@@ -1836,7 +1836,7 @@ export const EditorialBriefings: React.FC<EditorialBriefingsProps> = ({
             Over the past eighteen months, frontier model laboratories and enterprise artificial intelligence teams have dramatically restructured how they source human intelligence. Early reinforcement learning from human feedback (RLHF) pipelines relied heavily on high-volume preference rankings where speed mattered more than specialized reasoning. Today, benchmark saturation on generic conversational prompts has pushed research teams toward complex, multi-step verification across software engineering, quantitative finance, legal citation checking, and clinical safety auditing.
           </p>
           <p>
-            For independent remote contributors across North America, Europe, and global talent hubs, this transition has created a clear compensation divide. Generalist annotation queues with minimal onboarding rarely exceed baseline rates, whereas domain-verified evaluation tracks consistently command $35 to $85+ per hour on transparent contractor retainers. Platforms and hiring partners increasingly screen candidates using structured diagnostic rubrics that measure failure-mode discovery, edge-case reproduction, and concise written justification rather than simple click-through throughput.
+            For independent remote contributors across North America, Europe, and global talent hubs, this transition has created a clear compensation divide. Generalist annotation queues with minimal onboarding rarely exceed baseline rates, whereas domain-verified evaluation tracks are often described as better paid, though rates vary by company and are never guaranteed. Platforms and hiring partners increasingly screen candidates using structured diagnostic rubrics that measure failure-mode discovery, edge-case reproduction, and concise written justification rather than simple click-through throughput.
           </p>
           <h3 className="font-display text-base font-bold text-slate-900 sm:text-lg">
             2. Multimodal Audio, Latency QA, and Real-Time Voice Agent Testing
@@ -1885,7 +1885,7 @@ export const EditorialBriefings: React.FC<EditorialBriefingsProps> = ({
               Daily Job Alerts
             </p>
             <p className="mt-1 text-sm font-semibold text-slate-900">
-              Never miss new $6–$85+/hr remote openings — follow PlanetAI Hub on YouTube, X, Facebook &amp; TikTok
+              Never miss new remote openings — follow PlanetAI Hub on YouTube, X, Facebook &amp; TikTok
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0">

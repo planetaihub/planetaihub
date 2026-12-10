@@ -145,7 +145,7 @@ const ACADEMY_SESSIONS: AcademyVideoSession[] = [
       'Timebox high-level diagramming to 15 minutes so you leave room for scaling deep dives.',
     ],
     relatedBriefingId: 'briefing-async-ops',
-    relatedBriefingTitle: 'Async-First Engineering: Writing Habits That Win $140k+ Distributed Offers',
+    relatedBriefingTitle: 'Async-First Engineering: Writing Habits That Win Distributed Offers',
     careerToolTarget: 'resume',
   },
   {
@@ -169,7 +169,7 @@ const ACADEMY_SESSIONS: AcademyVideoSession[] = [
       'Never reward verbose filler over concise, constraint-compliant precision.',
     ],
     relatedBriefingId: 'briefing-rlhf-evals',
-    relatedBriefingTitle: 'Inside $50/hr+ RLHF Rubrics: How Frontier Labs Grade Reasoning Chains',
+    relatedBriefingTitle: 'Inside RLHF Rubrics: How AI Labs Grade Reasoning Chains',
     careerToolTarget: 'rubric-voice',
   },
   {
@@ -185,7 +185,7 @@ const ACADEMY_SESSIONS: AcademyVideoSession[] = [
       'Supervised Fine-Tuning (SFT) establishes format and demonstration quality; preference pairs teach fine-grained boundary distinctions.',
       'Good rubrics break an open-ended prompt into binary verifiable criteria (format, constraints, accuracy, edge cases).',
       'Watch out for length bias—models often sound confident while sneaking subtle hallucinated APIs or fabricated citations.',
-      'Domain experts earn higher hourly bands ($45–$85/hr) by writing adversarial prompts that expose reasoning failures.',
+      'Domain experts can qualify for higher-paid work by writing adversarial prompts that expose reasoning failures.',
     ],
     actionChecklist: [
       'Run generated code snippets mentally or locally before marking a completion as "Fully Correct".',
@@ -193,7 +193,7 @@ const ACADEMY_SESSIONS: AcademyVideoSession[] = [
       'Keep a personal glossary of recurring rubric edge cases while onboarding onto a new annotation project.',
     ],
     relatedBriefingId: 'briefing-rlhf-evals',
-    relatedBriefingTitle: 'Inside $50/hr+ RLHF Rubrics: How Frontier Labs Grade Reasoning Chains',
+    relatedBriefingTitle: 'Inside RLHF Rubrics: How AI Labs Grade Reasoning Chains',
     careerToolTarget: 'rubric-voice',
   },
   {

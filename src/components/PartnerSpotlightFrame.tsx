@@ -38,7 +38,7 @@ function getPartnerTracks(
       {
         code: 'TRACK 01',
         title: 'AI Code & System Evaluation',
-        rate: '$75 – $120 / hr',
+        rate: 'See company site',
         detail:
           screeningFocus ||
           '20-min structured technical screen scoring quantified architecture & debugging impact.',
@@ -46,7 +46,7 @@ function getPartnerTracks(
       {
         code: 'TRACK 02',
         title: 'Reasoning & Rubric Calibration',
-        rate: '$65 – $105 / hr',
+        rate: 'See company site',
         detail:
           'Multi-step boundary case audits and frontier research model preference grading.',
       },
@@ -65,7 +65,7 @@ function getPartnerTracks(
       {
         code: 'TRACK 01',
         title: 'Coding & STEM Evaluation',
-        rate: '$40 – $65 / hr',
+        rate: 'See company site',
         detail:
           screeningFocus ||
           'Baseline domain qualifier in TypeScript, Python, SQL, or applied mathematics.',
@@ -73,7 +73,7 @@ function getPartnerTracks(
       {
         code: 'TRACK 02',
         title: 'SxS Factuality & Rubric Review',
-        rate: '$35 – $55 / hr',
+        rate: 'See company site',
         detail:
           'Side-by-side LLM response ranking with rigorous citation and logic checks.',
       },
@@ -91,7 +91,7 @@ function getPartnerTracks(
     {
       code: 'TRACK 01',
       title: 'AI Coding & RLHF Benchmarking',
-      rate: '$50 – $85 / hr',
+      rate: 'See company site',
       detail:
         screeningFocus ||
         '5-min async technical walkthrough evaluating Python, TypeScript & API trade-offs.',
@@ -99,14 +99,14 @@ function getPartnerTracks(
     {
       code: 'TRACK 02',
       title: 'Full-Stack & LLM Systems Engineering',
-      rate: '$60 – $95 / hr',
+      rate: 'See company site',
       detail:
         'Production React, Node.js, RAG architecture & latency optimization for AI product teams.',
     },
     {
       code: 'TRACK 03',
       title: 'Domain Expert Model Evaluation',
-      rate: '$45 – $75 / hr',
+      rate: 'See company site',
       detail:
         'High-signal code audits, reasoning verification & structured preference grading.',
     },
