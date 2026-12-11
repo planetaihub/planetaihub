@@ -9,6 +9,7 @@ import {
   Mic,
   RotateCcw,
   Sparkles,
+  Wand2,
 } from 'lucide-react';
 import type { ApplicationStatus, TrackedJobEntry } from '../../types';
 import type {
@@ -20,6 +21,7 @@ import { EmailDrafterTool } from './career/EmailDrafterTool';
 import { InterviewPrepTool } from './career/InterviewPrepTool';
 import { ResumeBuilderTool } from './career/ResumeBuilderTool';
 import { RolePrepHubTool } from './career/RolePrepHubTool';
+import { PromptBuilderTool } from './career/PromptBuilderTool';
 import { RubricSimulatorTool } from './career/RubricSimulatorTool';
 import { VoiceSampleTool } from './career/VoiceSampleTool';
 
@@ -49,6 +51,7 @@ const CAREER_TOOLS: Array<{
   { id: 'interview', label: 'Mock Interview Script', Icon: MessageSquare },
   { id: 'email', label: 'Quick Email Drafter', Icon: Mail },
   { id: 'rubric-voice', label: 'Rubric & Voice Prep', Icon: Mic },
+  { id: 'prompt-builder', label: 'AI Prompt Builder', Icon: Wand2 },
   { id: 'tracker', label: 'Application Tracker', Icon: ClipboardCheck },
 ];
 
@@ -246,6 +249,8 @@ export const CareerStudioTab: React.FC<CareerStudioTabProps> = ({
         )}
 
         {activeTool === 'email' && <EmailDrafterTool />}
+
+        {activeTool === 'prompt-builder' && <PromptBuilderTool />}
 
         {activeTool === 'rubric-voice' && (
           <div className="space-y-10">

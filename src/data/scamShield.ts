@@ -47,3 +47,29 @@ export const IF_HAPPENED: string[] = [
   'Report it to the platform where you found it, and to your national consumer-protection or police cybercrime service. In the US you can report at reportfraud.ftc.gov.',
   'Warn friends and family, and be wary of "recovery" services that contact you afterwards, as they are often scams too.',
 ];
+
+export type ScanSeverity = 'critical' | 'warning';
+
+export interface ScanRule {
+  id: string;
+  severity: ScanSeverity;
+  reason: string;
+  patterns: RegExp[];
+}
+
+/** Keyword rules for the paste-a-message scanner. Matching is case-insensitive. */
+export const SCAN_RULES: ScanRule[] = [
+  { id: 'fee', severity: 'critical', reason: 'Asks you to pay a fee (registration, training, "starter kit", background check or similar). Real employers do not charge you to be hired.', patterns: [/upfront fee/i, /up-front fee/i, /registration fee/i, /training fee/i, /pay (a |the )?(small )?(fee|deposit)/i, /processing fee/i, /starter kit/i, /refundable (fee|deposit)/i] },
+  { id: 'equipment', severity: 'critical', reason: 'Asks you to buy equipment, or sends a cheque to buy equipment. This is a well-known fake-cheque scam.', patterns: [/buy (your |the )?(own )?equipment/i, /purchase (your |the )?(own )?(equipment|laptop|software)/i, /cheque|check (will be|is) (sent|mailed)/i, /equipment (check|cheque|reimbursement)/i, /deposit(ed)? the (check|cheque)/i] },
+  { id: 'payment', severity: 'critical', reason: 'Mentions gift cards, crypto or wire transfers for payment. Legitimate employers do not ask for these.', patterns: [/gift ?cards?/i, /bitcoin|crypto(currency)?|usdt|ethereum/i, /western union|moneygram|wire transfer/i] },
+  { id: 'deposit', severity: 'critical', reason: 'Asks you to deposit your own money to unlock tasks, earnings or withdrawals.', patterns: [/deposit.{0,40}(unlock|withdraw|task)/i, /recharge.{0,30}(account|task)/i, /top.?up.{0,30}(account|task)/i, /complete .{0,20}tasks? to (unlock|withdraw)/i] },
+  { id: 'id', severity: 'critical', reason: 'Asks for ID, bank login, card or one-time codes before any real hiring process.', patterns: [/send (me )?(a )?(photo|copy|picture) of (your )?(id|passport|driver)/i, /bank (login|password|details|account number)/i, /card (number|details)/i, /(otp|verification code|one.?time (code|password))/i, /social security/i] },
+  { id: 'telegram', severity: 'warning', reason: 'Interview or work happens only on Telegram or a chat app, with no video call or company email.', patterns: [/telegram/i, /interview (via|on|through) (whatsapp|signal|text)/i, /whatsapp only/i, /contact (us|me|hr) (on|via) whatsapp/i, /text (us|me) at/i] },
+  { id: 'guarantee', severity: 'warning', reason: 'Promises guaranteed or very high income for simple work.', patterns: [/guarantee(d)? (daily |weekly |monthly )?(income|pay|earnings|salary)/i, /earn \$?\d[\d,]*\s*(\/|per|a)\s*(day|daily)/i, /no experience (needed|required).{0,40}(start|earn)/i, /make \$?\d[\d,]*.{0,20}(per day|daily|from home)/i, /risk.?free/i] },
+  { id: 'urgent', severity: 'warning', reason: 'Pressures you to act immediately or keep it secret.', patterns: [/act (now|immediately|fast)/i, /offer expires/i, /reply (now|immediately|asap)/i, /limited (spots|slots|positions)/i, /do not tell anyone/i, /confidential.{0,20}do not share/i, /within 24 hours/i] },
+  { id: 'cold', severity: 'warning', reason: 'Says you are hired without an interview or application.', patterns: [/you (have been|are|were) (selected|hired|chosen)/i, /no interview (needed|required)/i, /hired (immediately|on the spot)/i, /congratulations.{0,40}(selected|hired|offer)/i] },
+  { id: 'freemail', severity: 'warning', reason: 'The recruiter uses a free email address (Gmail, Outlook and similar). Check the company\'s own careers page.', patterns: [/[\w.+-]+@(gmail|yahoo|outlook|hotmail|proton(mail)?|icloud)\.[a-z]+/i] },
+];
+
+export const SCAN_SAMPLE =
+  'Congratulations, you have been selected! No interview needed. Earn guaranteed $300 daily from home. Message our HR manager on Telegram today and pay a small registration fee to start.';

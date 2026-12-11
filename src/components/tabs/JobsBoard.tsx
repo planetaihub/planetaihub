@@ -1,3 +1,4 @@
+import { detectRegionFromTimeZone } from '../../utils/regionDetect';
 import { ExampleListingNotice } from '../ExampleListingNotice';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
@@ -94,6 +95,10 @@ const ROLE_TYPES: Array<'All' | JobRoleLevel> = [
   'Freelance',
   'Part-time',
 ];
+
+type JobScope = 'worldwide' | 'regional' | 'all';
+
+const HIGHLIGHT_KEY = 'planetai_highlight_my_region';
 
 const REGIONS: Array<'All' | RemoteRegion> = [
   'All',
@@ -220,6 +225,28 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
   const [selectedRegion, setSelectedRegion] = useState<'All' | RemoteRegion>(
     'All'
   );
+  const [scope, setScope] = useState<JobScope>('worldwide');
+  const myRegion = useMemo(() => detectRegionFromTimeZone(), []);
+  const [highlightMine, setHighlightMine] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem(HIGHLIGHT_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+  const toggleHighlight = () => {
+    setHighlightMine((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(HIGHLIGHT_KEY, next ? '1' : '0');
+      } catch {
+        /* storage unavailable */
+      }
+      return next;
+    });
+  };
+  const isMyRegionJob = (job: { region: RemoteRegion }) =>
+    Boolean(myRegion && myRegion.matches.includes(job.region));
   const [selectedTier, setSelectedTier] = useState<PayTierFilterKey>('all');
   const [minHourlyUsd, setMinHourlyUsd] = useState<number>(0);
   const [sortBy, setSortBy] = useState<'curated' | 'highest-pay' | 'lowest-pay'>(
@@ -481,6 +508,16 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
       if (selectedRegion !== 'All' && job.region !== selectedRegion) {
         return false;
       }
+      if (viewMode !== 'saved') {
+        const effectiveScope: JobScope =
+          tier1UsCaUkOnly || apacFriendlyOnly ? 'all' : scope;
+        if (effectiveScope === 'worldwide' && job.region !== 'Worldwide') {
+          return false;
+        }
+        if (effectiveScope === 'regional' && job.region === 'Worldwide') {
+          return false;
+        }
+      }
       if (minHourlyUsd > 0 && resolveHourlyCeiling(job) < minHourlyUsd) {
         return false;
       }
@@ -539,8 +576,17 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
 
     const safeMatched = Array.isArray(matched) ? matched : [];
     // Show a different company in each card, with no repeats near each other
-    return spreadByCompany(safeMatched);
+    const spread = spreadByCompany(safeMatched);
+    if (highlightMine && myRegion) {
+      const mine = spread.filter((j) => myRegion.matches.includes(j.region));
+      const rest = spread.filter((j) => !myRegion.matches.includes(j.region));
+      return [...mine, ...rest];
+    }
+    return spread;
   }, [
+    scope,
+    highlightMine,
+    myRegion,
     allJobs,
     searchQuery,
     selectedTier,
@@ -570,6 +616,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
     apacFriendlyOnly;
 
   const resetFilters = () => {
+    setScope('worldwide');
     setSearchQuery('');
     setSelectedTier('all');
     setSelectedCategory('All');
@@ -1171,6 +1218,67 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
           </div>
         </div>
 
+        {/* Region scope pills (Worldwide is the default view) */}
+        <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div role="group" aria-label="Job region scope" className="flex flex-wrap gap-2">
+            {(
+              [
+                { key: 'worldwide', label: 'Worldwide (Default)' },
+                { key: 'regional', label: 'Local / Regional' },
+                { key: 'all', label: 'All Jobs' },
+              ] as Array<{ key: JobScope; label: string }>
+            ).map((pill) => {
+              const active = viewMode !== 'saved' && scope === pill.key;
+              return (
+                <button
+                  key={pill.key}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    setScope(pill.key);
+                    setSelectedRegion('All');
+                    if (viewMode !== 'all') onChangeViewMode('all');
+                    setCurrentPage(1);
+                  }}
+                  className={`min-h-[36px] rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                    active
+                      ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white'
+                      : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+                  }`}
+                >
+                  {pill.label}
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              aria-pressed={viewMode === 'saved'}
+              onClick={() => {
+                onChangeViewMode('saved');
+                setCurrentPage(1);
+              }}
+              className={`min-h-[36px] rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                viewMode === 'saved'
+                  ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white'
+                  : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+              }`}
+            >
+              My Saved Jobs ({safeSavedJobIds.length})
+            </button>
+          </div>
+          {myRegion && (
+            <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-600">
+              <input
+                type="checkbox"
+                checked={highlightMine}
+                onChange={toggleHighlight}
+                className="h-4 w-4 rounded border-slate-300"
+              />
+              Highlight jobs in my region ({myRegion.label})
+            </label>
+          )}
+        </div>
+
         {/* Pay-Tier Filter Pills (All Roles 250 -> Specialist $50+/hr) + No Experience Toggle */}
         <div
           aria-label="Filter by pay tier and experience"
@@ -1274,7 +1382,11 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
               aria-label="Filter by remote region"
               value={selectedRegion}
               onChange={(e) =>
-                setSelectedRegion(e.target.value as 'All' | RemoteRegion)
+                {
+                  const next = e.target.value as 'All' | RemoteRegion;
+                  setSelectedRegion(next);
+                  if (next !== 'All' && next !== 'Worldwide') setScope('all');
+                }
               }
               className="input-obsidian h-11 w-full px-3 text-sm font-medium"
             >
@@ -1504,6 +1616,19 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
                               </p>
 
                               <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                                <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
+                                  {job.region === 'Worldwide' ? 'Global' : job.region}
+                                  {(() => {
+                                    const pay = String(job.payRange || '').trim();
+                                    if (!pay || !/\d/.test(pay)) return '';
+                                    return ` • ${pay}${pay.includes('$') && !/usd/i.test(pay) ? ' USD' : ''}`;
+                                  })()}
+                                </span>
+                                {highlightMine && isMyRegionJob(job) && (
+                                  <span className="rounded-md border border-blue-300 bg-blue-100 px-2 py-0.5 text-[11px] font-semibold text-[#1D4ED8]">
+                                    In your region
+                                  </span>
+                                )}
                                 <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600">
                                   {job.location}
                                 </span>

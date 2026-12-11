@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { AlertTriangle, CheckCircle2, ShieldAlert } from 'lucide-react';
 import { IF_HAPPENED, RED_FLAGS, SCAM_TYPES, VERIFY_STEPS } from '../../data/scamShield';
 import { AdBanner } from '../AdBanner';
+import { ScamMessageScanner } from '../ScamMessageScanner';
 
 interface ScamShieldTabProps {
   onOpenEducation?: () => void;
@@ -85,6 +86,8 @@ export const ScamShieldTab: React.FC<ScamShieldTabProps> = ({ onOpenEducation, o
           </div>
         </div>
       </div>
+
+      <ScamMessageScanner />
 
       <AdBanner />
 

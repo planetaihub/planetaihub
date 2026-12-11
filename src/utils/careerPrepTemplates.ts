@@ -9,6 +9,7 @@ export type CareerToolId =
   | 'interview'
   | 'email'
   | 'rubric-voice'
+  | 'prompt-builder'
   | 'tracker';
 
 export type InterviewRoleTrack =
