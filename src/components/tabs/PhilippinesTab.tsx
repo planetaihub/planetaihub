@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { MapPin } from 'lucide-react';
 import { PH_FAQ, PH_INTRO, PH_SECTIONS } from '../../data/philippines';
 import { AdBanner } from '../AdBanner';
+import { PhilippinesJobs } from '../PhilippinesJobs';
 
 interface PhilippinesTabProps {
   onOpenPhRoles?: () => void;
@@ -73,6 +74,7 @@ export const PhilippinesTab: React.FC<PhilippinesTabProps> = ({
             </button>
           </div>
           <nav aria-label="On this page" className="flex flex-wrap gap-x-4 gap-y-1 pt-2 text-sm">
+            <a href="#ph-jobs" className="font-semibold text-[#1D4ED8] hover:underline">Jobs in the Philippines</a>
             {PH_SECTIONS.map((s) => (
               <a key={s.id} href={`#${s.id}`} className="font-semibold text-[#1D4ED8] hover:underline">
                 {s.heading}
@@ -81,6 +83,8 @@ export const PhilippinesTab: React.FC<PhilippinesTabProps> = ({
           </nav>
         </div>
       </div>
+
+      <PhilippinesJobs />
 
       {PH_SECTIONS.map((s, idx) => (
         <React.Fragment key={s.id}>
