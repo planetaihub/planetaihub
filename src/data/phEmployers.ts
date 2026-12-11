@@ -1,4 +1,10 @@
-export type PhEmployerGroup = 'CX & BPO' | 'IT & shared services' | 'Banking & finance';
+export type PhEmployerGroup =
+  | 'CX & BPO'
+  | 'IT & shared services'
+  | 'Banking & finance'
+  | 'Remote-first & virtual staffing'
+  | 'Regional hubs'
+  | 'Global in-house centers';
 
 export interface PhEmployer {
   name: string;
@@ -35,4 +41,54 @@ export const PH_EMPLOYERS: PhEmployer[] = [
   { name: 'Synchrony', domain: 'synchrony.com', careers: 'https://www.synchronycareers.com/about-us-philippines', group: 'Banking & finance', blurb: 'Consumer financial services. Philippines careers page.' },
   { name: 'ING', domain: 'ing.com', careers: 'https://ing.com/', group: 'Banking & finance', blurb: 'Global bank. Look for Careers on its site.' },
   { name: 'Wells Fargo', domain: 'wellsfargo.com', careers: 'https://www.wellsfargojobs.com/en/', group: 'Banking & finance', blurb: 'Financial services company.' },
+  { name: 'TDCX', domain: 'tdcx.com', careers: 'https://www.tdcx.com/careers/', group: 'CX & BPO', blurb: 'Customer experience and digital services.' },
+  { name: 'Inspiro', domain: 'inspiro.com', careers: 'https://www.inspiro.com/careers/', group: 'CX & BPO', blurb: 'Customer experience outsourcing.' },
+  { name: 'Afni', domain: 'afni.com', careers: 'https://afnicareers.com/', group: 'CX & BPO', blurb: 'Customer care and business process services.' },
+  { name: 'Startek', domain: 'startek.com', careers: 'https://www.startek.com/careers/', group: 'CX & BPO', blurb: 'Customer experience and business process services.' },
+  { name: 'IBEX', domain: 'ibex.co', careers: 'https://www.ibex.co/careers', group: 'CX & BPO', blurb: 'Customer engagement and support services.' },
+  { name: 'Transcom', domain: 'transcom.com', careers: 'https://www.transcom.com/', group: 'CX & BPO', blurb: 'Customer experience outsourcing. Look for Careers on its site.' },
+  { name: '24/7.ai', domain: '247.ai', careers: 'https://www.247.ai/careers', group: 'CX & BPO', blurb: 'Customer experience and AI-powered support.' },
+  { name: 'SupportZebra', domain: 'supportzebra.com', careers: 'https://supportzebra.com/', group: 'CX & BPO', blurb: 'Customer support outsourcing. Look for Careers on its site.' },
+  { name: 'SixEleven Global Teleservices', domain: 'sixelevenbpo.com', careers: 'https://www.sixelevenbpo.com/careers/', group: 'CX & BPO', blurb: 'Customer support and business process outsourcing.' },
+  { name: 'ePerformax', domain: 'eperformax.com', careers: 'https://eperformax.com/', group: 'CX & BPO', blurb: 'Customer experience outsourcing. Look for Careers on its site.' },
+  { name: 'Sagility', domain: 'sagilityhealth.com', careers: 'https://career.sagilityhealth.com/ph/en', group: 'IT & shared services', blurb: 'Healthcare business services. Philippines careers page.' },
+  { name: 'Cardinal Health', domain: 'cardinalhealth.com', careers: 'https://www.cardinalhealthphilippines.jobs/', group: 'IT & shared services', blurb: 'Healthcare services and products. Philippines jobs site.' },
+  { name: 'Access Healthcare', domain: 'accesshealthcare.com', careers: 'https://www.accesshealthcare.com/careers/manila-job-openings', group: 'IT & shared services', blurb: 'Healthcare and finance back-office services. Manila openings page.' },
+  { name: 'EXL Service', domain: 'exlservice.com', careers: 'https://www.exlservice.com/', group: 'IT & shared services', blurb: 'Analytics and operations services. Look for Careers on its site.' },
+  { name: 'WNS', domain: 'wns.com', careers: 'https://www.wnscareers.com/', group: 'IT & shared services', blurb: 'Business process management services.' },
+  { name: 'Infosys BPM', domain: 'infosys.com', careers: 'https://www.infosys.com/careers/', group: 'IT & shared services', blurb: 'Technology and business process services.' },
+  { name: 'Tata Consultancy Services', domain: 'tcs.com', careers: 'https://www.tcs.com/careers', group: 'IT & shared services', blurb: 'IT services and consulting.' },
+  { name: 'Capgemini', domain: 'capgemini.com', careers: 'https://www.capgemini.com/careers/', group: 'IT & shared services', blurb: 'Technology and consulting services.' },
+  { name: 'HCLTech', domain: 'hcltech.com', careers: 'https://www.hcltech.com/careers', group: 'IT & shared services', blurb: 'IT services and engineering.' },
+  { name: 'QBE', domain: 'qbe.com', careers: 'https://www.qbe.com/careers', group: 'Banking & finance', blurb: 'Insurance group with a shared services centre in the Philippines.' },
+  { name: 'Deutsche Bank', domain: 'db.com', careers: 'https://careers.db.com/', group: 'Banking & finance', blurb: 'Global bank. Its Philippines services entity is Deutsche Knowledge Services.' },
+  { name: 'HSBC', domain: 'hsbc.com', careers: 'https://www.hsbc.com/careers', group: 'Banking & finance', blurb: 'Global bank with operations in the Philippines.' },
+  { name: 'MicroSourcing', domain: 'microsourcing.com', careers: 'https://www.microsourcing.com/roles-teams', group: 'CX & BPO', blurb: 'Dedicated remote and on-site staffing for overseas companies.' },
+  { name: 'Booth & Partners', domain: 'boothandpartners.com', careers: 'https://boothandpartners.com/careers/', group: 'CX & BPO', blurb: 'Outsourced staffing and support teams.' },
+  { name: 'StaffVirtual', domain: 'staffvirtual.com', careers: 'https://www.staffvirtual.com/careers/', group: 'Remote-first & virtual staffing', blurb: 'Virtual staffing for overseas clients.' },
+  { name: 'Emapta', domain: 'emapta.com', careers: 'https://emapta.com/', group: 'Remote-first & virtual staffing', blurb: 'Remote staffing. Look for Careers on its site.' },
+  { name: 'Outsourced Philippines', domain: 'outsourced.ph', careers: 'https://outsourced.ph/jobs/', group: 'Remote-first & virtual staffing', blurb: 'Outsourcing and staffing. Jobs page.' },
+  { name: 'Satellite Office', domain: 'satelliteoffice.com', careers: 'https://careers.satelliteoffice.com/', group: 'Remote-first & virtual staffing', blurb: 'Remote staffing and outsourcing. Careers site.' },
+  { name: 'Cyberbacker', domain: 'cyberbacker.ph', careers: 'https://cyberbacker.ph/', group: 'Remote-first & virtual staffing', blurb: 'Virtual assistant staffing. Look for Careers on its site.' },
+  { name: 'Athena', domain: 'athenago.com', careers: 'https://athenago.com/', group: 'Remote-first & virtual staffing', blurb: 'Executive assistant services. Look for Careers on its site.' },
+  { name: 'Remote CoWorker', domain: 'remotecoworker.com', careers: 'https://remotecoworker.com/', group: 'Remote-first & virtual staffing', blurb: 'Remote staffing. Look for Careers on its site.' },
+  { name: 'Virtual Coworker', domain: 'virtualcoworker.com.ph', careers: 'https://virtualcoworker.com.ph/', group: 'Remote-first & virtual staffing', blurb: 'Virtual staffing. Look for Careers on its site.' },
+  { name: 'MyOutDesk', domain: 'myoutdesk.ph', careers: 'https://www.myoutdesk.ph/', group: 'Remote-first & virtual staffing', blurb: 'Virtual assistant staffing. Look for Careers on its site.' },
+  { name: 'Pepper Virtual Assistants', domain: 'pepperva.com', careers: 'https://pepperva.com/', group: 'Remote-first & virtual staffing', blurb: 'Virtual assistant services. Look for Careers on its site.' },
+  { name: 'VA Hub PH', domain: 'vahubph.com', careers: 'https://vahubph.com/', group: 'Remote-first & virtual staffing', blurb: 'Virtual assistant services. Look for Careers on its site.' },
+  { name: 'Linkserve Solutions', domain: 'linkservesolutions.com', careers: 'https://linkservesolutions.com/', group: 'Regional hubs', blurb: 'BPO with a site in Batangas. Look for Careers on its site.' },
+  { name: 'ResultsCX', domain: 'resultscx.com', careers: 'https://resultscx.com/', group: 'Regional hubs', blurb: 'Customer experience company with sites in Batangas, Laguna and Metro Manila.' },
+  { name: 'Clark Outsourcing', domain: 'clarkoutsourcing.com', careers: 'https://clarkoutsourcing.com/', group: 'Regional hubs', blurb: 'BPO with sites in Pampanga and Bacolod. Look for Careers on its site.' },
+  { name: 'Logix BPO', domain: 'logixbpo.com', careers: 'https://logixbpo.com/', group: 'Regional hubs', blurb: 'BPO with sites in Laguna, Cebu and Davao. Look for Careers on its site.' },
+  { name: 'FirstBPO', domain: 'firstbpo.com', careers: 'https://ph.jobstreet.com/bpo-companies-jobs/in-Laguna-Calabarzon', group: 'Regional hubs', blurb: 'BPO in San Pablo City, Laguna. Link opens a JobStreet listing page for the area.' },
+  { name: 'Manulife Business Processing Services', domain: 'manulife.com', careers: 'https://www.manulife.com/', group: 'Global in-house centers', blurb: 'Insurance and wealth group\'s business processing centre. Look for Careers on its site.' },
+  { name: 'Sun Life Global Solutions', domain: 'sunlife.com', careers: 'https://www.sunlife.com/', group: 'Global in-house centers', blurb: 'Insurance and wealth group\'s global solutions centre. Look for Careers on its site.' },
+  { name: 'BHP Shared Services', domain: 'bhp.com', careers: 'https://www.bhp.com/', group: 'Global in-house centers', blurb: 'Mining company\'s shared services centre. Look for Careers on its site.' },
+  { name: 'Unilever Global Services', domain: 'unilever.com', careers: 'https://www.unilever.com/', group: 'Global in-house centers', blurb: 'Consumer goods group\'s global services centre. Look for Careers on its site.' },
+  { name: 'Ingram Micro', domain: 'ingrammicro.com', careers: 'https://www.ingrammicro.com/', group: 'Global in-house centers', blurb: 'Technology distributor with a Philippines operations centre. Look for Careers on its site.' },
+  { name: 'IQVIA', domain: 'iqvia.com', careers: 'https://www.iqvia.com/', group: 'Global in-house centers', blurb: 'Healthcare data and research company with a Philippines operations centre. Look for Careers on its site.' },
+  { name: 'NTT DATA', domain: 'nttdata.com', careers: 'https://www.nttdata.com/', group: 'Global in-house centers', blurb: 'IT services company. Look for Careers on its site.' },
+  { name: 'DXC Technology', domain: 'dxc.com', careers: 'https://dxc.com/', group: 'Global in-house centers', blurb: 'IT services company. Look for Careers on its site.' },
+  { name: 'TELUS Health', domain: 'telushealth.com', careers: 'https://www.telushealth.com/', group: 'Global in-house centers', blurb: 'Digital health company. Look for Careers on its site.' },
+  { name: 'Vestas', domain: 'vestas.com', careers: 'https://www.vestas.com/', group: 'Global in-house centers', blurb: 'Wind energy company with a shared service centre. Look for Careers on its site.' },
 ];

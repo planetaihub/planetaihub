@@ -1,11 +1,21 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { PH_EMPLOYERS, type PhEmployerGroup } from '../data/phEmployers';
 import { BrandAvatar } from './BrandAvatar';
 
-const GROUPS: PhEmployerGroup[] = ['CX & BPO', 'IT & shared services', 'Banking & finance'];
+const GROUPS: PhEmployerGroup[] = [
+  'CX & BPO',
+  'IT & shared services',
+  'Banking & finance',
+  'Remote-first & virtual staffing',
+  'Regional hubs',
+  'Global in-house centers',
+];
+const LIMIT = 9;
 
-export const PhilippinesEmployers: React.FC = () => (
+export const PhilippinesEmployers: React.FC = () => {
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+  return (
   <div id="ph-employers" className="scroll-mt-24 space-y-6">
     <div className="max-w-3xl space-y-1">
       <h2 className="font-display text-2xl font-bold text-slate-900">Companies that hire in the Philippines</h2>
@@ -13,11 +23,14 @@ export const PhilippinesEmployers: React.FC = () => (
         A starting list of large employers with Philippine operations. Each button opens the company&apos;s own careers page, where you can filter by country or city. We do not list their openings or pay, because those change often and only the company knows them. Roles can be on-site, hybrid or remote, so read each posting. Always apply on the official site and never pay to be hired.
       </p>
     </div>
-    {GROUPS.map((g) => (
+    {GROUPS.map((g) => {
+      const all = PH_EMPLOYERS.filter((e) => e.group === g);
+      const shown = open[g] ? all : all.slice(0, LIMIT);
+      return (
       <div key={g} className="space-y-3">
         <h3 className="text-sm font-bold uppercase tracking-wide text-slate-500">{g}</h3>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {PH_EMPLOYERS.filter((e) => e.group === g).map((e) => (
+          {shown.map((e) => (
             <li key={e.name} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
               <div className="flex items-center gap-3">
                 <BrandAvatar name={e.name} domain={e.domain} size="md" />
@@ -35,7 +48,18 @@ export const PhilippinesEmployers: React.FC = () => (
             </li>
           ))}
         </ul>
+        {all.length > LIMIT && (
+          <button
+            type="button"
+            onClick={() => setOpen((o) => ({ ...o, [g]: !o[g] }))}
+            className="min-h-[44px] rounded-full border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+          >
+            {open[g] ? 'Show fewer' : `Show all ${all.length}`}
+          </button>
+        )}
       </div>
-    ))}
+      );
+    })}
   </div>
-);
+  );
+};
