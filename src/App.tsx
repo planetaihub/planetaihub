@@ -1191,6 +1191,21 @@ export default function App() {
 
       <OfflineIndicator />
 
+      {/* Brand header banner */}
+      <div className="no-print bg-slate-950">
+        <img
+          src="/images/header-banner.jpg"
+          srcSet="/images/header-banner-sm.jpg 860w, /images/header-banner.jpg 1720w"
+          sizes="100vw"
+          width={1720}
+          height={570}
+          alt="PlanetAI Hub: where human meets AI. Free remote AI careers, editorial briefings, developer tools and finance tools."
+          fetchPriority="high"
+          decoding="async"
+          className="mx-auto block h-auto w-full max-w-[1720px]"
+        />
+      </div>
+
       {/* 1. HOMEPAGE HERO: EDUCATIONAL VIDEO */}
       <HomeHero
         onBrowseJobs={() => scrollToElement('jobs-directory-list', 80)}
