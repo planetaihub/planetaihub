@@ -88,6 +88,9 @@ const ProductivityTab = lazyWithReload(() =>
 const ScamShieldTab = lazyWithReload(() =>
   import('./components/tabs/ScamShieldTab').then((m) => ({ default: m.ScamShieldTab }))
 );
+const PhilippinesTab = lazyWithReload(() =>
+  import('./components/tabs/PhilippinesTab').then((m) => ({ default: m.PhilippinesTab }))
+);
 const RemoteWorkTab = lazyWithReload(() =>
   import('./components/tabs/RemoteWorkTab').then((m) => ({ default: m.RemoteWorkTab }))
 );
@@ -111,7 +114,7 @@ const EditorialBriefings = lazyWithReload(() =>
 );
 
 const TOOL_GROUPS: Array<{ title: string; tabs: TabId[] }> = [
-  { title: 'Jobs & career', tabs: ['jobs', 'career-studio', 'live-earning', 'remote-work'] },
+  { title: 'Jobs & career', tabs: ['jobs', 'career-studio', 'live-earning', 'remote-work', 'philippines'] },
   { title: 'Learn', tabs: ['ai-education', 'video-academy', 'va-academy', 'editorial-briefings'] },
   { title: 'Work tools', tabs: ['ai-assistants', 'dev-tools', 'workspace-studio', 'productivity'] },
   { title: 'Money & wellbeing', tabs: ['finance-docs', 'security-vault', 'scam-shield', 'health-weather'] },
@@ -176,6 +179,10 @@ const normalizeRouteToTab = (routeCandidate: string): RouteResolution => {
 
   if (clean.startsWith('scam-shield') || clean === 'scams') {
     return { tab: 'scam-shield' };
+  }
+
+  if (clean.startsWith('philippines') || clean === 'ph') {
+    return { tab: 'philippines' };
   }
 
   if (clean.startsWith('remote-work') || clean === 'remote') {
@@ -1022,6 +1029,20 @@ export default function App() {
               setJobViewMode('all');
               handleSelectTab('jobs');
             }}
+          />
+        );
+      case 'philippines':
+        return (
+          <PhilippinesTab
+            onOpenPhRoles={() => {
+              setJobViewMode('all');
+              handleSelectTab('jobs');
+              window.history.pushState({}, '', '/jobs?region=ph');
+              window.dispatchEvent(new PopStateEvent('popstate'));
+            }}
+            onOpenScamShield={() => handleSelectTab('scam-shield')}
+            onOpenRemoteWork={() => handleSelectTab('remote-work')}
+            onOpenFinance={() => handleSelectTab('finance-docs')}
           />
         );
       case 'remote-work':

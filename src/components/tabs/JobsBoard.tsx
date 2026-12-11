@@ -96,7 +96,20 @@ const ROLE_TYPES: Array<'All' | JobRoleLevel> = [
   'Part-time',
 ];
 
-type JobScope = 'worldwide' | 'regional' | 'all';
+type JobScope = 'worldwide' | 'regional' | 'all' | 'ph';
+
+const isPhFriendly = (job: { location: string; region: RemoteRegion }) => {
+  if (job.region === 'Worldwide' || job.region === 'APAC') return true;
+  const loc = String(job.location || '').toLowerCase();
+  return (
+    loc.includes('philippines') ||
+    loc.includes('worldwide') ||
+    loc.includes('global') ||
+    loc.includes('apac') ||
+    loc.includes('asia') ||
+    /\bph\b/.test(loc)
+  );
+};
 
 const HIGHLIGHT_KEY = 'planetai_highlight_my_region';
 
@@ -225,7 +238,24 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
   const [selectedRegion, setSelectedRegion] = useState<'All' | RemoteRegion>(
     'All'
   );
-  const [scope, setScope] = useState<JobScope>('worldwide');
+  const [scope, setScope] = useState<JobScope>(() => {
+    try {
+      return new URLSearchParams(window.location.search).get('region') === 'ph' ? 'ph' : 'worldwide';
+    } catch {
+      return 'worldwide';
+    }
+  });
+  useEffect(() => {
+    const onPop = () => {
+      try {
+        if (new URLSearchParams(window.location.search).get('region') === 'ph') setScope('ph');
+      } catch {
+        /* ignore */
+      }
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
   const myRegion = useMemo(() => detectRegionFromTimeZone(), []);
   const [highlightMine, setHighlightMine] = useState<boolean>(() => {
     try {
@@ -515,6 +545,9 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
           return false;
         }
         if (effectiveScope === 'regional' && job.region === 'Worldwide') {
+          return false;
+        }
+        if (effectiveScope === 'ph' && !isPhFriendly(job)) {
           return false;
         }
       }
@@ -1225,6 +1258,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
               [
                 { key: 'worldwide', label: 'Worldwide (Default)' },
                 { key: 'regional', label: 'Local / Regional' },
+                { key: 'ph', label: 'Philippines-friendly' },
                 { key: 'all', label: 'All Jobs' },
               ] as Array<{ key: JobScope; label: string }>
             ).map((pill) => {

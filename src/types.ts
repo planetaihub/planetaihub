@@ -12,6 +12,7 @@ export type TabId =
   | 'ai-education'
   | 'scam-shield'
   | 'remote-work'
+  | 'philippines'
   | 'security-vault'
   | 'editorial-briefings'
   | 'workspace-studio';

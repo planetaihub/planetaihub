@@ -19,6 +19,7 @@ import {
   GraduationCap,
   ShieldAlert,
   Laptop,
+  MapPin,
 } from 'lucide-react';
 import type { TabId } from '../types';
 import { PWAInstallButton, ShareAppButton } from './PWAInstallBanner';
@@ -95,6 +96,13 @@ export const TABS: NavTabItem[] = [
     desktopLabel: 'Scam Shield',
     shortLabel: 'Scams',
     icon: ShieldAlert,
+  },
+  {
+    id: 'philippines',
+    label: 'Philippines Guide',
+    desktopLabel: 'Philippines Guide',
+    shortLabel: 'PH',
+    icon: MapPin,
   },
   {
     id: 'remote-work',

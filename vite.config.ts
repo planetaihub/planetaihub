@@ -7,7 +7,7 @@ import {LEGAL_SEO_DATA, SUITE_SEO_DATA} from './src/data/seo';
 import {AI_LESSONS, lessonSeo} from './src/data/aiEducation';
 import {applyPageMeta} from './src/utils/prerenderMeta';
 import {REFERENCE_PAGES, refPath, refSeo} from './src/data/aiReference';
-import {educationBody, homeBody, injectBody, lessonBody, refBody, refIndexBody} from './src/utils/prerenderBody';
+import {educationBody, philippinesBody, homeBody, injectBody, lessonBody, refBody, refIndexBody} from './src/utils/prerenderBody';
 
 export default defineConfig(() => {
   return {
@@ -34,7 +34,7 @@ export default defineConfig(() => {
             for (const [tab, seo] of Object.entries(SUITE_SEO_DATA)) {
               const url = `https://planetaihub.com/${tab}`;
               const base = applyPageMeta(indexHtml, {...seo, url});
-              fs.writeFileSync(path.join(distDir, `${tab}.html`), tab === 'ai-education' ? injectBody(base, educationBody()) : base);
+              fs.writeFileSync(path.join(distDir, `${tab}.html`), tab === 'ai-education' ? injectBody(base, educationBody()) : tab === 'philippines' ? injectBody(base, philippinesBody()) : base);
             }
 
             fs.writeFileSync(path.join(distDir, 'index.html'), injectBody(indexHtml, homeBody()));

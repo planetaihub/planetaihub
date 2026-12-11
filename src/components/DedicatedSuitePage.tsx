@@ -29,6 +29,14 @@ const SUITE_EDITORIAL_GUIDES: Record<Exclude<TabId, 'jobs'>, SuiteEditorialCopy>
     paragraph2:
       'Real employers do not charge you to be hired, and nobody legitimate needs gift cards, crypto or your bank login before a verified offer. Use the verification steps and the recovery checklist if something already went wrong. This is general guidance, not legal advice.',
   },
+  philippines: {
+    heading: 'Philippines Remote Work Guide: Getting Paid, Tax Basics, Time Zones & Scams',
+    tagline: 'A Plain-English Guide For Filipinos Starting Remote or Online Work',
+    paragraph1:
+      'Remote work can suit people in the Philippines, but the details matter: how you get paid from abroad, what registration and tax rules may apply, which time zones you can work in, and how to spot fake job offers on chat apps and social media.',
+    paragraph2:
+      'This guide makes no income promises and lists no invented jobs. Use the Philippines-friendly filter on the job board to see worldwide and Asia-friendly roles, then confirm eligibility and pay on the employer\'s own site. It is general information, not legal or tax advice.',
+  },
   'remote-work': {
     heading: 'Remote Work Starter Guide: Time Zones, Setup, Templates & First 30 Days',
     tagline: 'A Practical Free Guide For People Starting Remote or Online Work',
