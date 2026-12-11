@@ -1,0 +1,41 @@
+import React from 'react';
+import { ExternalLink } from 'lucide-react';
+import { PH_EMPLOYERS, type PhEmployerGroup } from '../data/phEmployers';
+import { BrandAvatar } from './BrandAvatar';
+
+const GROUPS: PhEmployerGroup[] = ['CX & BPO', 'IT & shared services', 'Banking & finance'];
+
+export const PhilippinesEmployers: React.FC = () => (
+  <div id="ph-employers" className="scroll-mt-24 space-y-6">
+    <div className="max-w-3xl space-y-1">
+      <h2 className="font-display text-2xl font-bold text-slate-900">Companies that hire in the Philippines</h2>
+      <p className="text-sm leading-relaxed text-slate-600">
+        A starting list of large employers with Philippine operations. Each button opens the company&apos;s own careers page, where you can filter by country or city. We do not list their openings or pay, because those change often and only the company knows them. Roles can be on-site, hybrid or remote, so read each posting. Always apply on the official site and never pay to be hired.
+      </p>
+    </div>
+    {GROUPS.map((g) => (
+      <div key={g} className="space-y-3">
+        <h3 className="text-sm font-bold uppercase tracking-wide text-slate-500">{g}</h3>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {PH_EMPLOYERS.filter((e) => e.group === g).map((e) => (
+            <li key={e.name} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+              <div className="flex items-center gap-3">
+                <BrandAvatar name={e.name} domain={e.domain} size="md" />
+                <h4 className="text-sm font-bold text-slate-900">{e.name}</h4>
+              </div>
+              <p className="mt-2 flex-1 text-xs leading-relaxed text-slate-600">{e.blurb}</p>
+              <a
+                href={e.careers}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#1D4ED8] hover:underline"
+              >
+                View careers page <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+);
