@@ -4,6 +4,7 @@ import { PH_FAQ, PH_INTRO, PH_SECTIONS } from '../../data/philippines';
 import { AdBanner } from '../AdBanner';
 import { PhilippinesJobs } from '../PhilippinesJobs';
 import { PhilippinesEmployers } from '../PhilippinesEmployers';
+import { BpoKit } from '../BpoKit';
 
 interface PhilippinesTabProps {
   onOpenPhRoles?: () => void;
@@ -75,6 +76,7 @@ export const PhilippinesTab: React.FC<PhilippinesTabProps> = ({
             </button>
           </div>
           <nav aria-label="On this page" className="flex flex-wrap gap-x-4 gap-y-1 pt-2 text-sm">
+            <a href="#ph-bpo-kit" className="font-semibold text-[#1D4ED8] hover:underline">BPO career kit</a>
             <a href="#ph-jobs" className="font-semibold text-[#1D4ED8] hover:underline">Jobs in the Philippines</a>
             <a href="#ph-employers" className="font-semibold text-[#1D4ED8] hover:underline">Companies hiring</a>
             {PH_SECTIONS.map((s) => (
@@ -85,6 +87,8 @@ export const PhilippinesTab: React.FC<PhilippinesTabProps> = ({
           </nav>
         </div>
       </div>
+
+      <BpoKit />
 
       <PhilippinesJobs />
 

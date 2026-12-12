@@ -1,3 +1,4 @@
+import { BPO_QUESTIONS } from '../data/bpoKit';
 import { PH_EMPLOYERS } from '../data/phEmployers';
 import { PH_FAQ, PH_INTRO, PH_SECTIONS } from '../data/philippines';
 import {AI_LESSONS, lessonPath, type AiLesson} from '../data/aiEducation';
@@ -60,6 +61,7 @@ export const homeBody = () =>
 export const philippinesBody = () =>
   '<main><h1>Philippines Remote Work Guide</h1><p>' + PH_INTRO + '</p>' +
   PH_SECTIONS.map((s) => '<h2>' + s.heading + '</h2><p>' + s.intro + '</p><ul>' + s.items.map((i) => '<li><strong>' + i.title + ':</strong> ' + i.text + '</li>').join('') + '</ul>').join('') +
+  '<h2>BPO career kit</h2><p>Resume tips, cover letter templates, sample call scripts, interview questions and a mock call practice for customer service and support applications.</p><ul>' + BPO_QUESTIONS.map((q) => '<li>' + q.q + ' ' + q.tip + '</li>').join('') + '</ul>' +
   '<h2>Companies that hire in the Philippines</h2><ul>' + PH_EMPLOYERS.map((e) => '<li>' + e.name + ': ' + e.blurb + '</li>').join('') + '</ul>' +
   '<h2>Common questions</h2>' + PH_FAQ.map((f) => '<h3>' + f.q + '</h3><p>' + f.a + '</p>').join('') +
   '<p><a href="/jobs">Browse remote jobs</a> · <a href="/scam-shield">Scam Shield</a> · <a href="/remote-work">Remote Work Starter Guide</a></p></main>';
