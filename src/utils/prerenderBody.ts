@@ -46,11 +46,14 @@ export const educationBody = () =>
       '</ul>'
   );
 
+const homeShell = (inner: string) =>
+  `<main style="min-height:100vh;box-sizing:border-box;background:linear-gradient(135deg,#020617,#172554 55%,#020617);color:#e2e8f0;padding:48px 20px;font-family:Inter,Arial,sans-serif;line-height:1.65"><div style="max-width:760px;margin:0 auto">${inner}</div></main>`;
+
 export const homeBody = () =>
-  shell(
-    `<h1>PlanetAI Hub: learn AI and find remote work</h1>` +
+  homeShell(
+    `<p style="color:#93c5fd;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px">PlanetAI Hub · Where human meets AI</p><h1 style="color:#fff;font-size:34px;line-height:1.2">Learn AI and find remote work</h1>` +
       '<p>PlanetAI Hub is an independent guide. It teaches AI in plain English, lists remote jobs from public company job boards, and offers free tools for resumes, interview practice, scam checking and remote work planning. We do not hire or pay anyone; applications go to each company.</p>' +
-      '<ul><li><a href="/ai-education">AI Education: free lessons, glossary and cheat sheets</a></li><li><a href="/jobs">Remote jobs</a></li><li><a href="/career-studio">Career Studio</a></li><li><a href="/scam-shield">Scam Shield</a></li><li><a href="/remote-work">Remote Work Starter Guide</a></li><li><a href="/live-earning">Live Earning platforms</a></li><li><a href="/about">About</a></li></ul>'
+      '<ul style="color:#bfdbfe"><li><a style="color:#bfdbfe" href="/ai-education">AI Education: free lessons, glossary and cheat sheets</a></li><li><a href="/jobs">Remote jobs</a></li><li><a href="/career-studio">Career Studio</a></li><li><a href="/scam-shield">Scam Shield</a></li><li><a href="/remote-work">Remote Work Starter Guide</a></li><li><a href="/live-earning">Live Earning platforms</a></li><li><a href="/about">About</a></li></ul>'
   );
 
 /** Places static content inside the empty React root so crawlers that skip JavaScript can read it. */

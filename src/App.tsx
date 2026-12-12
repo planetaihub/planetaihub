@@ -11,6 +11,7 @@ import { BackToTop } from './components/BackToTop';
 import { HowItWorks } from './components/HowItWorks';
 import { FeaturedPartners } from './components/FeaturedPartners';
 import { HomeLearn } from './components/HomeLearn';
+import { HomeWelcome } from './components/HomeWelcome';
 import { HomeHero } from './components/HomeHero';
 import { Footer, type LegalModalType } from './components/Footer';
 import { HeroSpotlightShowcase } from './components/HeroSpotlightShowcase';
@@ -1205,6 +1206,8 @@ export default function App() {
           className="mx-auto block h-auto w-full max-w-[1720px]"
         />
       </div>
+
+      <HomeWelcome />
 
       {/* 1. HOMEPAGE HERO: EDUCATIONAL VIDEO */}
       <HomeHero
