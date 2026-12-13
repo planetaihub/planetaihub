@@ -102,6 +102,25 @@ export const EARNING_PLATFORMS: EarningPlatform[] = [
     bgImageUrl: '/images/crowtado-card.jpg',
   },
   {
+    id: 'visora',
+    name: 'Visora',
+    category: 'AI Training',
+    hourlyRate: 0,
+    payDisplay: 'See the platform site for current pay',
+    schedule: 'Online · Check supported countries and requirements on the site',
+    description:
+      'An online platform for AI data and annotation work, including video and visual tasks. Read its own page for current tasks, requirements and payout rules.',
+    url: REFERRAL_URLS.visora,
+    badge: 'VERIFIED',
+    active: true,
+    domain: 'visora.com',
+    ctaLabel: 'Visit Visora ↗',
+    referralNote:
+      'Referral link: I may earn a reward if you sign up. It costs you nothing. We have not verified Visora\'s pay or country availability, so check its site first.',
+    bgImageUrl:
+      'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80',
+  },
+  {
     id: 'micro1',
     name: 'micro1',
     category: 'AI Training',
