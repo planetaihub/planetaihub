@@ -720,12 +720,13 @@ export const BrandAvatar: React.FC<BrandAvatarProps> = ({
   className = '',
 }) => {
   const resolvedDomain = resolveBrandDomain(name, domain);
-  const [hasError, setHasError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const hasError = attempt >= 2;
   const normalizedName = (name || '').trim().toLowerCase();
   const matchedSignature = matchSignatureBrand(name);
 
   useEffect(() => {
-    setHasError(false);
+    setAttempt(0);
   }, [resolvedDomain, name]);
 
   const signatureSizeClasses =
@@ -782,9 +783,11 @@ export const BrandAvatar: React.FC<BrandAvatarProps> = ({
     variant === 'dark' ? 'text-blue-200' : 'text-[#1D4ED8]';
   const showFallback = !resolvedDomain || hasError;
   const faviconUrl = resolvedDomain
-    ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(
-        resolvedDomain
-      )}&sz=128`
+    ? attempt === 0
+      ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(
+          resolvedDomain
+        )}&sz=128`
+      : `https://icons.duckduckgo.com/ip3/${encodeURIComponent(resolvedDomain)}.ico`
     : '';
 
   return (
@@ -800,11 +803,12 @@ export const BrandAvatar: React.FC<BrandAvatarProps> = ({
         </span>
       ) : (
         <img
+          key={attempt}
           src={faviconUrl}
           alt=""
           loading="lazy"
           decoding="async"
-          onError={() => setHasError(true)}
+          onError={() => setAttempt((a) => a + 1)}
           className="h-full w-full rounded-md object-contain"
         />
       )}
