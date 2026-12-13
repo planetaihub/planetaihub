@@ -43,6 +43,10 @@ export interface EarningPlatform {
   domain: string;
   ctaLabel: string;
   bgImageUrl: string;
+  /** Logo-style card image: show it clean, without the dark photo overlay. */
+  logoCard?: boolean;
+  /** Background colour that matches the logo image edges. */
+  logoBg?: string;
 }
 
 export const EARNING_PLATFORMS: EarningPlatform[] = [
@@ -100,6 +104,8 @@ export const EARNING_PLATFORMS: EarningPlatform[] = [
     referralNote:
       'Referral link: I may earn a reward if you sign up. It costs you nothing. Crowtado states it never charges contributors a fee. Check the site for current tasks, pay and payout rules.',
     bgImageUrl: '/images/crowtado-card.jpg',
+    logoCard: true,
+    logoBg: '#ede8da',
   },
   {
     id: 'visora',
@@ -117,8 +123,9 @@ export const EARNING_PLATFORMS: EarningPlatform[] = [
     ctaLabel: 'Visit Visora ↗',
     referralNote:
       'Referral link: I may earn a reward if you sign up. It costs you nothing. We have not verified Visora\'s pay or country availability, so check its site first.',
-    bgImageUrl:
-      'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80',
+    bgImageUrl: '/images/visora-card.jpg',
+    logoCard: true,
+    logoBg: '#f6f6f6',
   },
   {
     id: 'micro1',
@@ -134,8 +141,9 @@ export const EARNING_PLATFORMS: EarningPlatform[] = [
     active: true,
     domain: 'micro1.ai',
     ctaLabel: 'Browse All Roles ↗',
-    bgImageUrl:
-      'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80',
+    bgImageUrl: '/images/micro1-card.jpg',
+    logoCard: true,
+    logoBg: '#ffffff',
   },
   {
     id: 'babel-audio',
@@ -151,8 +159,9 @@ export const EARNING_PLATFORMS: EarningPlatform[] = [
     active: true,
     domain: 'babel.audio',
     ctaLabel: 'Start Recording ↗',
-    bgImageUrl:
-      'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=80',
+    bgImageUrl: '/images/babel-card.jpg',
+    logoCard: true,
+    logoBg: '#ffffff',
   },
 ];
 
@@ -505,21 +514,28 @@ export const LiveEarningTab: React.FC<LiveEarningTabProps> = ({
             >
               <div>
                 {/* 1. h-48 Top Photo Header with Dark Gradient Overlay */}
-                <div className="relative h-48 w-full overflow-hidden bg-slate-900">
+                <div
+                  className="relative h-48 w-full overflow-hidden bg-slate-900"
+                  style={item.logoCard ? { backgroundColor: item.logoBg } : undefined}
+                >
                   <img
                     src={item.bgImageUrl}
                     alt={item.name}
-                    className="absolute inset-0 h-full w-full object-cover object-top opacity-75 transition-transform duration-700 group-hover:scale-105"
+                    className={`absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-105 ${item.logoCard ? 'object-contain object-center' : 'object-cover object-top opacity-75'}`}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/95 via-[#0F172A]/65 to-[#0F172A]/25" />
+                  {!item.logoCard && (
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/95 via-[#0F172A]/65 to-[#0F172A]/25" />
+                  )}
 
                   {/* 2. Badges inside Photo Header */}
                   <div className="absolute inset-0 flex flex-col justify-between p-5">
                     <div className="flex items-start justify-between gap-3">
                       <span
-                        className={`inline-flex items-center rounded-full border px-3 py-1 font-mono text-[11px] font-bold tracking-wider uppercase backdrop-blur-md ${getBadgeClasses(
-                          item.badge
-                        )}`}
+                        className={`inline-flex items-center rounded-full border px-3 py-1 font-mono text-[11px] font-bold tracking-wider uppercase backdrop-blur-md ${
+                          item.logoCard
+                            ? 'border-white/30 bg-slate-900/85 text-white'
+                            : getBadgeClasses(item.badge)
+                        }`}
                       >
                         {item.badge === 'VERIFIED' ? 'LISTED' : item.badge}
                       </span>

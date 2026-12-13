@@ -69,8 +69,7 @@ export const EARNING_OPPORTUNITIES: EarningOpportunity[] = [
       'Complete a quick AI interview to unlock global remote AI training, video annotation, and tech contracts.',
     ctaLabel: 'Browse All Roles ↗',
     url: 'https://micro1.ai',
-    bgImageUrl:
-      'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80',
+    bgImageUrl: '/images/micro1-card.jpg',
   },
   {
     id: 'babel-audio',
@@ -87,8 +86,7 @@ export const EARNING_OPPORTUNITIES: EarningOpportunity[] = [
       'Get paid to record natural conversations and voice scripts to help train next-generation AI speech models.',
     ctaLabel: 'Start Recording ↗',
     url: 'https://babel.audio',
-    bgImageUrl:
-      'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=80',
+    bgImageUrl: '/images/babel-card.jpg',
   },
   {
     id: 'glootrain',
