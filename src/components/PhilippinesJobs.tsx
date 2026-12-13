@@ -7,6 +7,7 @@ export const PhilippinesJobs: React.FC = () => {
   const [status, setStatus] = useState<'loading' | 'done'>('loading');
   const [checked, setChecked] = useState(0);
   const [limit, setLimit] = useState(30);
+  const [debug, setDebug] = useState<{ ok: string[]; failed: string[] } | null>(null);
   const [company, setCompany] = useState('all');
 
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -16,7 +17,7 @@ export const PhilippinesJobs: React.FC = () => {
     const TTL = 3 * 60 * 60 * 1000;
     try {
       const raw = window.localStorage.getItem(CACHE_KEY);
-      if (raw) {
+      if (raw && !/[?&]phdebug=1/.test(window.location.search)) {
         const c = JSON.parse(raw);
         if (c && Date.now() - c.at < TTL && Array.isArray(c.jobs)) {
           setJobs(c.jobs);
@@ -39,14 +40,43 @@ export const PhilippinesJobs: React.FC = () => {
       const all: PhJob[] = [];
       let ok = 0;
       let next = 0;
+      const okNames: string[] = [];
+      const failedNames: string[] = [];
+      const FAIL_KEY = 'planetai_ph_failed_v1';
+      let failedMap: Record<string, number> = {};
+      try {
+        failedMap = JSON.parse(window.localStorage.getItem(FAIL_KEY) || '{}') || {};
+      } catch {
+        failedMap = {};
+      }
+      const showDebug = /[?&]phdebug=1/.test(window.location.search);
+      const FAIL_TTL = 7 * 24 * 60 * 60 * 1000;
+      let lastPaint = 0;
+      const paint = () => {
+        const seen = new Set<string>();
+        const uniq = all.filter((j) => (seen.has(j.id) ? false : (seen.add(j.id), true)));
+        uniq.sort((a, b) => b.posted.localeCompare(a.posted));
+        setJobs(uniq);
+        setChecked(ok);
+      };
       const worker = async () => {
         while (alive && next < PH_ATS_COMPANIES.length) {
           const c = PH_ATS_COMPANIES[next++];
+          const key = `${c.kind}:${c.board}`;
+          if (!showDebug && failedMap[key] && Date.now() - failedMap[key] < FAIL_TTL) continue;
           try {
             all.push(...(await fetchCompany(c, ctl.signal)));
             ok += 1;
+            okNames.push(`${c.name} (${key})`);
+            delete failedMap[key];
           } catch {
-            /* board unavailable */
+            failedMap[key] = Date.now();
+            failedNames.push(`${c.name} (${key})`);
+          }
+          if (alive && Date.now() - lastPaint > 700) {
+            lastPaint = Date.now();
+            paint();
+            setStatus('done');
           }
         }
       };
@@ -55,11 +85,12 @@ export const PhilippinesJobs: React.FC = () => {
       const seen = new Set<string>();
       const uniq = all.filter((j) => (seen.has(j.id) ? false : (seen.add(j.id), true)));
       uniq.sort((a, b) => b.posted.localeCompare(a.posted));
-      setJobs(uniq);
-      setChecked(ok);
+      paint();
       setStatus('done');
+      if (showDebug) setDebug({ ok: okNames, failed: failedNames });
       try {
         window.localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), jobs: uniq, checked: ok }));
+        window.localStorage.setItem('planetai_ph_failed_v1', JSON.stringify(failedMap));
       } catch {
         /* ignore */
       }
@@ -153,6 +184,13 @@ export const PhilippinesJobs: React.FC = () => {
         >
           Show more ({shownAll.length - limit} left)
         </button>
+      )}
+      {debug && (
+        <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs text-slate-700">
+          <p className="font-bold">Board check (admin view)</p>
+          <p className="mt-1"><strong>Responded ({debug.ok.length}):</strong> {debug.ok.join(', ') || 'none'}</p>
+          <p className="mt-1"><strong>Failed ({debug.failed.length}):</strong> {debug.failed.join(', ') || 'none'}</p>
+        </div>
       )}
       <p className="text-xs text-slate-500">Always check the employer on its official site and never pay to be hired. Use Scam Shield if an offer feels off.</p>
     </div>
