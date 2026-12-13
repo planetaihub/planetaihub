@@ -84,6 +84,25 @@ export const EARNING_PLATFORMS: EarningPlatform[] = [
     bgImageUrl: '/images/glootrain-card.jpg',
   },
   {
+    id: 'crowtado',
+    name: 'Crowtado',
+    category: 'Voice & Audio',
+    hourlyRate: 0,
+    payDisplay: 'See the platform site for current pay',
+    schedule: 'Phone recording tasks · Task requirements shown before you start',
+    description:
+      'Record everyday tasks and conversations on your phone. Each task lists its language, location, equipment needs and pay before you begin.',
+    url: REFERRAL_URLS.crowtado,
+    badge: 'VERIFIED',
+    active: true,
+    domain: 'crowtado.com',
+    ctaLabel: 'Sign up at Crowtado ↗',
+    referralNote:
+      'Referral link: I may earn a reward if you sign up. It costs you nothing. Crowtado states it never charges contributors a fee. Check the site for current tasks, pay and payout rules.',
+    bgImageUrl:
+      'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=80',
+  },
+  {
     id: 'micro1',
     name: 'micro1',
     category: 'AI Training',
