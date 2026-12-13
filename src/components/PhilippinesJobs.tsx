@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { PH_ATS_COMPANIES, fetchCompany, type PhJob } from '../utils/phJobs';
 
@@ -7,40 +7,91 @@ export const PhilippinesJobs: React.FC = () => {
   const [status, setStatus] = useState<'loading' | 'done'>('loading');
   const [checked, setChecked] = useState(0);
 
+  const rootRef = useRef<HTMLDivElement | null>(null);
+
   useEffect(() => {
-    const ctl = new AbortController();
-    let alive = true;
-    (async () => {
-      const res = await Promise.allSettled(PH_ATS_COMPANIES.map((c) => fetchCompany(c, ctl.signal)));
-      if (!alive) return;
-      const all: PhJob[] = [];
-      let ok = 0;
-      for (const r of res) {
-        if (r.status === 'fulfilled') {
-          ok += 1;
-          all.push(...r.value);
+    const CACHE_KEY = 'planetai_ph_jobs_v1';
+    const TTL = 3 * 60 * 60 * 1000;
+    try {
+      const raw = window.localStorage.getItem(CACHE_KEY);
+      if (raw) {
+        const c = JSON.parse(raw);
+        if (c && Date.now() - c.at < TTL && Array.isArray(c.jobs)) {
+          setJobs(c.jobs);
+          setChecked(Number(c.checked) || 0);
+          setStatus('done');
+          return;
         }
       }
-      all.sort((a, b) => b.posted.localeCompare(a.posted));
-      setJobs(all);
+    } catch {
+      /* ignore */
+    }
+
+    const ctl = new AbortController();
+    let alive = true;
+    let started = false;
+
+    const run = async () => {
+      if (started) return;
+      started = true;
+      const all: PhJob[] = [];
+      let ok = 0;
+      let next = 0;
+      const worker = async () => {
+        while (alive && next < PH_ATS_COMPANIES.length) {
+          const c = PH_ATS_COMPANIES[next++];
+          try {
+            all.push(...(await fetchCompany(c, ctl.signal)));
+            ok += 1;
+          } catch {
+            /* board unavailable */
+          }
+        }
+      };
+      await Promise.all(Array.from({ length: 6 }, worker));
+      if (!alive) return;
+      const seen = new Set<string>();
+      const uniq = all.filter((j) => (seen.has(j.id) ? false : (seen.add(j.id), true)));
+      uniq.sort((a, b) => b.posted.localeCompare(a.posted));
+      setJobs(uniq);
       setChecked(ok);
       setStatus('done');
-    })();
+      try {
+        window.localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), jobs: uniq, checked: ok }));
+      } catch {
+        /* ignore */
+      }
+    };
+
+    const el = rootRef.current;
+    let io: IntersectionObserver | null = null;
+    if (el && 'IntersectionObserver' in window) {
+      io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io?.disconnect();
+          void run();
+        }
+      }, { rootMargin: '400px' });
+      io.observe(el);
+    } else {
+      void run();
+    }
     return () => {
       alive = false;
+      io?.disconnect();
       ctl.abort();
     };
   }, []);
 
   return (
-    <div id="ph-jobs" className="scroll-mt-24 space-y-4">
+    <div id="ph-jobs" ref={rootRef} className="scroll-mt-24 space-y-4">
       <div className="max-w-3xl space-y-1">
         <h2 className="font-display text-2xl font-bold text-slate-900">Jobs based in the Philippines</h2>
         <p className="text-sm leading-relaxed text-slate-600">
           Live openings read straight from company job boards (Greenhouse, Lever and Ashby) and kept only when the posting&apos;s location is in the Philippines. Each link goes to the company&apos;s own application page. We do not edit these listings or add pay figures.
         </p>
       </div>
-      {status === 'loading' && <p className="text-sm text-slate-500" role="status">Checking company job boards…</p>}
+      {status === 'loading' && <p className="text-sm text-slate-500" role="status">Checking company job boards. This can take a few seconds…</p>}
       {status === 'done' && jobs.length === 0 && (
         <p className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
           {checked === 0
