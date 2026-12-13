@@ -5,6 +5,7 @@ import { AdBanner } from '../AdBanner';
 import { PhilippinesJobs } from '../PhilippinesJobs';
 import { PhilippinesEmployers } from '../PhilippinesEmployers';
 import { BpoKit } from '../BpoKit';
+import { PhilippinesEarn } from '../PhilippinesEarn';
 import { PhilippinesVideos } from '../PhilippinesVideos';
 
 interface PhilippinesTabProps {
@@ -80,6 +81,7 @@ export const PhilippinesTab: React.FC<PhilippinesTabProps> = ({
             <a href="#ph-videos" className="font-semibold text-[#1D4ED8] hover:underline">Video lessons</a>
             <a href="#ph-bpo-kit" className="font-semibold text-[#1D4ED8] hover:underline">BPO career kit</a>
             <a href="#ph-jobs" className="font-semibold text-[#1D4ED8] hover:underline">Jobs in the Philippines</a>
+            <a href="#ph-earn" className="font-semibold text-[#1D4ED8] hover:underline">Live earning</a>
             <a href="#ph-employers" className="font-semibold text-[#1D4ED8] hover:underline">Companies hiring</a>
             {PH_SECTIONS.map((s) => (
               <a key={s.id} href={`#${s.id}`} className="font-semibold text-[#1D4ED8] hover:underline">
@@ -97,6 +99,8 @@ export const PhilippinesTab: React.FC<PhilippinesTabProps> = ({
       <PhilippinesJobs />
 
       <PhilippinesEmployers />
+
+      <PhilippinesEarn />
 
       {PH_SECTIONS.map((s, idx) => (
         <React.Fragment key={s.id}>

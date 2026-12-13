@@ -99,8 +99,7 @@ export const EARNING_PLATFORMS: EarningPlatform[] = [
     ctaLabel: 'Sign up at Crowtado ↗',
     referralNote:
       'Referral link: I may earn a reward if you sign up. It costs you nothing. Crowtado states it never charges contributors a fee. Check the site for current tasks, pay and payout rules.',
-    bgImageUrl:
-      'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=80',
+    bgImageUrl: '/images/crowtado-card.jpg',
   },
   {
     id: 'micro1',

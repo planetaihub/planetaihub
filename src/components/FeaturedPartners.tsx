@@ -5,7 +5,7 @@ interface FeaturedPartnersProps {
   onSeeAll: () => void;
 }
 
-const PARTNERS = [
+export const PARTNERS = [
   {
     name: 'Loggy3',
     image: '/images/loggy3-card.jpg',
@@ -23,6 +23,15 @@ const PARTNERS = [
     url: REFERRAL_URLS.glootrain,
     cta: 'Visit GlooTrain',
     position: 'object-top',
+  },
+  {
+    name: 'Crowtado',
+    image: '/images/crowtado-card.jpg',
+    blurb: 'Record everyday tasks and conversations on your phone. Each task shows its requirements and pay before you start.',
+    note: 'Crowtado states it never charges contributors a fee',
+    url: REFERRAL_URLS.crowtado,
+    cta: 'Visit Crowtado',
+    position: 'object-center',
   },
 ];
 
@@ -48,7 +57,7 @@ export function FeaturedPartners({ onSeeAll }: FeaturedPartnersProps) {
           </button>
         </div>
 
-        <div className="mt-6 grid gap-5 sm:grid-cols-2">
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {PARTNERS.map((p) => (
             <article key={p.name} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
               <img src={p.image} alt={`${p.name} preview`} loading="lazy" className={`h-48 w-full object-cover ${p.position}`} />
