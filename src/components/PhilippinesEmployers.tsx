@@ -33,7 +33,11 @@ export const PhilippinesEmployers: React.FC = () => {
           {shown.map((e) => (
             <li key={e.name} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
               <div className="flex items-center gap-3">
-                <BrandAvatar name={e.name} domain={e.domain} size="md" />
+                {e.logo ? (
+                  <img src={e.logo} alt="" width={64} height={36} loading="lazy" className="h-9 w-auto shrink-0 rounded-md" />
+                ) : (
+                  <BrandAvatar name={e.name} domain={e.domain} size="md" />
+                )}
                 <h4 className="text-sm font-bold text-slate-900">{e.name}</h4>
               </div>
               <p className="mt-2 flex-1 text-xs leading-relaxed text-slate-600">{e.blurb}</p>

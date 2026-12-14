@@ -12,6 +12,7 @@ export interface PhEmployer {
   careers: string;
   group: PhEmployerGroup;
   blurb: string;
+  logo?: string;
 }
 
 // Official careers pages only. No pay, no openings counts: those change on the company site.
@@ -28,7 +29,7 @@ export const PH_EMPLOYERS: PhEmployer[] = [
   { name: 'iQor', domain: 'iqor.com', careers: 'https://jobs.iqor.com/', group: 'CX & BPO', blurb: 'Customer support and business process services.' },
   { name: 'Cloudstaff', domain: 'cloudstaff.com', careers: 'https://jobs.cloudstaff.com/', group: 'CX & BPO', blurb: 'Remote staffing for overseas companies.' },
   { name: 'Acquire', domain: 'acquire.ai', careers: 'https://acquire.ai/', group: 'CX & BPO', blurb: 'Customer experience company. Check the site for its jobs page.' },
-  { name: 'UNIFIN', domain: 'unifin-inc.breezy.hr', careers: 'https://unifin-inc.breezy.hr/', group: 'CX & BPO', blurb: 'Posts its openings on its own Breezy careers page.' },
+  { name: 'UNIFIN', domain: 'unifin-inc.breezy.hr', careers: 'https://unifin-inc.breezy.hr/', group: 'CX & BPO', blurb: 'Business process outsourcing and accounts receivable management, with an office in Makati and work-from-home hiring. Openings are on its Breezy careers page.', logo: '/images/unifin-logo.png' },
   { name: 'Big Outsource', domain: 'bigoutsource.com', careers: 'https://bigoutsource.com/about/careers/', group: 'CX & BPO', blurb: 'Outsourcing company. Opens its careers page.' },
   { name: 'Assurion', domain: 'asurion.com', careers: 'https://careers.asurion.com/us/en/philippines', group: 'CX & BPO', blurb: 'Device protection and support. Philippines careers page.' },
   { name: 'Accenture', domain: 'accenture.com', careers: 'https://www.accenture.com/ph-en/careers', group: 'IT & shared services', blurb: 'Consulting, technology and operations. Philippines careers page.' },
