@@ -31,6 +31,7 @@ export const PH_ATS_COMPANIES: AtsCompany[] = [
   { name: 'Aprio', kind: 'lever', board: 'Aprio' },
   { name: 'Notion', kind: 'ashby', board: 'notion' },
   { name: 'Ramp', kind: 'ashby', board: 'ramp' },
+  { name: 'Kraken', kind: 'ashby', board: 'kraken' },
   { name: 'Match Group', kind: 'lever', board: 'matchgroup' },
   { name: 'RISE', kind: 'lever', board: 'rise' },
   { name: 'TowardJobs', kind: 'lever', board: 'usasurveyjob' },
