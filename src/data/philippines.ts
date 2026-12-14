@@ -80,3 +80,21 @@ export const PH_FAQ: Array<{ q: string; a: string }> = [
   { q: 'What pay can I expect?', a: 'It varies widely by company, role and country, and platforms change it. We do not publish pay figures here. Check the employer\'s own site and your own costs before you decide.' },
   { q: 'Which job board roles are open to the Philippines?', a: 'Use the "Philippines-friendly" filter on the job board. It shows worldwide roles and those that name the Philippines or Asia. Always confirm eligibility on the application page.' },
 ];
+
+export const PH_TL = {
+  heading: 'Trabaho online para sa mga Pilipino: gabay sa pagsisimula',
+  intro:
+    'Ito ay libreng gabay para sa mga Pilipinong naghahanap ng remote o BPO na trabaho. Makikita rito ang mga live na bakante mula sa mga website ng kumpanya, mga video aralin, at mga template ng resume at cover letter. Walang sign-up.',
+  tips: [
+    'Huwag magbayad para mapasukan. Ang tunay na employer ay hindi naniningil para sa training, kagamitan, o background check.',
+    'Mag-apply lang sa opisyal na website ng kumpanya.',
+    'Alamin ang iskedyul. Maraming account ang naglilingkod sa ibang time zone, kaya posibleng gabi ang shift.',
+    'Itanong kung paano ka babayaran, at alamin ang mga bayarin at ang palitan ng pera.',
+    'Itala ang lahat ng kita, at magtanong sa BIR o sa isang accountant tungkol sa buwis.',
+  ],
+  faq: [
+    { q: 'Libre ba ang site na ito?', a: 'Oo, libre at walang sign-up. Hindi kami employer at hindi kami nangangako ng kita.' },
+    { q: 'Paano malalaman kung peke ang job offer?', a: 'Mag-ingat kung humihingi ng bayad, nangangako ng napakataas na sahod sa simpleng gawain, o nakikipag-usap lang sa chat. Hanapin ang parehong posisyon sa opisyal na careers page ng kumpanya.' },
+    { q: 'Kailangan ba ng karanasan?', a: 'May mga role na bukas sa baguhan at may mga hindi. Basahin ang requirements sa mismong job post.' },
+  ],
+};

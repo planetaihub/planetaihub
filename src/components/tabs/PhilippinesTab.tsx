@@ -3,6 +3,7 @@ import { MapPin } from 'lucide-react';
 import { PH_FAQ, PH_INTRO, PH_SECTIONS } from '../../data/philippines';
 import { AdBanner } from '../AdBanner';
 import { PhilippinesJobs } from '../PhilippinesJobs';
+import { PhilippinesFilipino } from '../PhilippinesFilipino';
 import { PhilippinesEmployers } from '../PhilippinesEmployers';
 import { BpoKit } from '../BpoKit';
 import { PhilippinesEarn } from '../PhilippinesEarn';
@@ -91,6 +92,8 @@ export const PhilippinesTab: React.FC<PhilippinesTabProps> = ({
           </nav>
         </div>
       </div>
+
+      <PhilippinesFilipino />
 
       <PhilippinesVideos />
 

@@ -11,6 +11,7 @@ import { BackToTop } from './components/BackToTop';
 import { HowItWorks } from './components/HowItWorks';
 import { FeaturedPartners } from './components/FeaturedPartners';
 import { HomeLearn } from './components/HomeLearn';
+import { HomePhilippines } from './components/HomePhilippines';
 import { HomeWelcome } from './components/HomeWelcome';
 import { HomeHero } from './components/HomeHero';
 import { Footer, type LegalModalType } from './components/Footer';
@@ -1220,6 +1221,8 @@ export default function App() {
       />
 
       <HomeLearn />
+
+      <HomePhilippines />
 
       <HowItWorks />
 
