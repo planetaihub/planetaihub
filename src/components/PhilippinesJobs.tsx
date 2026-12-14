@@ -9,6 +9,7 @@ export const PhilippinesJobs: React.FC = () => {
   const [limit, setLimit] = useState(30);
   const [debug, setDebug] = useState<{ ok: string[]; failed: string[] } | null>(null);
   const [company, setCompany] = useState('all');
+  const [q, setQ] = useState('');
 
   const rootRef = useRef<HTMLDivElement | null>(null);
 
@@ -117,7 +118,9 @@ export const PhilippinesJobs: React.FC = () => {
   }, []);
 
   const companies = Array.from(new Set(jobs.map((j) => j.company))).sort();
-  const shownAll = company === 'all' ? jobs : jobs.filter((j) => j.company === company);
+  const term = q.trim().toLowerCase();
+  const byCompany = company === 'all' ? jobs : jobs.filter((j) => j.company === company);
+  const shownAll = term ? byCompany.filter((j) => `${j.title} ${j.company} ${j.location}`.toLowerCase().includes(term)) : byCompany;
 
   return (
     <div id="ph-jobs" ref={rootRef} className="scroll-mt-24 space-y-4">
@@ -140,6 +143,16 @@ export const PhilippinesJobs: React.FC = () => {
           <p className="text-sm font-semibold text-slate-700" role="status">
             {shownAll.length} opening{shownAll.length === 1 ? '' : 's'} from {companies.length} compan{companies.length === 1 ? 'y' : 'ies'}
           </p>
+          <label className="text-xs font-medium text-slate-600">
+            <span className="sr-only">Search openings by job title or company</span>
+            <input
+              type="search"
+              value={q}
+              onChange={(e) => { setQ(e.target.value); setLimit(30); }}
+              placeholder="Search job or company"
+              className="min-h-[40px] w-56 max-w-full rounded-full border border-slate-300 bg-white px-4 text-sm text-slate-800"
+            />
+          </label>
           <label className="text-xs font-medium text-slate-600">
             <span className="sr-only">Filter by company</span>
             <select

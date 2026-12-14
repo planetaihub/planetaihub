@@ -15,6 +15,9 @@ const LIMIT = 9;
 
 export const PhilippinesEmployers: React.FC = () => {
   const [open, setOpen] = useState<Record<string, boolean>>({});
+  const [q, setQ] = useState('');
+  const term = q.trim().toLowerCase();
+  const matches = term ? PH_EMPLOYERS.filter((e) => `${e.name} ${e.blurb} ${e.group}`.toLowerCase().includes(term)) : PH_EMPLOYERS;
   return (
   <div id="ph-employers" className="scroll-mt-24 space-y-6">
     <div className="max-w-3xl space-y-1">
@@ -23,9 +26,27 @@ export const PhilippinesEmployers: React.FC = () => {
         A starting list of large employers with Philippine operations. Each button opens the company&apos;s own careers page, where you can filter by country or city. We do not list their openings or pay, because those change often and only the company knows them. Roles can be on-site, hybrid or remote, so read each posting. Always apply on the official site and never pay to be hired.
       </p>
     </div>
+    <div className="max-w-xl">
+      <label className="sr-only" htmlFor="ph-employer-search">Search companies</label>
+      <input
+        id="ph-employer-search"
+        type="search"
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+        placeholder="Search a company, e.g. UNIFIN or Big Outsource"
+        className="min-h-[44px] w-full rounded-full border border-slate-300 bg-white px-5 text-sm text-slate-800 shadow-sm"
+      />
+      {term && (
+        <p className="mt-2 text-xs text-slate-500" role="status">
+          {matches.length} compan{matches.length === 1 ? 'y' : 'ies'} found
+          {matches.length === 0 && '. Try a shorter name, or check the company website directly.'}
+        </p>
+      )}
+    </div>
     {GROUPS.map((g) => {
-      const all = PH_EMPLOYERS.filter((e) => e.group === g);
-      const shown = open[g] ? all : all.slice(0, LIMIT);
+      const all = matches.filter((e) => e.group === g);
+      if (all.length === 0) return null;
+      const shown = open[g] || term ? all : all.slice(0, LIMIT);
       return (
       <div key={g} className="space-y-3">
         <h3 className="text-sm font-bold uppercase tracking-wide text-slate-500">{g}</h3>
@@ -52,7 +73,7 @@ export const PhilippinesEmployers: React.FC = () => {
             </li>
           ))}
         </ul>
-        {all.length > LIMIT && (
+        {!term && all.length > LIMIT && (
           <button
             type="button"
             onClick={() => setOpen((o) => ({ ...o, [g]: !o[g] }))}
