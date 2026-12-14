@@ -1,6 +1,6 @@
 import { Download, Mail } from 'lucide-react';
 
-const SUBSTACK = 'https://planetaihub.substack.com';
+const NEWSLETTER = 'https://planetaihub-newsletter.beehiiv.com';
 
 const GUIDES = [
   {
@@ -44,18 +44,22 @@ export function FreeGuides() {
         <h3 className="flex items-center gap-2 text-lg font-bold text-slate-900">
           <Mail className="h-5 w-5 text-[#1D4ED8]" aria-hidden="true" /> Get the weekly AI email
         </h3>
-        <p className="mt-1 text-sm text-slate-600">
-          Delivered by Substack. Unsubscribe any time.{' '}
-          <a href={SUBSTACK} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#1D4ED8] hover:underline">
-            Open the newsletter page
-          </a>
+        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-slate-600">
+          One short email a week: a plain-English AI lesson, a safety tip and a few remote job ideas. Free, and you can unsubscribe at any time. Delivered by beehiiv.
         </p>
-        <iframe
-          title="Subscribe to the PlanetAI Hub newsletter"
-          src={`${SUBSTACK}/embed`}
-          loading="lazy"
-          className="mt-3 h-[320px] w-full max-w-[480px] rounded-xl border border-slate-200 bg-white"
-        />
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <a
+            href={`${NEWSLETTER}/subscribe`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#1D4ED8] px-5 py-2 text-sm font-semibold text-white hover:bg-[#1E40AF]"
+          >
+            <Mail className="h-4 w-4" aria-hidden="true" /> Subscribe free
+          </a>
+          <a href={NEWSLETTER} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#1D4ED8] hover:underline">
+            Read past issues
+          </a>
+        </div>
       </div>
     </section>
   );
