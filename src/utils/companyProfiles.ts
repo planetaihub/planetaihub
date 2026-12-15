@@ -144,15 +144,15 @@ const VERIFIED_COMPANY_DIRECTORY: Record<string, VerifiedCompanySeed> = {
   visora: {
     domain: 'visora.com',
     companyBackground:
-      'Distributed multimodal AI annotation platform focused on video understanding, spatial reasoning, and visual preference evaluation.',
+      'An online platform for AI data and annotation work. We have not verified details of its tasks, pay or country availability, so read its own site before you apply.',
     whatTheyBuild:
-      'Temporal video segmentation labels, multimodal reasoning datasets, and vision-language QA benchmarks.',
+      'Check the platform site for the kinds of tasks it currently offers.',
     screeningFormat:
-      'Visual accuracy calibration quiz + structured timeline tagging sample task.',
+      'Screening steps are set by the platform and can change. Follow the instructions on its sign-up page.',
     rubricExpectations: [
-      'Anchor frame timestamps and bounding reasoning strictly to visible video evidence.',
-      'Flag ambiguous lighting, occlusion, or edge frames explicitly in task notes.',
-      'Maintain high consistency across multi-step multimodal QA rubrics.',
+      'Base every answer on what you can actually see or verify in the task.',
+      'Note anything unclear or ambiguous instead of guessing.',
+      'Stay consistent and follow the written guidelines closely.',
     ],
     defaultApplyUrl: REFERRAL_URLS.visora,
   },

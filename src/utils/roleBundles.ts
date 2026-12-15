@@ -96,7 +96,7 @@ export const ROLE_BUNDLES: RoleBundle[] = [
       {
         company: 'Visora AI',
         payBand: 'See company site for pay',
-        note: 'Multimodal evaluation & preference annotation',
+        note: 'AI data and annotation platform. Check its site for tasks and requirements.',
         applyUrl: REFERRAL_URLS.visora,
       },
     ],
@@ -109,7 +109,7 @@ export const ROLE_BUNDLES: RoleBundle[] = [
         'Pay close attention to how preference rankings feed reward models—high-tier labs reject vague "looks better" rationales and reward specific dimension-by-dimension evidence.',
     },
     editorialGuide: {
-      title: 'How to Pass $40–$65/hr RLHF Screening & Avoid Length-Bias Traps',
+      title: 'How to Pass RLHF Screening & Avoid Length-Bias Traps',
       readTime: '4 min read',
       keyTakeaways: [
         'Never reward verbose confident prose when a model skips a negative constraint or invents a citation.',
@@ -127,7 +127,7 @@ export const ROLE_BUNDLES: RoleBundle[] = [
         },
         {
           heading: '3. Moving from Generalist Queue to Senior Reviewer',
-          body: 'Contributors who maintain 90%+ calibration scores on onboarding benchmarks are quickly invited to higher-paying review and rubric-authoring queues. Treat every qualifier prompt like a production spec test rather than a speed race.',
+          body: 'Platforms often look at how consistent your work is on onboarding benchmarks when deciding who to invite to review or rubric-writing work. Treat every qualifier prompt like a production spec test rather than a speed race.',
         },
       ],
     },
@@ -417,7 +417,7 @@ export const ROLE_BUNDLES: RoleBundle[] = [
         },
         {
           heading: '2. Mastering SWE-Bench & Code Evaluation Rubrics',
-          body: 'Top-tier coding evaluation roles pay $60–$120/hr for isolating authentic multi-file repository bugs. Reproduce the issue deterministically inside a clean environment first, confirm the failing assertion, then apply the smallest possible patch that respects existing types and conventions.',
+          body: 'Coding evaluation work often involves isolating real multi-file repository bugs. Reproduce the issue deterministically inside a clean environment first, confirm the failing assertion, then apply the smallest possible patch that respects existing types and conventions.',
         },
         {
           heading: '3. Showing Async Ownership on Your Resume',
