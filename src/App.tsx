@@ -1208,7 +1208,11 @@ export default function App() {
         />
       </div>
 
-      <HomeWelcome />
+      <HomeWelcome
+        onLearn={() => handleSelectTab('ai-education')}
+        onJobs={() => scrollToElement('jobs-directory-list', 80)}
+        onSafety={() => handleSelectTab('scam-shield')}
+      />
 
       {/* 1. HOMEPAGE HERO: EDUCATIONAL VIDEO */}
       <HomeHero
