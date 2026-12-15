@@ -1015,7 +1015,7 @@ const TIER_SPECS: TierSpec[] = [
     ],
     experienceForIndex: () => 'Specialist',
     tagsPool: [
-      'Specialist $50+/hr',
+      'Specialist',
       'Code & Math',
       'Prompt Architecture',
       'Frontier Models',

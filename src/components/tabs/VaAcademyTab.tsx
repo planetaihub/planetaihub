@@ -338,7 +338,7 @@ export const FEATURED_CURRICULUM_TRACKS: CurriculumTrack[] = [
         id: 'agent-m5',
         title: 'Module 5: Client Delivery, Security & B2B Contracts',
         summary:
-          'Package, secure, price, and hand off custom AI agents to high-paying remote engineering & automation clients.',
+          'Package, secure, price, and hand off custom AI agents to remote engineering and automation clients.',
         lessons: [
           createAgentLesson('aa-31', 31, 'Prompt Injection Defense & Input Sanitization', '18 min', 'Isolate untrusted inputs and lock tool-execution scopes.', '8ib4Qnh2HFE', 'Full AI Prompting Course with Andrew Ng', 'DeepLearning.AI', 'delivery', 'XML-delimited prompt boundaries and strict tool allowlists', 'concatenating raw user input directly into privileged instructions'),
           createAgentLesson('aa-32', 32, 'Client-Side Cost Controls, Caching & Quota Caps', '17 min', 'Keep inference bills predictable with local command routing.', '_ZvnD73m40o', 'Prompt Engineering Tutorial – Master LLM Responses', 'freeCodeCamp.org', 'delivery', 'a local-first command tier plus per-session rate caps', 'leaving unthrottled fallback endpoints open to automated scraping'),

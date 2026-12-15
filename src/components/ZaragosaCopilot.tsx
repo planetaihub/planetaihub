@@ -893,7 +893,7 @@ export function executeSiteCommand(
         matched: true,
         shouldAutoMinimize: false,
         reply:
-          'You can master chat, voice, and live video AI agents in our 37-lesson Advanced AI Agent Builder track—designed for high-paying B2B contracts.',
+          'You can master chat, voice, and live video AI agents in our 37-lesson Advanced AI Agent Builder track—designed to help you prepare for B2B client work. No income is guaranteed.',
         suggestion: {
           label: '✨ Start AI Agent Builder (37 Lessons) →',
           openTrack: 'ai-agent-builder',

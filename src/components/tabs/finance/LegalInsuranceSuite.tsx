@@ -139,7 +139,7 @@ export const LegalInsuranceSuite: React.FC<LegalInsuranceSuiteProps> = ({
             className="inline-flex w-full max-w-3xl items-center justify-between gap-3 rounded-full border border-blue-200 bg-white px-5 py-3 text-left text-xs font-medium text-slate-700 shadow-2xs transition-colors hover:border-[#2563EB] hover:bg-blue-50/70 sm:text-sm"
           >
             <span>
-              Ready to bill <strong className="font-semibold text-slate-900">$50–$85/hr</strong> on 1099 remote AI contracts? Explore vetted roles on{' '}
+              Looking for 1099 remote AI contract work? Explore roles on{' '}
               <strong className="font-semibold text-[#1D4ED8]">micro1</strong>
             </span>
             <ArrowRight className="h-4 w-4 shrink-0 text-[#1D4ED8]" aria-hidden="true" />
