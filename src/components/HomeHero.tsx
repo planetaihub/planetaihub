@@ -10,11 +10,6 @@ interface HomeHeroProps {
   onSelectTab: (tab: TabId) => void;
 }
 
-const STEPS: Array<{ title: string; text: string; cta: string; tab: TabId }> = [
-  { title: '1. Learn', text: 'Understand AI in plain words, from how it started to which assistants to try.', cta: 'AI Education', tab: 'ai-education' },
-  { title: '2. Prepare', text: 'Build your resume and practise your answers.', cta: 'Career Studio', tab: 'career-studio' },
-  { title: '3. Grow', text: 'Follow structured virtual assistant study tracks.', cta: 'VA Academy', tab: 'va-academy' },
-];
 
 const COPY = {
   en: {
@@ -87,21 +82,6 @@ export const HomeHero: React.FC<HomeHeroProps> = ({ onBrowseJobs, onSearchJobs, 
         </figure>
       </div>
 
-      <div className="mt-10">
-        <h2 className="font-display text-xl font-bold">New here? Start with these three steps</h2>
-      </div>
-
-      <ol className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        {STEPS.map((step) => (
-          <li key={step.tab}>
-            <button type="button" onClick={() => onSelectTab(step.tab)} className="h-full w-full rounded-2xl border border-white/10 bg-white/5 p-5 text-left hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white">
-              <span className="block font-display text-lg font-bold">{step.title}</span>
-              <span className="mt-1 block text-sm text-slate-300">{step.text}</span>
-              <span className="mt-3 block text-sm font-semibold text-blue-300">{step.cta} →</span>
-            </button>
-          </li>
-        ))}
-      </ol>
     </div>
   </section>
 );

@@ -12,7 +12,7 @@ import { HowItWorks } from './components/HowItWorks';
 import { FeaturedPartners } from './components/FeaturedPartners';
 import { HomeLearn } from './components/HomeLearn';
 import { HomePhilippines } from './components/HomePhilippines';
-import { HomeWelcome } from './components/HomeWelcome';
+import { HomeDoors, HomeTrustStrip, HomeWelcome } from './components/HomeWelcome';
 import { HomeHero } from './components/HomeHero';
 import { Footer, type LegalModalType } from './components/Footer';
 import { HeroSpotlightShowcase } from './components/HeroSpotlightShowcase';
@@ -1193,26 +1193,8 @@ export default function App() {
 
       <OfflineIndicator />
 
-      {/* Brand header banner */}
-      <div className="no-print bg-slate-950">
-        <img
-          src="/images/header-banner.jpg"
-          srcSet="/images/header-banner-sm.jpg 860w, /images/header-banner.jpg 1720w"
-          sizes="100vw"
-          width={1720}
-          height={570}
-          alt="PlanetAI Hub: where human meets AI. Free remote AI careers, editorial briefings, developer tools and finance tools."
-          fetchPriority="high"
-          decoding="async"
-          className="mx-auto block h-auto w-full max-w-[1720px]"
-        />
-      </div>
 
-      <HomeWelcome
-        onLearn={() => handleSelectTab('ai-education')}
-        onJobs={() => scrollToElement('jobs-directory-list', 80)}
-        onSafety={() => handleSelectTab('scam-shield')}
-      />
+      <HomeTrustStrip />
 
       {/* 1. HOMEPAGE HERO: EDUCATIONAL VIDEO */}
       <HomeHero
@@ -1223,6 +1205,14 @@ export default function App() {
         }}
         onSelectTab={(tab) => handleSelectTab(tab)}
       />
+
+      <HomeDoors
+        onLearn={() => handleSelectTab('ai-education')}
+        onJobs={() => scrollToElement('jobs-directory-list', 80)}
+        onSafety={() => handleSelectTab('scam-shield')}
+      />
+
+      <HomeWelcome />
 
       <HomeLearn />
 
@@ -1389,6 +1379,22 @@ export default function App() {
         </section>
 
       </main>
+
+      {/* Brand banner (above the footer) */}
+      <div className="no-print bg-slate-950">
+        <img
+          src="/images/header-banner.jpg"
+          srcSet="/images/header-banner-sm.jpg 860w, /images/header-banner.jpg 1720w"
+          sizes="100vw"
+          width={1720}
+          height={570}
+          alt="PlanetAI Hub: where human meets AI. Free remote AI careers, editorial briefings, developer tools and finance tools."
+          loading="lazy"
+          decoding="async"
+          className="mx-auto block h-auto w-full max-w-[1720px]"
+        />
+      </div>
+
 
       {/* 7. CORPORATE LIGHT-SLATE FOOTER */}
       <Footer
