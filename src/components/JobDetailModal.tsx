@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import type { JobListing } from '../types';
 import { BrandAvatar } from './BrandAvatar';
-import { resolveApplyUrl } from '../utils/referralLinks';
+import { isReferralUrl, resolveApplyUrl } from '../utils/referralLinks';
 import { shareContent } from '../utils/shareHelper';
 
 interface JobDetailModalProps {
@@ -213,10 +213,12 @@ export const JobDetailModal: React.FC<JobDetailModalProps> = ({
 
           <ExampleListingNotice />
 
+          <p className="text-[11px] leading-relaxed text-slate-500">You finish applying on the company&apos;s own site. Referral links are marked and may earn us a reward at no cost to you.</p>
+
           <a
             href={resolveApplyUrl(job.company, job.applyUrl)}
             target="_blank"
-            rel="noopener noreferrer"
+            rel={isReferralUrl(resolveApplyUrl(job.company, job.applyUrl)) ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
             className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#1D4ED8] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1E40AF] whitespace-nowrap shrink-0"
           >
             <span>Apply Now ↗</span>

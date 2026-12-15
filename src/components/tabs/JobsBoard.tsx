@@ -32,7 +32,7 @@ import { JobDetailModal } from '../JobDetailModal';
 import type { PostJobTier } from '../PostJobModal';
 import { getLocalDateKey } from '../DailyCheckInBar';
 import { getTodaysTopTier1Drops } from '../../utils/dailyHabits';
-import { resolveApplyUrl } from '../../utils/referralLinks';
+import { isReferralUrl, resolveApplyUrl } from '../../utils/referralLinks';
 import { shareContent } from '../../utils/shareHelper';
 
 export interface JobsSearchTriggerPayload {
@@ -922,7 +922,7 @@ export const JobsBoard: React.FC<JobsBoardProps> = ({
                       <a
                         href={drop.applyUrl}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel={isReferralUrl(drop.applyUrl) ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
                         className="inline-flex min-h-[34px] items-center justify-center rounded-full bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-[#1D4ED8] whitespace-nowrap"
                       >
                         Apply →

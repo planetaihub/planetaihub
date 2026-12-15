@@ -105,7 +105,7 @@ export const FeaturedVideoSpotlight: React.FC<FeaturedVideoSpotlightProps> = ({
                   <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
                   <span>Check pay on the company site</span>
                 </span>
-                <span>Direct Application Link</span>
+                <span>You finish applying on the company&apos;s site</span>
               </div>
             </>
           ) : (

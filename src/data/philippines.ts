@@ -67,6 +67,7 @@ export const PH_SECTIONS: PhSection[] = [
       'These are common categories, not promises of work. Each company sets its own requirements, pay and availability.',
     items: [
       { title: 'AI data and language work', text: 'Reviewing, labelling or checking AI answers. Roles that need Filipino or Tagalog together with English sometimes appear because AI companies need good local-language data.' },
+      { title: 'Voice and audio recording', text: 'Some platforms ask Filipino-English speakers to record short scripts or review audio. Task types, how pay is counted (per task or per hour) and device needs differ, so read each posting. Your voice is personal data: do not give a recording to anyone who asks you to pay, or who does not clearly name the company and its terms.' },
       { title: 'Customer support', text: 'Chat and email support for overseas companies, with clear schedules and training.' },
       { title: 'Virtual assistance', text: 'Admin, scheduling and inbox work for busy people and small businesses.' },
       { title: 'Content and translation', text: 'Writing, editing, captioning and translation between English and Filipino.' },
