@@ -98,6 +98,13 @@ export const TABS: NavTabItem[] = [
     icon: ShieldAlert,
   },
   {
+    id: 'track',
+    label: 'PlanetAI Hub Track',
+    desktopLabel: 'Track',
+    shortLabel: 'Track',
+    icon: MapPin,
+  },
+  {
     id: 'philippines',
     label: 'Philippines Guide',
     desktopLabel: 'Philippines Guide',

@@ -69,5 +69,8 @@ export const philippinesBody = () =>
   '<h2>Common questions</h2>' + PH_FAQ.map((f) => '<h3>' + f.q + '</h3><p>' + f.a + '</p>').join('') +
   '<p><a href="/jobs">Browse remote jobs</a> · <a href="/scam-shield">Scam Shield</a> · <a href="/remote-work">Remote Work Starter Guide</a></p></main>';
 
+export const trackBody = () =>
+  '<main><h1>PlanetAI Hub Track: a free personal safety dashboard</h1><p>Track runs in your browser. See your location while the page is open, save safe zones such as home or work, keep a call log of numbers you want to watch, check suspicious messages with a scam scanner, and keep a list of alerts. You can lock the dashboard with a 4-digit PIN.</p><h2>What Track can and cannot do</h2><ul><li>It only works while the page is open.</li><li>It cannot read your phone call history, so the call log is entered by you.</li><li>It does not contact emergency services or anyone else on its own. In an emergency, call your local emergency number.</li><li>All data stays in your browser local storage on your device and is never sent to PlanetAI Hub.</li></ul><p><a href="/scam-shield">Scam Shield</a> · <a href="/security-vault">Security Vault</a></p></main>';
+
 export const injectBody = (html: string, body: string) =>
   html.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);

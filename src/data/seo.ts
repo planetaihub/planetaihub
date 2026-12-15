@@ -69,6 +69,10 @@ export const SUITE_SEO_DATA: Record<TabId, { title: string; description: string 
     title: 'Scam Shield — Check a Job or Online Offer for Red Flags | PlanetAI Hub',
     description: 'Free scam checker for job offers, task scams, fake recruiters and AI voice fakes. Tick the warning signs, learn how to verify an employer, and what to do if it already happened.',
   },
+  track: {
+    title: 'PlanetAI Hub Track — Free Personal Safety Dashboard, Safe Zones & Scam Scanner | PlanetAI Hub',
+    description: 'A free browser-based safety dashboard: view your location, set safe zones, keep a call log, scan suspicious messages and track alerts. Data stays on your device.',
+  },
   philippines: {
     title: 'Philippines Remote Work Guide — Getting Paid, Tax Basics, Scams | PlanetAI Hub',
     description: 'A plain-English guide for Filipinos starting remote or online work: getting paid from abroad, tax awareness, time zones, scams to avoid, and Philippines-friendly roles.',

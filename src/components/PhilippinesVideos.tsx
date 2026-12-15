@@ -1,6 +1,5 @@
 import React from 'react';
 import { PH_VIDEOS } from '../data/phVideos';
-import { REFERRAL_URLS } from '../utils/referralLinks';
 
 export const PhilippinesVideos: React.FC = () => (
   <div id="ph-videos" className="scroll-mt-24 space-y-4">
@@ -41,10 +40,5 @@ export const PhilippinesVideos: React.FC = () => (
         </li>
       ))}
     </ul>
-    <p className="text-xs leading-relaxed text-slate-500">
-      Making your own training or practice videos? An AI voice tool such as{' '}
-      <a href={REFERRAL_URLS.elevenlabs} target="_blank" rel="sponsored noopener noreferrer" className="font-semibold text-[#1D4ED8] hover:underline">ElevenLabs</a>{' '}
-      can read your script aloud. This is a referral link: we may earn a reward if you sign up, at no cost to you. Check its current plans on its own site.
-    </p>
   </div>
 );

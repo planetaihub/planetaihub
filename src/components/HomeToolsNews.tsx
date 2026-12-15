@@ -7,6 +7,7 @@ const TOOL_LINKS: Array<{ label: string; tab: TabId }> = [
   { label: 'Scam Message Scanner', tab: 'scam-shield' },
   { label: 'Resume and interview studio', tab: 'career-studio' },
   { label: 'Rate calculators', tab: 'finance-docs' },
+  { label: 'Safety dashboard (Track)', tab: 'track' },
   { label: 'Developer tools', tab: 'dev-tools' },
   { label: 'Live earning platforms', tab: 'live-earning' },
 ];

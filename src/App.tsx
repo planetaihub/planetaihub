@@ -91,6 +91,9 @@ const ProductivityTab = lazyWithReload(() =>
 const ScamShieldTab = lazyWithReload(() =>
   import('./components/tabs/ScamShieldTab').then((m) => ({ default: m.ScamShieldTab }))
 );
+const TrackTab = lazyWithReload(() =>
+  import('./components/tabs/TrackTab').then((m) => ({ default: m.TrackTab }))
+);
 const PhilippinesTab = lazyWithReload(() =>
   import('./components/tabs/PhilippinesTab').then((m) => ({ default: m.PhilippinesTab }))
 );
@@ -120,7 +123,7 @@ const TOOL_GROUPS: Array<{ title: string; tabs: TabId[] }> = [
   { title: 'Jobs & career', tabs: ['jobs', 'career-studio', 'live-earning', 'remote-work', 'philippines'] },
   { title: 'Learn', tabs: ['ai-education', 'video-academy', 'va-academy', 'editorial-briefings'] },
   { title: 'Work tools', tabs: ['ai-assistants', 'dev-tools', 'workspace-studio', 'productivity'] },
-  { title: 'Money & wellbeing', tabs: ['finance-docs', 'security-vault', 'scam-shield', 'health-weather'] },
+  { title: 'Money & wellbeing', tabs: ['finance-docs', 'security-vault', 'scam-shield', 'track', 'health-weather'] },
 ];
 
 export const SOCIAL_LINKS = {
@@ -182,6 +185,10 @@ const normalizeRouteToTab = (routeCandidate: string): RouteResolution => {
 
   if (clean.startsWith('scam-shield') || clean === 'scams') {
     return { tab: 'scam-shield' };
+  }
+
+  if (clean.startsWith('track')) {
+    return { tab: 'track' };
   }
 
   if (clean.startsWith('philippines') || clean === 'ph') {
@@ -1081,6 +1088,8 @@ export default function App() {
         return <VaAcademyTab externalTrackTrigger={academyTrackTrigger} />;
       case 'security-vault':
         return <SecurityVaultTab />;
+      case 'track':
+        return <TrackTab />;
       case 'workspace-studio':
         return <WorkspaceStudioTab />;
       case 'editorial-briefings':

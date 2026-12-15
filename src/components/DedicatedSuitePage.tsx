@@ -29,6 +29,14 @@ const SUITE_EDITORIAL_GUIDES: Record<Exclude<TabId, 'jobs'>, SuiteEditorialCopy>
     paragraph2:
       'Real employers do not charge you to be hired, and nobody legitimate needs gift cards, crypto or your bank login before a verified offer. Use the verification steps and the recovery checklist if something already went wrong. This is general guidance, not legal advice.',
   },
+  track: {
+    heading: 'PlanetAI Hub Track: A Free Personal Safety Dashboard In Your Browser',
+    tagline: 'Location, Safe Zones, Call Notes, Scam Scanner And Alerts, Stored Only On Your Device',
+    paragraph1:
+      'PlanetAI Hub Track is a free safety dashboard that runs in your browser. You can see your location while the page is open, save safe zones such as home or work, keep a call log of numbers you want to watch, paste suspicious messages into a scam scanner and keep a list of alerts.',
+    paragraph2:
+      'Track is a helper, not a security service. It cannot read your phone\'s call history and it does not contact emergency services by itself, so in an emergency call your local emergency number. Everything you enter is stored only in your browser\'s local storage on your device and is never sent to PlanetAI Hub.',
+  },
   philippines: {
     heading: 'Philippines Remote Work Guide: Getting Paid, Tax Basics, Time Zones & Scams',
     tagline: 'A Plain-English Guide For Filipinos Starting Remote or Online Work',

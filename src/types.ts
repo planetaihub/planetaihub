@@ -13,6 +13,7 @@ export type TabId =
   | 'scam-shield'
   | 'remote-work'
   | 'philippines'
+  | 'track'
   | 'security-vault'
   | 'editorial-briefings'
   | 'workspace-studio';
