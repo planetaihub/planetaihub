@@ -448,18 +448,18 @@ Thank you for your prompt attention to this matter.`;
             <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
               <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
                 <FileCheck className="h-4 w-4 text-[#1D4ED8]" aria-hidden="true" />
-                <h4 className="text-sm font-bold text-slate-900">Guaranteed Recurring Yield</h4>
+                <h4 className="text-sm font-bold text-slate-900">Recurring Retainer Estimate</h4>
               </div>
 
               <div className="rounded-xl border border-blue-200 bg-blue-50/60 p-4">
                 <span className="text-[11px] font-semibold text-[#1D4ED8] uppercase tracking-wider">
-                  Guaranteed Monthly Retainer Fee
+                  Monthly Retainer Fee
                 </span>
                 <div className="mt-1 font-mono text-3xl font-bold text-[#1D4ED8] tabular-nums">
                   ${retainerCalc.monthlyRetainerFee.toLocaleString()} / mo
                 </div>
                 <p className="mt-1 text-xs text-blue-900">
-                  Effective Rate: <strong className="font-mono font-semibold">${retainerCalc.discountedHourly.toFixed(2)}/hr</strong> (Guaranteed Annual ARR: <strong className="font-mono">${retainerCalc.annualContractorArr.toLocaleString()}/yr</strong>)
+                  Effective Rate: <strong className="font-mono font-semibold">${retainerCalc.discountedHourly.toFixed(2)}/hr</strong> (Estimated annual total: <strong className="font-mono">${retainerCalc.annualContractorArr.toLocaleString()}/yr</strong>)
                 </p>
               </div>
 

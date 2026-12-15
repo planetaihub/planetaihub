@@ -80,7 +80,7 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
   const [category, setCategory] = useState<JobCategory>('AI Training & RLHF');
   const [type, setType] = useState<JobRoleLevel>('Contract');
   const [region, setRegion] = useState<RemoteRegion>('Worldwide');
-  const [payRange, setPayRange] = useState('$45 - $70 / hr');
+  const [payRange, setPayRange] = useState('');
   const [location, setLocation] = useState('Remote (Worldwide)');
   const [applyUrl, setApplyUrl] = useState('https://');
   const [videoUrl, setVideoUrl] = useState('');
@@ -468,6 +468,9 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
                 </p>
               </button>
             </div>
+            <p className="text-[11px] leading-relaxed text-slate-500">
+              Paid placement is advertising. It does not guarantee views, applicants or hires. Listings must be real roles with accurate pay, and roles that ask candidates to pay a fee are not accepted.
+            </p>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
@@ -513,7 +516,7 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
                   type="text"
                   value={payRange}
                   onChange={(e) => setPayRange(e.target.value)}
-                  placeholder="$50 - $85 / hr or $140k - $180k"
+                  placeholder="Enter the real pay range from your posting"
                   className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 font-mono text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
                 />
               </div>
