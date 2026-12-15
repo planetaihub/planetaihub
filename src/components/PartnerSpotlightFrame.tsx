@@ -37,25 +37,25 @@ function getPartnerTracks(
     return [
       {
         code: 'TRACK 01',
-        title: 'AI Code & System Evaluation',
+        title: 'AI Code Evaluation',
         rate: 'See company site',
         detail:
           screeningFocus ||
-          '20-min structured technical screen scoring quantified architecture & debugging impact.',
+          'Work on evaluating AI-written code and systems. Screening steps are set by the company, so check its site.',
       },
       {
         code: 'TRACK 02',
-        title: 'Reasoning & Rubric Calibration',
+        title: 'Answer Review & Rubrics',
         rate: 'See company site',
         detail:
-          'Multi-step boundary case audits and frontier research model preference grading.',
+          'Work on reviewing and ranking AI model answers against written guidelines.',
       },
       {
         code: 'TRACK 03',
-        title: 'Direct Research Lab Placement',
-        rate: 'Async USD Contracts',
+        title: 'Contract Projects',
+        rate: 'See company site',
         detail:
-          'Direct matching with vetted frontier AI engineering and evaluation teams.',
+          'Projects and terms vary. Read the company\'s own contract and payment terms before you accept.',
       },
     ];
   }
@@ -64,25 +64,25 @@ function getPartnerTracks(
     return [
       {
         code: 'TRACK 01',
-        title: 'Coding & STEM Evaluation',
+        title: 'Coding & STEM Review',
         rate: 'See company site',
         detail:
           screeningFocus ||
-          'Baseline domain qualifier in TypeScript, Python, SQL, or applied mathematics.',
+          'Work in coding or STEM subjects. Any qualifying test is set by the company, so check its site.',
       },
       {
         code: 'TRACK 02',
-        title: 'SxS Factuality & Rubric Review',
+        title: 'Answer Comparison & Fact-Checking',
         rate: 'See company site',
         detail:
-          'Side-by-side LLM response ranking with rigorous citation and logic checks.',
+          'Work on comparing AI answers and checking facts and logic.',
       },
       {
         code: 'TRACK 03',
-        title: 'Flexible Weekly USD Payouts',
-        rate: 'Self-Paced Global',
+        title: 'Flexible Online Work',
+        rate: 'See company site',
         detail:
-          'Asynchronous global queues with senior reviewer advancement tiers.',
+          'Availability, task supply and payout rules vary. Check the company site for your country.',
       },
     ];
   }
@@ -90,25 +90,25 @@ function getPartnerTracks(
   return [
     {
       code: 'TRACK 01',
-      title: 'AI Coding & RLHF Benchmarking',
+      title: 'AI Coding & Answer Review',
       rate: 'See company site',
       detail:
         screeningFocus ||
-        '5-min async technical walkthrough evaluating Python, TypeScript & API trade-offs.',
+        'Work on evaluating AI answers and code. Screening steps are set by the company, so check its site.',
     },
     {
       code: 'TRACK 02',
-      title: 'Full-Stack & LLM Systems Engineering',
+      title: 'AI Product Engineering',
       rate: 'See company site',
       detail:
-        'Production React, Node.js, RAG architecture & latency optimization for AI product teams.',
+        'Engineering roles related to AI products. Listings change, so check the company site for open roles.',
     },
     {
       code: 'TRACK 03',
-      title: 'Domain Expert Model Evaluation',
+      title: 'Domain Expert Review',
       rate: 'See company site',
       detail:
-        'High-signal code audits, reasoning verification & structured preference grading.',
+        'Subject-expert review of AI answers, such as checking reasoning and accuracy.',
     },
   ];
 }
@@ -176,7 +176,7 @@ export const PartnerSpotlightFrame: React.FC<PartnerSpotlightFrameProps> = ({
                 {company}
               </p>
               <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700">
-                FEATURED PARTNER
+                FEATURED · REFERRAL
               </span>
             </div>
             <p className="truncate text-[11px] font-medium text-slate-600">
@@ -244,7 +244,7 @@ export const PartnerSpotlightFrame: React.FC<PartnerSpotlightFrameProps> = ({
                   {company}
                 </span>
                 <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700">
-                  FEATURED PARTNER
+                  FEATURED · REFERRAL
                 </span>
               </div>
               <p className="truncate text-[11px] font-medium text-slate-500">
@@ -256,7 +256,7 @@ export const PartnerSpotlightFrame: React.FC<PartnerSpotlightFrameProps> = ({
           <a
             href={primaryCtaHref}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="sponsored noopener noreferrer"
             className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-4 py-2.5 text-center text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1E40AF] sm:text-sm"
           >
             <span>{primaryCtaLabel}</span>
@@ -293,14 +293,14 @@ export const PartnerSpotlightFrame: React.FC<PartnerSpotlightFrameProps> = ({
                       id="partner-overview-modal-title"
                       className="truncate font-display text-base font-bold text-slate-900 sm:text-lg"
                     >
-                      PlanetAI Hub × {company}
+                      {company} role types
                     </h3>
                     <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700">
-                      FEATURED PARTNER
+                      FEATURED · REFERRAL
                     </span>
                   </div>
                   <p className="truncate text-xs font-medium text-slate-600">
-                    Remote AI &amp; Engineering Tracks
+                    Examples only. Check the company site for current roles.
                   </p>
                 </div>
               </div>
@@ -345,7 +345,7 @@ export const PartnerSpotlightFrame: React.FC<PartnerSpotlightFrameProps> = ({
                 <a
                   href={applyUrl}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="sponsored noopener noreferrer"
                   className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-4 py-2 text-xs font-semibold text-[#1D4ED8] transition-colors hover:bg-blue-100"
                 >
                   <span>Candidate Track: Apply via {company}</span>
@@ -356,7 +356,7 @@ export const PartnerSpotlightFrame: React.FC<PartnerSpotlightFrameProps> = ({
                   <a
                     href={MICRO1_COMPANY_REFERRAL_URL}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="sponsored noopener noreferrer"
                     className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1E40AF]"
                   >
                     <span>Source Engineers via micro1</span>
