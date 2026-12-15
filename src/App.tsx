@@ -14,6 +14,7 @@ import { HomeLearn } from './components/HomeLearn';
 import { HomePhilippines } from './components/HomePhilippines';
 import { HomeDoors, HomeTrustStrip, HomeWelcome } from './components/HomeWelcome';
 import { HomeHero } from './components/HomeHero';
+import { HomeNewsletter, HomeTools } from './components/HomeToolsNews';
 import { Footer, type LegalModalType } from './components/Footer';
 import { HeroSpotlightShowcase } from './components/HeroSpotlightShowcase';
 import { AdBanner } from './components/AdBanner';
@@ -1214,9 +1215,13 @@ export default function App() {
 
       <HomeWelcome />
 
+      <HomePhilippines />
+
       <HomeLearn />
 
-      <HomePhilippines />
+      <HomeTools onSelectTab={(tab) => handleSelectTab(tab)} />
+
+      <HomeNewsletter />
 
       <HowItWorks />
 

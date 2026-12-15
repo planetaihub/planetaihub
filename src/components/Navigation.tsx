@@ -180,16 +180,14 @@ export const Navigation: React.FC<NavigationProps> = ({
   savedCount,
   onOpenSavedJobs,
   onScrollToWorkspace,
-  onScrollToBriefings,
-  onOpenAbout,
 }) => {
   const [isMobileSuitesOpen, setIsMobileSuitesOpen] = useState(false);
 
   const anchorLinks = [
-    { label: 'Jobs', onClick: () => onSelectTab('jobs') },
+    { label: 'Learn', onClick: () => onSelectTab('ai-education') },
+    { label: 'Jobs & earning', onClick: () => onSelectTab('jobs') },
+    { label: 'Stay safe', onClick: () => onSelectTab('scam-shield') },
     { label: 'Tools', onClick: onScrollToWorkspace },
-    { label: 'Articles', onClick: onScrollToBriefings },
-    { label: 'About', onClick: onOpenAbout },
   ];
 
   const primaryMobileItems = MOBILE_PRIMARY_TABS.map(
@@ -234,6 +232,15 @@ export const Navigation: React.FC<NavigationProps> = ({
               <ShareAppButton variant="light" />
               <PWAInstallButton variant="light" />
             </div>
+
+            <button
+              type="button"
+              onClick={() => onSelectTab('philippines')}
+              className="hidden min-h-[36px] items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 transition-colors hover:border-[#1D4ED8] hover:text-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] whitespace-nowrap md:inline-flex"
+            >
+              <MapPin className="h-3.5 w-3.5 text-[#1D4ED8]" aria-hidden="true" />
+              Philippines
+            </button>
 
             <button
               type="button"
