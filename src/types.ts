@@ -1,4 +1,5 @@
 export type TabId =
+  | 'home'
   | 'jobs'
   | 'career-studio'
   | 'ai-assistants'

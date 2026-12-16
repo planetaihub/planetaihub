@@ -72,7 +72,7 @@ export const Footer: React.FC<FooterProps> = ({
             <div>
               <button
                 type="button"
-                onClick={() => onSelectTab('jobs')}
+                onClick={() => onSelectTab('home')}
                 className="inline-flex items-center gap-2.5 font-display text-xl font-bold tracking-tight text-slate-900 transition-colors hover:text-[#1D4ED8]"
               >
                 <BrandLogo className="h-7 w-7 shrink-0" />

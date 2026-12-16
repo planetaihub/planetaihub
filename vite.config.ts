@@ -32,6 +32,7 @@ export default defineConfig(() => {
             // One HTML file per suite, so crawlers and link previews see the right title
             const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
             for (const [tab, seo] of Object.entries(SUITE_SEO_DATA)) {
+              if (tab === 'home') continue;
               const url = `https://planetaihub.com/${tab}`;
               const base = applyPageMeta(indexHtml, {...seo, url});
               fs.writeFileSync(path.join(distDir, `${tab}.html`), tab === 'ai-education' ? injectBody(base, educationBody()) : tab === 'philippines' ? injectBody(base, philippinesBody()) : tab === 'track' ? injectBody(base, trackBody()) : tab === 'ph-tax' ? injectBody(base, phTaxBody()) : base);

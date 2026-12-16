@@ -216,7 +216,7 @@ export const Navigation: React.FC<NavigationProps> = ({
           {/* Left: PlanetAI Hub Logo */}
           <button
             type="button"
-            onClick={() => onSelectTab('jobs')}
+            onClick={() => onSelectTab('home')}
             className="inline-flex min-w-0 items-center gap-1.5 sm:gap-2 font-display text-base font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 transition-colors hover:text-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8] sm:text-xl"
           >
             <BrandLogo className="h-6 w-6 sm:h-7 sm:w-7 shrink-0" />

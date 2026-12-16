@@ -2,7 +2,7 @@ import { ExternalLink } from 'lucide-react';
 import { REFERRAL_URLS } from '../utils/referralLinks';
 
 interface FeaturedPartnersProps {
-  onSeeAll: () => void;
+  onSeeAll?: () => void;
 }
 
 export const PARTNERS = [
@@ -48,13 +48,15 @@ export function FeaturedPartners({ onSeeAll }: FeaturedPartnersProps) {
               Remote platforms we list. Always read each platform&apos;s own terms and current pay before you join.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={onSeeAll}
-            className="text-sm font-semibold text-[#1D4ED8] hover:underline"
-          >
-            See all platforms
-          </button>
+          {onSeeAll && (
+            <button
+              type="button"
+              onClick={onSeeAll}
+              className="text-sm font-semibold text-[#1D4ED8] hover:underline"
+            >
+              See all platforms
+            </button>
+          )}
         </div>
 
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

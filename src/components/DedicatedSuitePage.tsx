@@ -20,7 +20,7 @@ interface SuiteEditorialCopy {
   paragraph2: string;
 }
 
-const SUITE_EDITORIAL_GUIDES: Record<Exclude<TabId, 'jobs'>, SuiteEditorialCopy> = {
+const SUITE_EDITORIAL_GUIDES: Record<Exclude<TabId, 'jobs' | 'home'>, SuiteEditorialCopy> = {
   'scam-shield': {
     heading: 'Scam Shield: Check a Job or Online Offer for Scam Warning Signs',
     tagline: 'Free Red-Flag Checker, Verification Steps & What To Do If You Were Scammed',
@@ -168,7 +168,7 @@ const SUITE_EDITORIAL_GUIDES: Record<Exclude<TabId, 'jobs'>, SuiteEditorialCopy>
 };
 
 interface DedicatedSuitePageProps {
-  activeTab: Exclude<TabId, 'jobs'>;
+  activeTab: Exclude<TabId, 'jobs' | 'home'>;
   onBackToHub: () => void;
   onSelectTab: (tab: TabId) => void;
   onScrollToBriefings: () => void;

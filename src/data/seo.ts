@@ -20,6 +20,10 @@ export const LEGAL_SEO_DATA: Record<'about' | 'contact' | 'privacy' | 'terms', {
 };
 
 export const SUITE_SEO_DATA: Record<TabId, { title: string; description: string }> = {
+  home: {
+    title: 'PlanetAI Hub — Free AI Education, Remote Jobs, Scam Safety & Tools',
+    description: 'A free, independent hub for learning AI, finding honest remote work, checking job scams and using free browser tools. No sign-up.',
+  },
   jobs: {
     title: 'PlanetAI Hub — Remote AI Jobs, Free AI Tools & AI Education',
     description:

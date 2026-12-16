@@ -8,18 +8,15 @@ import { CompanyMarquee } from './components/CompanyMarquee';
 import { DedicatedSuitePage } from './components/DedicatedSuitePage';
 import { FocusedPrepWorkspace } from './components/FocusedPrepWorkspace';
 import { BackToTop } from './components/BackToTop';
-import { HowItWorks } from './components/HowItWorks';
 import { FeaturedPartners } from './components/FeaturedPartners';
-import { HomeLearn } from './components/HomeLearn';
-import { HomePhilippines } from './components/HomePhilippines';
-import { HomeDoors, HomeTrustStrip, HomeWelcome } from './components/HomeWelcome';
-import { HomeHero } from './components/HomeHero';
-import { HomeNewsletter, HomeTools } from './components/HomeToolsNews';
+import { HomeTrustStrip } from './components/HomeWelcome';
+import { HubHome } from './components/HubHome';
+import { HomeNewsletter } from './components/HomeToolsNews';
 import { Footer, type LegalModalType } from './components/Footer';
 import { HeroSpotlightShowcase } from './components/HeroSpotlightShowcase';
 import { AdBanner } from './components/AdBanner';
 import { InstallAppModal } from './components/InstallAppModal';
-import { Navigation, TABS } from './components/Navigation';
+import { Navigation } from './components/Navigation';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { PostJobModal, type PostJobTier } from './components/PostJobModal';
 import { PWAInstallBanner } from './components/PWAInstallBanner';
@@ -122,12 +119,6 @@ const EditorialBriefings = lazyWithReload(() =>
   import('./components/EditorialBriefings').then((m) => ({ default: m.EditorialBriefings }))
 );
 
-const TOOL_GROUPS: Array<{ title: string; tabs: TabId[] }> = [
-  { title: 'Jobs & career', tabs: ['jobs', 'career-studio', 'live-earning', 'remote-work', 'philippines'] },
-  { title: 'Learn', tabs: ['ai-education', 'video-academy', 'va-academy', 'editorial-briefings'] },
-  { title: 'Work tools', tabs: ['ai-assistants', 'dev-tools', 'workspace-studio', 'productivity'] },
-  { title: 'Money & wellbeing', tabs: ['finance-docs', 'security-vault', 'scam-shield', 'track', 'ph-tax', 'health-weather'] },
-];
 
 export const SOCIAL_LINKS = {
   website: 'https://planetaihub.com',
@@ -238,7 +229,11 @@ const normalizeRouteToTab = (routeCandidate: string): RouteResolution => {
     return { tab: 'workspace-studio' };
   }
 
-  return { tab: 'jobs' };
+  if (clean.startsWith('jobs')) {
+    return { tab: 'jobs' };
+  }
+
+  return { tab: 'home' };
 };
 
 const LEGAL_PAGES = ['about', 'contact', 'privacy', 'terms'] as const;
@@ -264,7 +259,7 @@ const resolveInitialTab = (): TabId => {
     const candidate = path || queryTab || hash;
     return normalizeRouteToTab(candidate).tab;
   }
-  return 'jobs';
+  return 'home';
 };
 
 export default function App() {
@@ -344,7 +339,7 @@ export default function App() {
   const changeLegalModal = (modal: LegalModalType) => {
     setLegalModal(modal);
     if (typeof window === 'undefined') return;
-    const target = modal ? `/${modal}` : activeTab === 'jobs' ? '/' : `/${activeTab}`;
+    const target = modal ? `/${modal}` : activeTab === 'home' ? '/' : `/${activeTab}`;
     if (window.location.pathname !== target || window.location.search) {
       window.history.pushState(null, '', target);
     }
@@ -427,7 +422,7 @@ export default function App() {
       const currentPath =
         typeof window !== 'undefined' && window.location.pathname !== '/'
           ? window.location.pathname
-          : activeTab === 'jobs'
+          : activeTab === 'home'
           ? '/'
           : `/${activeTab}`;
 
@@ -637,7 +632,7 @@ export default function App() {
   const handleSelectTab = (tab: TabId, shouldScroll = true) => {
     setActiveTab(tab);
     if (typeof window !== 'undefined') {
-      const nextUrl = tab === 'jobs' ? '/jobs' : `/${tab}`;
+      const nextUrl = tab === 'home' ? '/' : `/${tab}`;
       window.history.pushState(null, '', nextUrl);
       if (tab !== 'jobs') {
         window.scrollTo({ top: 0, behavior: 'auto' });
@@ -650,7 +645,7 @@ export default function App() {
   };
 
   const handleBackToHub = () => {
-    setActiveTab('jobs');
+    setActiveTab('home');
     if (typeof window !== 'undefined') {
       window.history.pushState(null, '', '/');
       window.scrollTo({ top: 0, behavior: 'auto' });
@@ -658,15 +653,15 @@ export default function App() {
   };
 
   const handleScrollToWorkspace = () => {
-    if (activeTab !== 'jobs') {
-      setActiveTab('jobs');
+    if (activeTab !== 'home') {
+      setActiveTab('home');
       if (typeof window !== 'undefined') {
         window.history.pushState(null, '', '/');
       }
-      setTimeout(() => scrollToElement('workspace-showcase'), 80);
+      setTimeout(() => scrollToElement('hub-cards'), 80);
       return;
     }
-    scrollToElement('workspace-showcase');
+    scrollToElement('hub-cards');
   };
 
   const handleScrollToBriefings = () => {
@@ -1034,9 +1029,17 @@ export default function App() {
         );
       case 'live-earning':
         return (
-          <LiveEarningTab
-            onNavigateRoutineTab={(tab) => handleSelectTab(tab)}
-          />
+          <>
+            <LiveEarningTab
+              onNavigateRoutineTab={(tab) => handleSelectTab(tab)}
+            />
+            <div className="-mx-4 mt-10 sm:-mx-6">
+              <FeaturedPartners />
+              <section aria-label="Featured hiring platforms" className="no-print border-y border-slate-200 bg-slate-50">
+                <CompanyMarquee variant="light" />
+              </section>
+            </div>
+          </>
         );
       case 'scam-shield':
         return (
@@ -1159,7 +1162,7 @@ export default function App() {
     }
 
     // Dedicated 1-Click Breathing Pages for All Non-Job Suites
-    if (activeTab !== 'jobs') {
+    if (activeTab !== 'jobs' && activeTab !== 'home') {
       return (
         <>
           <OfflineIndicator />
@@ -1215,98 +1218,58 @@ export default function App() {
 
       <HomeTrustStrip />
 
-      {/* 1. HOMEPAGE HERO: EDUCATIONAL VIDEO */}
-      <HomeHero
-        onBrowseJobs={() => scrollToElement('jobs-directory-list', 80)}
-        onSearchJobs={(query) => {
-          setJobViewMode('all');
-          setJobsSearchTrigger({ query, nonce: Date.now() });
-        }}
-        onSelectTab={(tab) => handleSelectTab(tab)}
-      />
+      {activeTab === 'home' ? (
+        <>
+          {/* Brand banner on top of the hub */}
+          <div className="no-print bg-slate-950">
+            <img
+              src="/images/header-banner.jpg"
+              srcSet="/images/header-banner-sm.jpg 860w, /images/header-banner.jpg 1720w"
+              sizes="100vw"
+              width={1720}
+              height={570}
+              alt="PlanetAI Hub: where human meets AI. Free remote AI careers, editorial briefings, developer tools and finance tools."
+              decoding="async"
+              fetchPriority="high"
+              className="mx-auto block h-auto w-full max-w-[1720px]"
+            />
+          </div>
 
-      <HomeDoors
-        onLearn={() => handleSelectTab('ai-education')}
-        onJobs={() => scrollToElement('jobs-directory-list', 80)}
-        onSafety={() => handleSelectTab('scam-shield')}
-      />
+          <HubHome onSelectTab={(tab) => handleSelectTab(tab)} />
 
-      <HomeWelcome />
+          <p className="no-print border-t border-slate-200 bg-white px-4 py-5 text-center text-sm text-slate-600">
+            How it works: pick a card, read or try the tool, and finish any job application on the company&apos;s own site.
+          </p>
 
-      <HomePhilippines />
+          <HomeNewsletter />
 
-      <HomeLearn />
-
-      <HomeTools onSelectTab={(tab) => handleSelectTab(tab)} />
-
-      <HomeNewsletter />
-
-      <HowItWorks />
-
-      <FeaturedPartners onSeeAll={() => handleSelectTab('live-earning')} />
-
-      {/* Light-Slate Partner / Platform Marquee Strip */}
-      <section
-        aria-label="Featured hiring platforms"
-        className="no-print border-y border-slate-200 bg-slate-50"
-      >
-        <CompanyMarquee variant="light" />
-      </section>
-
-      {/* 2. DEDICATED SUITE LAUNCHER GRID + SPACIOUS FULL-WIDTH JOB BOARD */}
+          <section aria-label="Advertisement" className="no-print border-t border-slate-200 bg-[#F8FAFC] py-6">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6">
+              <AdBanner />
+            </div>
+          </section>
+        </>
+      ) : (
+        <>
       <main className="w-full max-w-full overflow-x-clip bg-white">
         <section
           id="workspace-showcase"
           aria-label="PlanetAI Hub Suites and Job Board"
           className="scroll-mt-20 mx-auto w-full max-w-7xl px-4 pt-6 pb-8 sm:px-6 sm:pt-10 space-y-8"
         >
-          {/* Clean 1-Click Dedicated Page Suite Switcher Grid (Zero Horizontal Scrolling) */}
-          <div className="no-print rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/80">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#1D4ED8]">
-                  Explore all tools
-                </p>
-                <p className="text-xs text-slate-600">
-                  Career, learning, finance and developer tools, each on its own page.
-                </p>
-              </div>
-              <span className="font-mono text-[11px] font-medium text-slate-500">
-                Zero Sign-Up · Browser-Local
-              </span>
-            </div>
-
-            <nav aria-label="Tools by category" className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-              {TOOL_GROUPS.map((group) => (
-                <div key={group.title}>
-                  <h3 className="mb-2 text-xs font-bold text-slate-900">{group.title}</h3>
-                  <div className="grid grid-cols-2 gap-2 md:grid-cols-1">
-                    {group.tabs.map((id) => TABS.find((t) => t.id === id)!).map((tab) => {
-                const Icon = tab.icon;
-                const isActive = activeTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    aria-current={isActive ? 'page' : undefined}
-                    onClick={() => handleSelectTab(tab.id, tab.id === 'jobs')}
-                    className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-all text-center ${
-                      isActive
-                        ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white shadow-sm'
-                        : 'border-slate-200 bg-white text-slate-700 hover:border-[#1D4ED8]/40 hover:bg-blue-50/40 hover:text-[#1D4ED8]'
-                    }`}
-                  >
-                    <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <span className="leading-snug">{tab.desktopLabel}</span>
-                  </button>
-                );
-                    })}
-                  </div>
-                </div>
-              ))}
-            </nav>
+          <div className="no-print">
+            <button
+              type="button"
+              onClick={handleBackToHub}
+              className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#1D4ED8] hover:underline"
+            >
+              ← All PlanetAI Hub rooms
+            </button>
+            <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-slate-900">Remote Jobs</h1>
+            <p className="mt-1 max-w-2xl text-sm text-slate-600">
+              Jobs gathered from public company job boards. You finish applying on the company&apos;s own site.
+            </p>
           </div>
-
 
           <div className="no-print">
             <PWAInstallBanner />
@@ -1402,22 +1365,8 @@ export default function App() {
         </section>
 
       </main>
-
-      {/* Brand banner (above the footer) */}
-      <div className="no-print bg-slate-950">
-        <img
-          src="/images/header-banner.jpg"
-          srcSet="/images/header-banner-sm.jpg 860w, /images/header-banner.jpg 1720w"
-          sizes="100vw"
-          width={1720}
-          height={570}
-          alt="PlanetAI Hub: where human meets AI. Free remote AI careers, editorial briefings, developer tools and finance tools."
-          loading="lazy"
-          decoding="async"
-          className="mx-auto block h-auto w-full max-w-[1720px]"
-        />
-      </div>
-
+        </>
+      )}
 
       {/* 7. CORPORATE LIGHT-SLATE FOOTER */}
       <Footer
