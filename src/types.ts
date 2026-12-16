@@ -14,6 +14,7 @@ export type TabId =
   | 'remote-work'
   | 'philippines'
   | 'track'
+  | 'ph-tax'
   | 'security-vault'
   | 'editorial-briefings'
   | 'workspace-studio';

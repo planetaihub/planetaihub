@@ -69,6 +69,10 @@ export const SUITE_SEO_DATA: Record<TabId, { title: string; description: string 
     title: 'Scam Shield — Check a Job or Online Offer for Red Flags | PlanetAI Hub',
     description: 'Free scam checker for job offers, task scams, fake recruiters and AI voice fakes. Tick the warning signs, learn how to verify an employer, and what to do if it already happened.',
   },
+  'ph-tax': {
+    title: 'PH Tax & BIR Desk — Freelancer Tax, SSS, PhilHealth & Pag-IBIG Guide | PlanetAI Hub',
+    description: 'A plain-English guide for Filipinos: BIR registration, the 8% option vs graduated rates, SSS, PhilHealth and Pag-IBIG contributions, and a free estimator.',
+  },
   track: {
     title: 'PlanetAI Hub Track — Free Personal Safety Dashboard, Safe Zones & Scam Scanner | PlanetAI Hub',
     description: 'A free browser-based safety dashboard: view your location, set safe zones, keep a call log, scan suspicious messages and track alerts. Data stays on your device.',

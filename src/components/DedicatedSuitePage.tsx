@@ -29,6 +29,14 @@ const SUITE_EDITORIAL_GUIDES: Record<Exclude<TabId, 'jobs'>, SuiteEditorialCopy>
     paragraph2:
       'Real employers do not charge you to be hired, and nobody legitimate needs gift cards, crypto or your bank login before a verified offer. Use the verification steps and the recovery checklist if something already went wrong. This is general guidance, not legal advice.',
   },
+  'ph-tax': {
+    heading: 'PH Tax & BIR Desk: Freelancer Tax, SSS, PhilHealth And Pag-IBIG In Plain English',
+    tagline: 'A Free Guide And Estimator For Filipino Employees And Freelancers',
+    paragraph1:
+      'If you work in the Philippines, you deal with the BIR for income tax and with three agencies for contributions: SSS, PhilHealth and Pag-IBIG. This page explains who pays what, how freelancers register and choose between the 8% option and graduated rates, and when returns are generally due.',
+    paragraph2:
+      'The estimator compares options using the published rates we checked in December 2026. It is general information, not tax advice. Rates and rules change, so confirm every figure with the BIR, the agencies or a licensed accountant.',
+  },
   track: {
     heading: 'PlanetAI Hub Track: A Free Personal Safety Dashboard In Your Browser',
     tagline: 'Location, Safe Zones, Call Notes, Scam Scanner And Alerts, Stored Only On Your Device',

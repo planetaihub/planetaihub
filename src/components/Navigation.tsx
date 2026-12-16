@@ -98,6 +98,13 @@ export const TABS: NavTabItem[] = [
     icon: ShieldAlert,
   },
   {
+    id: 'ph-tax',
+    label: 'PH Tax & BIR Desk',
+    desktopLabel: 'PH Tax Desk',
+    shortLabel: 'PH Tax',
+    icon: FileText,
+  },
+  {
     id: 'track',
     label: 'PlanetAI Hub Track',
     desktopLabel: 'Track',
