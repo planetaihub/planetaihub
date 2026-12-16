@@ -244,7 +244,7 @@ export const Footer: React.FC<FooterProps> = ({
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-2" aria-label="Official PlanetAI Hub social links">
+              <div className="flex flex-wrap items-center gap-2" aria-label="Official PlanetAI Hub social links">
                 <a
                   href={socialLinks.youtube}
                   target="_blank"
