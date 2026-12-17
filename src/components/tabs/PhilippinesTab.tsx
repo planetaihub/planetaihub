@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { MapPin } from 'lucide-react';
 import { PH_FAQ, PH_INTRO, PH_SECTIONS } from '../../data/philippines';
+import { REFERRAL_URLS } from '../../utils/referralLinks';
 import { AdBanner } from '../AdBanner';
 import { PhilippinesJobs } from '../PhilippinesJobs';
 import { PhilippinesFilipino } from '../PhilippinesFilipino';
@@ -120,6 +121,44 @@ export const PhilippinesTab: React.FC<PhilippinesTabProps> = ({
                 </article>
               ))}
             </div>
+            {s.id === 'getting-paid' && (
+              <div className="rounded-2xl border border-blue-200 bg-blue-50 p-4">
+                <h3 className="text-sm font-bold text-slate-900">Two local money apps with sign-up offers</h3>
+                <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                  These are referral links: we may receive a reward if you sign up, at no cost to you. The offers below are what each provider advertises. Terms and conditions apply and offers can end, so read the current terms in the app. Check that the app supports the kind of incoming payment you need before you rely on it for work income.
+                </p>
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  <article className="flex flex-col rounded-xl border border-slate-200 bg-white p-4">
+                    <h4 className="text-sm font-bold text-slate-900">One</h4>
+                    <p className="mt-1 flex-1 text-sm leading-relaxed text-slate-600">
+                      A money app for everyday spending. Advertised offer: a ₱150 bonus when you join with referral code V98HAR.
+                    </p>
+                    <a
+                      href={REFERRAL_URLS.one}
+                      target="_blank"
+                      rel="sponsored noopener noreferrer"
+                      className="mt-3 inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#1D4ED8] px-4 text-sm font-semibold text-white hover:bg-[#1E40AF]"
+                    >
+                      Join One (referral link)
+                    </a>
+                  </article>
+                  <article className="flex flex-col rounded-xl border border-slate-200 bg-white p-4">
+                    <h4 className="text-sm font-bold text-slate-900">MariBank</h4>
+                    <p className="mt-1 flex-1 text-sm leading-relaxed text-slate-600">
+                      A digital bank app. Advertised offer: up to ₱588 Pamasko when you sign up with referral code VA816738 and make a deposit. T&amp;Cs apply.
+                    </p>
+                    <a
+                      href={REFERRAL_URLS.maribank}
+                      target="_blank"
+                      rel="sponsored noopener noreferrer"
+                      className="mt-3 inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#1D4ED8] px-4 text-sm font-semibold text-white hover:bg-[#1E40AF]"
+                    >
+                      Open MariBank (referral link)
+                    </a>
+                  </article>
+                </div>
+              </div>
+            )}
             {s.id === 'getting-paid' && (
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
                 <h3 className="text-sm font-bold text-slate-900">Quick peso check</h3>
