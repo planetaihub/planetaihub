@@ -129,7 +129,10 @@ export const PhilippinesTab: React.FC<PhilippinesTabProps> = ({
                 </p>
                 <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   <article className="flex flex-col rounded-xl border border-slate-200 bg-white p-4">
-                    <h4 className="text-sm font-bold text-slate-900">Wise (international)</h4>
+                    <div className="flex items-center gap-3">
+                      <img src="/images/wise-logo.png" alt="Wise logo" width="48" height="48" loading="lazy" className="h-12 w-auto rounded-lg" />
+                      <h4 className="text-sm font-bold text-slate-900">Wise (international)</h4>
+                    </div>
                     <p className="mt-1 flex-1 text-sm leading-relaxed text-slate-600">
                       An international money service many freelancers use to receive foreign currency and convert it. Fees, supported currencies, verification and any invite reward are set by Wise, so read the current terms on their site.
                     </p>
@@ -143,7 +146,10 @@ export const PhilippinesTab: React.FC<PhilippinesTabProps> = ({
                     </a>
                   </article>
                   <article className="flex flex-col rounded-xl border border-slate-200 bg-white p-4">
-                    <h4 className="text-sm font-bold text-slate-900">One (local)</h4>
+                    <div className="flex items-center gap-3">
+                      <img src="/images/one-logo.png" alt="One logo" width="48" height="48" loading="lazy" className="h-12 w-12 rounded-xl" />
+                      <h4 className="text-sm font-bold text-slate-900">One (local)</h4>
+                    </div>
                     <p className="mt-1 flex-1 text-sm leading-relaxed text-slate-600">
                       A money app for everyday spending. New-user offers change, so check the current offer in the app. Referral code: V98HAR.
                     </p>
@@ -157,7 +163,10 @@ export const PhilippinesTab: React.FC<PhilippinesTabProps> = ({
                     </a>
                   </article>
                   <article className="flex flex-col rounded-xl border border-slate-200 bg-white p-4">
-                    <h4 className="text-sm font-bold text-slate-900">MariBank (local)</h4>
+                    <div className="flex items-center gap-3">
+                      <img src="/images/maribank-logo.png" alt="MariBank logo" width="48" height="48" loading="lazy" className="h-12 w-12 rounded-xl" />
+                      <h4 className="text-sm font-bold text-slate-900">MariBank (local)</h4>
+                    </div>
                     <p className="mt-1 flex-1 text-sm leading-relaxed text-slate-600">
                       A digital bank app. Sign-up rewards change and have conditions, so check the current offer and T&amp;Cs in the app. Referral code: VA816738.
                     </p>
