@@ -145,7 +145,7 @@ export const PhilippinesTab: React.FC<PhilippinesTabProps> = ({
                   <article className="flex flex-col rounded-xl border border-slate-200 bg-white p-4">
                     <h4 className="text-sm font-bold text-slate-900">One (local)</h4>
                     <p className="mt-1 flex-1 text-sm leading-relaxed text-slate-600">
-                      A money app for everyday spending. Advertised offer: a ₱150 bonus when you join with referral code V98HAR.
+                      A money app for everyday spending. New-user offers change, so check the current offer in the app. Referral code: V98HAR.
                     </p>
                     <a
                       href={REFERRAL_URLS.one}
@@ -159,7 +159,7 @@ export const PhilippinesTab: React.FC<PhilippinesTabProps> = ({
                   <article className="flex flex-col rounded-xl border border-slate-200 bg-white p-4">
                     <h4 className="text-sm font-bold text-slate-900">MariBank (local)</h4>
                     <p className="mt-1 flex-1 text-sm leading-relaxed text-slate-600">
-                      A digital bank app. Advertised offer: up to ₱588 Pamasko when you sign up with referral code VA816738 and make a deposit. T&amp;Cs apply.
+                      A digital bank app. Sign-up rewards change and have conditions, so check the current offer and T&amp;Cs in the app. Referral code: VA816738.
                     </p>
                     <a
                       href={REFERRAL_URLS.maribank}
