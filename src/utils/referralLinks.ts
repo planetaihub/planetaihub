@@ -8,6 +8,7 @@ export const REFERRAL_URLS = {
   visora: 'https://visora.com/r/u_i4v_ctHMBD80',
   glootrain: 'https://train.gloo.computer/f/bjvq32b',
   crowtado: 'https://www.crowtado.com/sign-up?ref=URG3TZ3M',
+  wise: 'https://wise.com/invite/dic/a7023e2',
   one: 'https://uno.global/referral/V98HAR?r=151',
   maribank: 'https://www.maribank.ph/c/earnfreemoney?referralCode=VA816738',
   spout:
