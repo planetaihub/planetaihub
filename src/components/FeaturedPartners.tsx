@@ -26,6 +26,7 @@ export const PARTNERS: Partner[] = [
     note: 'Referral code: 794MC8',
     url: 'https://loggy3.com',
     cta: 'Visit Loggy3',
+    youtubeId: 'hDw0t-nTAtI',
     position: 'object-top',
   },
   {
@@ -35,6 +36,7 @@ export const PARTNERS: Partner[] = [
     note: 'Check the site for current pay and requirements',
     url: REFERRAL_URLS.glootrain,
     cta: 'Visit GlooTrain',
+    youtubeId: '-28rId-rG64',
     position: 'object-top',
   },
   {
@@ -44,6 +46,7 @@ export const PARTNERS: Partner[] = [
     note: 'Crowtado states it never charges contributors a fee',
     url: REFERRAL_URLS.crowtado,
     cta: 'Visit Crowtado',
+    youtubeId: '3fg2SXPz_kM',
     position: 'object-center',
   },
 ];
