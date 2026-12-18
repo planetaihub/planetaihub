@@ -41,25 +41,33 @@ export function FreeGuides() {
           </a>
         ))}
       </div>
-      <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-        <h3 className="flex items-center gap-2 text-lg font-bold text-slate-900">
-          <BrandLogo className="h-8 w-8 shrink-0" /> Get the weekly AI email
-        </h3>
-        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-slate-600">
-          One short email a week: a plain-English AI lesson, a safety tip and a few remote job ideas. Free, and you can unsubscribe at any time. Delivered by beehiiv.
-        </p>
-        <div className="mt-3 flex flex-wrap items-center gap-3">
-          <a
-            href={`${NEWSLETTER}/subscribe`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#1D4ED8] px-5 py-2 text-sm font-semibold text-white hover:bg-[#1E40AF]"
-          >
-            <Mail className="h-4 w-4" aria-hidden="true" /> Subscribe free
-          </a>
-          <a href={NEWSLETTER} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#1D4ED8] hover:underline">
-            Read past issues
-          </a>
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1E3A8A] via-[#1D4ED8] to-[#2563EB] p-6 text-white shadow-lg sm:p-10">
+        <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-start gap-4 sm:gap-5">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white p-2 shadow-md sm:h-16 sm:w-16">
+              <BrandLogo className="h-full w-full" />
+            </span>
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-widest text-blue-100">PlanetAI Hub newsletter</p>
+              <h3 className="mt-1 font-display text-2xl font-bold leading-tight sm:text-3xl">Get the weekly AI email</h3>
+              <p className="mt-2 text-sm leading-relaxed text-blue-50 sm:text-base">
+                One short email a week: a plain-English AI lesson, a safety tip and a few remote job ideas. Free, and you can unsubscribe at any time. Delivered by beehiiv.
+              </p>
+            </div>
+          </div>
+          <div className="flex shrink-0 flex-col items-start gap-3 sm:flex-row sm:items-center md:flex-col md:items-end">
+            <a
+              href={`${NEWSLETTER}/subscribe`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white px-6 py-2 text-base font-bold text-[#1D4ED8] shadow-md hover:bg-blue-50"
+            >
+              <Mail className="h-5 w-5" aria-hidden="true" /> Subscribe free
+            </a>
+            <a href={NEWSLETTER} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-white underline decoration-white/60 underline-offset-4 hover:decoration-white">
+              Read past issues
+            </a>
+          </div>
         </div>
       </div>
     </section>
