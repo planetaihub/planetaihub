@@ -419,9 +419,12 @@ export default function App() {
           ? window.location.origin
           : 'https://planetaihub.com';
 
+      // Only AI Education has real lesson pages under its path; every other
+      // tab (and unknown or alias paths) points to its main page.
+      const rawPath = typeof window !== 'undefined' ? window.location.pathname : '/';
       const currentPath =
-        typeof window !== 'undefined' && window.location.pathname !== '/'
-          ? window.location.pathname
+        activeTab === 'ai-education' && rawPath.startsWith('/ai-education')
+          ? rawPath.replace(/\/+$/, '') || '/ai-education'
           : activeTab === 'home'
           ? '/'
           : `/${activeTab}`;
