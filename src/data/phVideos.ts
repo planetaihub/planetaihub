@@ -9,7 +9,7 @@ export interface PhVideo {
 // Files live in public/videos/ph-<id>.mp4 with a matching ph-<id>.jpg poster.
 export const PH_VIDEOS: PhVideo[] = [
   { id: 'bpo-interview', title: 'How to pass a BPO interview', summary: 'Five common questions and honest ways to answer them.', youtubeId: 'PVLyY9yXml8' },
-  { id: 'first-call', title: 'Your first call, step by step', summary: 'A simple structure for greeting, verifying, solving and closing.' },
+  { id: 'first-call', title: 'Your first call, step by step', summary: 'A simple structure for greeting, verifying, solving and closing.', youtubeId: 'rXh6QrpplmQ' },
   { id: 'angry-customer', title: 'Handle an angry customer', summary: 'Five steps that keep you calm and in control.', youtubeId: 'bpHoGjV6KHQ' },
   { id: 'bpo-resume', title: 'A BPO resume with no experience', summary: 'What to include, what to avoid, and how to use what you have.' },
   { id: 'fake-job-offers', title: 'Spot fake job offers', summary: 'Warning signs, how to verify a recruiter and what to do if it happened.', youtubeId: 'aDsrJtFwMjg' },
