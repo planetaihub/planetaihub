@@ -1033,15 +1033,15 @@ export default function App() {
       case 'live-earning':
         return (
           <>
-            <LiveEarningTab
-              onNavigateRoutineTab={(tab) => handleSelectTab(tab)}
-            />
-            <div className="-mx-4 mt-10 sm:-mx-6">
+            <div className="-mx-4 mb-8 sm:-mx-6">
               <FeaturedPartners />
               <section aria-label="Featured hiring platforms" className="no-print border-y border-slate-200 bg-slate-50">
                 <CompanyMarquee variant="light" />
               </section>
             </div>
+            <LiveEarningTab
+              onNavigateRoutineTab={(tab) => handleSelectTab(tab)}
+            />
           </>
         );
       case 'scam-shield':
