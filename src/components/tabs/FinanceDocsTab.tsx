@@ -4,6 +4,7 @@ import {
   Calculator,
   FileText,
   Receipt,
+  TrendingUp,
   ShieldCheck,
   Wallet,
 } from 'lucide-react';
@@ -12,13 +13,14 @@ import { CurrencyConverterTool } from './finance/CurrencyConverterTool';
 import { ExpenseTrackerTool } from './finance/ExpenseTrackerTool';
 import { InvoiceGeneratorTool } from './finance/InvoiceGeneratorTool';
 import { RateCalculatorsTool } from './finance/RateCalculatorsTool';
+import { WealthGrowthTool } from './finance/WealthGrowthTool';
 import {
   LegalInsuranceSuite,
   type LegalToolId,
 } from './finance/LegalInsuranceSuite';
 
 type FinanceSectionId = 'legal-insurance' | 'financial-ops';
-type FinanceToolId = 'expenses' | 'calculators' | 'invoice' | 'converter';
+type FinanceToolId = 'expenses' | 'calculators' | 'invoice' | 'converter' | 'wealth';
 
 interface FinanceDocsTabProps {
   externalLegalToolTrigger?: { tool: LegalToolId; nonce: number } | null;
@@ -34,6 +36,7 @@ const FINANCE_TOOLS: Array<{
   { id: 'calculators', label: 'Take-Home & Reverse Rate', Icon: Calculator },
   { id: 'invoice', label: 'Invoice & Quote Generator', Icon: FileText },
   { id: 'converter', label: 'Currency Converter', Icon: ArrowLeftRight },
+  { id: 'wealth', label: 'Wealth Gap & Compound Growth', Icon: TrendingUp },
 ];
 
 export const FinanceDocsTab: React.FC<FinanceDocsTabProps> = ({
@@ -129,7 +132,7 @@ export const FinanceDocsTab: React.FC<FinanceDocsTabProps> = ({
             <div
               role="tablist"
               aria-label="Finance and Document tools"
-              className="grid grid-cols-2 gap-2.5 lg:grid-cols-4"
+              className="grid grid-cols-2 gap-2.5 lg:grid-cols-5"
             >
               {FINANCE_TOOLS.map(({ id, label, Icon }) => {
                 const isSelected = activeTool === id;
@@ -159,6 +162,7 @@ export const FinanceDocsTab: React.FC<FinanceDocsTabProps> = ({
             {activeTool === 'calculators' && <RateCalculatorsTool />}
             {activeTool === 'invoice' && <InvoiceGeneratorTool />}
             {activeTool === 'converter' && <CurrencyConverterTool />}
+            {activeTool === 'wealth' && <WealthGrowthTool />}
           </div>
         </div>
       )}
