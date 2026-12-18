@@ -1,4 +1,5 @@
 import { Download, Mail } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 
 const NEWSLETTER = 'https://planetaihub-newsletter.beehiiv.com';
 
@@ -42,7 +43,7 @@ export function FreeGuides() {
       </div>
       <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
         <h3 className="flex items-center gap-2 text-lg font-bold text-slate-900">
-          <Mail className="h-5 w-5 text-[#1D4ED8]" aria-hidden="true" /> Get the weekly AI email
+          <BrandLogo className="h-8 w-8 shrink-0" /> Get the weekly AI email
         </h3>
         <p className="mt-1 max-w-2xl text-sm leading-relaxed text-slate-600">
           One short email a week: a plain-English AI lesson, a safety tip and a few remote job ideas. Free, and you can unsubscribe at any time. Delivered by beehiiv.

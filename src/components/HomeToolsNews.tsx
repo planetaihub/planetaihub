@@ -1,4 +1,5 @@
 import React from 'react';
+import { BrandLogo } from './BrandLogo';
 import { ArrowRight } from 'lucide-react';
 import type { TabId } from '../types';
 
@@ -37,7 +38,10 @@ export const HomeNewsletter: React.FC = () => (
     <div className="mx-auto max-w-6xl px-4 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="max-w-2xl">
-          <h2 id="home-news-title" className="font-display text-xl font-bold text-slate-900 sm:text-2xl">One short AI email a week</h2>
+          <h2 id="home-news-title" className="flex items-center gap-3 font-display text-xl font-bold text-slate-900 sm:text-2xl">
+            <BrandLogo className="h-9 w-9 shrink-0" />
+            One short AI email a week
+          </h2>
           <p className="mt-1 text-sm leading-relaxed text-slate-600">
             A plain-English lesson and a safety tip, with a few remote work ideas. Free, and you can unsubscribe at any time.
           </p>
