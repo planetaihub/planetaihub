@@ -131,6 +131,7 @@ export const TrackTab: React.FC = () => {
   const [pinError, setPinError] = useState('');
   const [newPin, setNewPin] = useState('');
   const [fix, setFix] = useState<Fix | null>(null);
+  const [mapType, setMapType] = useState<'m' | 'k' | 'h'>('m');
   const [tracking, setTracking] = useState(false);
   const [geoError, setGeoError] = useState('');
   const [battery, setBattery] = useState<string>('Not available in this browser');
@@ -500,6 +501,39 @@ export const TrackTab: React.FC = () => {
                 </dd>
               </div>
             </dl>
+          )}
+          {fix && (
+            <div className="space-y-2">
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Map view">
+                {([
+                  ['m', 'Standard map'],
+                  ['k', 'Satellite'],
+                  ['h', 'Hybrid'],
+                ] as Array<['m' | 'k' | 'h', string]>).map(([k, label]) => (
+                  <button
+                    key={k}
+                    type="button"
+                    aria-pressed={mapType === k}
+                    onClick={() => setMapType(k)}
+                    className={`inline-flex min-h-[44px] items-center rounded-full border px-4 text-sm font-semibold ${
+                      mapType === k ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white' : 'border-slate-300 bg-white text-slate-900 hover:border-[#1D4ED8]'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <iframe
+                title="Your location on Google Maps"
+                src={`https://maps.google.com/maps?q=${fix.lat.toFixed(4)},${fix.lng.toFixed(4)}&z=17&t=${mapType}&output=embed`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-72 w-full rounded-xl border border-slate-200 sm:h-96"
+              />
+              <p className="text-xs text-slate-500">
+                The map is loaded from Google Maps, so Google receives your position to draw it. Your Track data itself stays in this browser. Map imagery and views may vary by area.
+              </p>
+            </div>
           )}
         </div>
       )}
