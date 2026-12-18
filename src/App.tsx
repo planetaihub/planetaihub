@@ -325,6 +325,10 @@ export default function App() {
     tool: HealthToolId;
     nonce: number;
   } | null>(null);
+  const [financeToolTrigger, setFinanceToolTrigger] = useState<{
+    tool: 'wealth';
+    nonce: number;
+  } | null>(null);
   const [financeLegalToolTrigger, setFinanceLegalToolTrigger] = useState<{
     tool: LegalToolId;
     nonce: number;
@@ -1016,6 +1020,7 @@ export default function App() {
         return (
           <FinanceDocsTab
             externalLegalToolTrigger={financeLegalToolTrigger}
+            externalFinanceToolTrigger={financeToolTrigger}
             onExploreMicro1={handleOpenMicro1Jobs}
           />
         );
@@ -1083,6 +1088,10 @@ export default function App() {
         return (
           <AIEducationTab
             onOpenAssistants={() => handleSelectTab('ai-assistants')}
+            onOpenWealthCalculator={() => {
+              setFinanceToolTrigger({ tool: 'wealth', nonce: Date.now() });
+              handleSelectTab('finance-docs');
+            }}
             onOpenJobs={() => {
               setJobViewMode('all');
               handleSelectTab('jobs');

@@ -25,6 +25,7 @@ import { FreeGuides } from '../FreeGuides';
 interface AIEducationTabProps {
   onOpenAssistants?: () => void;
   onOpenJobs?: () => void;
+  onOpenWealthCalculator?: () => void;
 }
 
 const LEVEL_STYLE: Record<string, string> = {
@@ -34,7 +35,7 @@ const LEVEL_STYLE: Record<string, string> = {
   'Use it': 'border-violet-200 bg-violet-50 text-violet-800',
 };
 
-export const AIEducationTab: React.FC<AIEducationTabProps> = ({ onOpenAssistants, onOpenJobs }) => {
+export const AIEducationTab: React.FC<AIEducationTabProps> = ({ onOpenAssistants, onOpenJobs, onOpenWealthCalculator }) => {
   const [ref, setRef] = useState(() => (typeof window !== 'undefined' ? refRouteFromPath(window.location.pathname) : null));
   const [openId, setOpenId] = useState<string | null>(() =>
     typeof window !== 'undefined' ? lessonIdFromPath(window.location.pathname) ?? AI_LESSONS[0].id : AI_LESSONS[0].id
@@ -238,6 +239,36 @@ export const AIEducationTab: React.FC<AIEducationTabProps> = ({ onOpenAssistants
       </nav>
 
       <AdBanner />
+
+      <section id="ai-wealth" aria-labelledby="ai-wealth-title" className="scroll-mt-24 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5 sm:p-6">
+        <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">Short lesson · Money</p>
+        <h2 id="ai-wealth-title" className="mt-1 font-display text-2xl font-bold text-slate-900">
+          How AI &amp; Remote Workers Build Wealth (Interactive Math)
+        </h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-700">
+          AI tools and remote work can open new ways to earn, but what you keep depends on a simple habit: saving a little, often. Compound growth means your earnings start earning too, so time does much of the work. Pay depends on the job and nothing here is guaranteed, but the math of steady saving is the same for everyone.
+        </p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl border border-slate-200 bg-white p-4">
+            <p className="text-xs font-semibold text-slate-500">Example: $5 a day for 30 years, kept as cash</p>
+            <div className="mt-2 h-3 rounded-full bg-slate-100"><div className="h-3 rounded-full bg-slate-400" style={{ width: '24%' }} /></div>
+            <p className="mt-1 font-mono text-sm font-bold text-slate-900">about $54,750</p>
+          </div>
+          <div className="rounded-xl border border-emerald-200 bg-white p-4">
+            <p className="text-xs font-semibold text-emerald-800">Same savings at an assumed 8% a year, compounded monthly</p>
+            <div className="mt-2 h-3 rounded-full bg-slate-100"><div className="h-3 rounded-full bg-emerald-500" style={{ width: '100%' }} /></div>
+            <p className="mt-1 font-mono text-sm font-bold text-emerald-700">about $226,659</p>
+          </div>
+        </div>
+        <p className="mt-2 text-xs text-slate-500">An illustration, not a prediction or advice. Real returns vary and can be negative.</p>
+        <button
+          type="button"
+          onClick={onOpenWealthCalculator}
+          className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#1D4ED8] px-5 text-sm font-semibold text-white hover:bg-[#1E40AF]"
+        >
+          Try the Wealth Gap &amp; Compound Growth Calculator
+        </button>
+      </section>
 
       <div id="ai-timeline" className="scroll-mt-24 space-y-4">
         <div className="flex items-center gap-2">

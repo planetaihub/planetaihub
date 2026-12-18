@@ -24,6 +24,7 @@ type FinanceToolId = 'expenses' | 'calculators' | 'invoice' | 'converter' | 'wea
 
 interface FinanceDocsTabProps {
   externalLegalToolTrigger?: { tool: LegalToolId; nonce: number } | null;
+  externalFinanceToolTrigger?: { tool: FinanceToolId; nonce: number } | null;
   onExploreMicro1?: () => void;
 }
 
@@ -41,11 +42,19 @@ const FINANCE_TOOLS: Array<{
 
 export const FinanceDocsTab: React.FC<FinanceDocsTabProps> = ({
   externalLegalToolTrigger,
+  externalFinanceToolTrigger,
   onExploreMicro1,
 }) => {
   const [financeSection, setFinanceSection] =
     useState<FinanceSectionId>('legal-insurance');
   const [activeTool, setActiveTool] = useState<FinanceToolId>('expenses');
+
+  useEffect(() => {
+    if (externalFinanceToolTrigger) {
+      setFinanceSection('financial-ops');
+      setActiveTool(externalFinanceToolTrigger.tool);
+    }
+  }, [externalFinanceToolTrigger]);
 
   useEffect(() => {
     if (externalLegalToolTrigger) {
