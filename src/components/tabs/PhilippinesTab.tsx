@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { MapPin } from 'lucide-react';
 import { PH_FAQ, PH_INTRO, PH_SECTIONS } from '../../data/philippines';
+import { HomeNewsletter } from '../HomeToolsNews';
 import { REFERRAL_URLS } from '../../utils/referralLinks';
 import { AdBanner } from '../AdBanner';
 import { PhilippinesJobs } from '../PhilippinesJobs';
@@ -248,6 +249,10 @@ export const PhilippinesTab: React.FC<PhilippinesTabProps> = ({
         <p className="text-xs text-slate-500">
           This guide is general information, not legal, tax or financial advice. Some links elsewhere on PlanetAI Hub are referral links, and we say so where they appear.
         </p>
+      </div>
+
+      <div className="-mx-4 sm:-mx-6">
+        <HomeNewsletter />
       </div>
     </section>
   );
