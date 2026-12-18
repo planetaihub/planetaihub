@@ -1,11 +1,24 @@
-import { ExternalLink } from 'lucide-react';
+import { useState } from 'react';
+import { ExternalLink, PlayCircle } from 'lucide-react';
 import { REFERRAL_URLS } from '../utils/referralLinks';
 
 interface FeaturedPartnersProps {
   onSeeAll?: () => void;
 }
 
-export const PARTNERS = [
+interface Partner {
+  name: string;
+  image: string;
+  blurb: string;
+  note: string;
+  url: string;
+  cta: string;
+  position: string;
+  /** YouTube video id (a Short or a normal video). Add one per company. */
+  youtubeId?: string;
+}
+
+export const PARTNERS: Partner[] = [
   {
     name: 'Loggy3',
     image: '/images/loggy3-card.jpg',
@@ -34,6 +47,32 @@ export const PARTNERS = [
     position: 'object-center',
   },
 ];
+
+function PartnerVideo({ name, id }: { name: string; id: string }) {
+  const [open, setOpen] = useState(false);
+  if (!open) {
+    return (
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
+      >
+        <PlayCircle className="h-4 w-4" aria-hidden="true" /> Watch the {name} video
+      </button>
+    );
+  }
+  return (
+    <div className="mx-auto mt-4 aspect-[9/16] max-h-[520px] overflow-hidden rounded-xl bg-black">
+      <iframe
+        title={`${name} video`}
+        src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`}
+        allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
+        allowFullScreen
+        className="h-full w-full"
+      />
+    </div>
+  );
+}
 
 export function FeaturedPartners({ onSeeAll }: FeaturedPartnersProps) {
   return (
@@ -75,6 +114,7 @@ export function FeaturedPartners({ onSeeAll }: FeaturedPartnersProps) {
                 >
                   {p.cta} <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
+                {p.youtubeId && <PartnerVideo name={p.name} id={p.youtubeId} />}
               </div>
             </article>
           ))}
