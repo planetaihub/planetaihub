@@ -6,6 +6,8 @@ export interface AiLesson {
   summary: string;
   paragraphs: string[];
   takeaways: string[];
+  /** YouTube video id, added once the lesson video is posted. */
+  youtubeId?: string;
 }
 
 export interface TimelineEntry {
@@ -334,6 +336,91 @@ export const AI_LESSONS: AiLesson[] = [
       "Check your employer's AI policy first.",
       "Keep confidential and customer data out of public tools.",
       "Review everything; you are responsible for the final result.",
+    ],
+  },
+  {
+    id: "ai-resume-cover-letter",
+    level: "Use it",
+    title: "Use AI to write a resume and cover letter (safely)",
+    minutes: 3,
+    summary: "Give the AI your real facts, ask for clear wording, then check every line yourself.",
+    paragraphs: [
+      "AI writing tools can turn rough notes into clear resume lines and a short cover letter. They work best when you give them real facts and clear instructions. Start by writing your facts first: job titles, dates, tasks, tools, and any numbers you can prove, such as \"handled about 60 calls a day\".",
+      "Then ask the AI to rewrite those facts as short bullet points that start with action verbs, and tell it not to add anything you did not say. Paste the job post and ask which of your skills match it and which keywords you can honestly use. For a cover letter, ask for three short paragraphs: why this role, what you did that is relevant, and how to contact you.",
+      "Read everything aloud and fix anything that does not sound like you or is not true. Keep private details out of the prompt: government ID numbers, bank or card details, passwords and your full home address. A resume needs your name, email and city, not these. You are responsible for every line you send, and tools differ in how they treat your data, so read each tool's privacy terms before you paste personal details.",
+    ],
+    takeaways: [
+      "Facts come from you, wording can come from AI, and the final check is yours.",
+      "Tell the AI not to invent anything, then delete any line that is not true.",
+      "Never paste ID numbers, bank details, passwords or your full address.",
+    ],
+  },
+  {
+    id: "spot-ai-fake-job-posts",
+    level: "Stay safe",
+    title: "How to spot fake job posts written by AI",
+    minutes: 3,
+    summary: "Clean English no longer proves a job is real. Check the company, the contact, the pay, the request and the pressure.",
+    paragraphs: [
+      "AI tools make it easy to write clean, professional job posts and messages. Spelling mistakes used to give scams away. They no longer do, so you need to check the facts, not just the writing. Five checks help.",
+      "First, the company: find its own website and a careers page, and make sure the job appears there. Second, the contact: a real recruiter normally uses the company's email domain, so be careful with free email addresses and recruiters who only use a chat app. Third, the pay and promises: be careful with high pay for simple work, \"guaranteed\" income and hiring with no interview.",
+      "Fourth, the request: a real employer does not charge fees for training or equipment, and does not ask for your bank login or one-time codes. Fifth, the pressure: very short deadlines and secrecy are warning signs. If you already shared something, stop replying, keep screenshots, contact your bank or e-wallet provider if money or logins were involved, and report the account to the platform. The Scam Message Scanner on this site can point out warning signs, but it cannot prove a job is real or fake.",
+    ],
+    takeaways: [
+      "Good English does not prove a job is real; check the company, contact, pay, request and pressure.",
+      "Real employers do not charge fees or ask for logins or one-time codes.",
+      "If you shared something, stop replying, save screenshots and contact your bank or e-wallet provider.",
+    ],
+  },
+  {
+    id: "ai-english-interview-practice",
+    level: "Use it",
+    title: "Practise English and interviews with an AI chatbot",
+    minutes: 3,
+    summary: "A chatbot is a patient practice partner. Use it for ten minutes a day, and check important grammar elsewhere.",
+    paragraphs: [
+      "A chatbot never gets tired and it does not judge you, which makes it a good practice partner. It does not replace a teacher or a real interview, but it helps you build confidence. Choose a role, such as call center agent or virtual assistant, and ask the AI to interview you one question at a time.",
+      "Try prompts like: \"Ask me five common interview questions, one at a time\", \"Rewrite my answer in simple, polite English and explain the changes\", and \"What are three phrases I can use when I do not understand a customer?\" Answer out loud first, then type your answer. Ask for corrections, repeat the improved answer in your own words, and save two new words or phrases in a notebook each day.",
+      "AI can give a wrong correction with great confidence, so check important grammar in a dictionary or with a teacher. Do not paste private details into a prompt, and rely on a teacher or an official test for anything important.",
+    ],
+    takeaways: [
+      "Ask for one question at a time, answer out loud, then ask for corrections.",
+      "Ten minutes a day with two new phrases adds up.",
+      "AI can be wrong about grammar; double-check anything important.",
+    ],
+  },
+  {
+    id: "free-ai-tools-for-freelancers",
+    level: "Use it",
+    title: "Everyday AI uses for freelancers and virtual assistants",
+    minutes: 3,
+    summary: "Writing, summaries, research starts and planning, with care for client privacy.",
+    paragraphs: [
+      "Many AI assistants offer a free plan with limits. Which features are free, and for how long, changes often, so check each provider's current plan and terms before you rely on one. Four everyday uses fit most virtual assistant and freelance work.",
+      "Writing: ask for a first draft of an email or reply, then edit it so it sounds like you. Summaries: paste long notes and ask for key points and action items, but read the original for anything important. Research starts: ask for an overview, then confirm names, dates and figures on reliable sources. Planning: ask for a checklist, template or simple daily schedule for a task you repeat.",
+      "Protect your clients. Ask permission before you paste their documents or customer details into any AI tool, and keep passwords, payment details and ID numbers out of prompts. If a client asks how you work, answer honestly. AI saves time on a first draft, but you are still the professional who checks the result.",
+    ],
+    takeaways: [
+      "Use AI for first drafts, summaries, research starts and planning, then check the result.",
+      "Ask your client before pasting their private information into a tool.",
+      "Free plans change; read each tool's current limits and terms.",
+    ],
+  },
+  {
+    id: "check-ai-answers",
+    level: "Go deeper",
+    title: "How to check an AI answer in one minute",
+    minutes: 3,
+    summary: "AI can sound sure and still be wrong. Pick the key fact, look it up, and test any sources.",
+    paragraphs: [
+      "AI chatbots predict likely words. That makes them fluent, and it also means they can state wrong facts with confidence, sometimes called a hallucination. A smooth answer is not a true answer, so a quick check is a good habit.",
+      "Find the one claim that matters most, such as a number, a date, a law or a price. Look it up on an official site or a trusted source that you open yourself. If the AI gave a link or a study, open it and make sure it exists and says what the AI claims, because some tools make up sources. Ask the question a second way; different answers mean you need more checking.",
+      "For health, money, legal and tax decisions, confirm with a qualified person or the official agency. Keep the original source and note where you checked. The PH Tax & BIR Desk on this site is an example: it shows rates and tells you to verify them on the official sites before you act.",
+    ],
+    takeaways: [
+      "Check the one fact that matters most on an official or trusted source.",
+      "Open any source the AI gives you; some links and studies do not exist.",
+      "For health, money, legal and tax decisions, confirm with a qualified person.",
     ],
   },
 ];

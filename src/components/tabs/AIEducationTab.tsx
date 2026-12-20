@@ -195,6 +195,18 @@ export const AIEducationTab: React.FC<AIEducationTabProps> = ({ onOpenAssistants
                     {l.paragraphs.map((p) => (
                       <p key={p.slice(0, 24)} className="text-sm leading-relaxed text-slate-700">{p}</p>
                     ))}
+                    {l.youtubeId && (
+                      <div className="mx-auto aspect-[9/16] max-h-[520px] overflow-hidden rounded-xl bg-black">
+                        <iframe
+                          title={`${l.title} (video)`}
+                          src={`https://www.youtube-nocookie.com/embed/${l.youtubeId}?rel=0&playsinline=1`}
+                          loading="lazy"
+                          allow="accelerometer; encrypted-media; picture-in-picture"
+                          allowFullScreen
+                          className="h-full w-full"
+                        />
+                      </div>
+                    )}
                     <p className="text-xs text-slate-500">{AI_EDU_BYLINE} · Updated {AI_EDU_UPDATED}</p>
                     <p className="text-xs text-slate-500">
                       Link to this lesson:{' '}
