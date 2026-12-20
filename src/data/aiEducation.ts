@@ -341,6 +341,7 @@ export const AI_LESSONS: AiLesson[] = [
   {
     id: "ai-resume-cover-letter",
     level: "Use it",
+    youtubeId: "xUlNSGy76tk",
     title: "Use AI to write a resume and cover letter (safely)",
     minutes: 3,
     summary: "Give the AI your real facts, ask for clear wording, then check every line yourself.",
