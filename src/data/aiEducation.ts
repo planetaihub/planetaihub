@@ -424,6 +424,91 @@ export const AI_LESSONS: AiLesson[] = [
       "For health, money, legal and tax decisions, confirm with a qualified person.",
     ],
   },
+  {
+    id: "ai-call-center-practice",
+    level: "Use it",
+    title: "Practice call-center calls with AI",
+    minutes: 3,
+    summary: "Ask a chatbot to play the customer, so you can practice before the real call.",
+    paragraphs: [
+      "Many people feel nervous on their first calls. A chatbot can play the customer so you can practice at home for free. Type a short setup, for example: \"Act as a customer who is upset about a late delivery. I am a support agent. Reply one message at a time and wait for me.\"",
+      "Answer as you would on a call. When you finish, ask: \"Give me feedback on my tone, clarity and politeness, and show me one better way to say my weakest line.\" Then try again with a different customer, such as one who is confused, in a hurry, or asks for a refund.",
+      "Practice with made-up cases only. Do not paste real customer details or private company information into a chatbot. The AI is not your trainer or a promise of a job, but it is a safe place to repeat the hard parts until they feel easier.",
+    ],
+    takeaways: [
+      "Ask the chatbot to play the customer, one message at a time.",
+      "End each round by asking for feedback on tone, clarity and politeness.",
+      "Use made-up cases only; never paste real customer or company information.",
+    ],
+  },
+  {
+    id: "ai-job-profile-writing",
+    level: "Use it",
+    title: "Write a stronger online job profile with AI",
+    minutes: 3,
+    summary: "Turn your real experience into a clear profile summary, then check it before you post.",
+    paragraphs: [
+      "A clear profile summary helps an employer understand you in a few seconds. Start with your real facts: the jobs you have done, the tools you can use, your languages and any numbers you can prove. Then ask the AI: \"Write a three-sentence profile summary from these facts. Keep it honest and simple.\"",
+      "Ask for two or three versions and pick the one that sounds like you. Remove anything you cannot explain in an interview. If the AI adds a skill, a title or a number you do not have, delete it. An honest profile is safer than an impressive one, because employers do check.",
+      "Before you post, read it out loud, check spelling and dates, and leave out private details such as your home address, ID numbers and your full birth date. Update the profile whenever you learn something new.",
+    ],
+    takeaways: [
+      "Give the AI your real facts, then ask for a short, honest summary.",
+      "Delete any skill, title or number you cannot explain in an interview.",
+      "Keep private details such as your address and ID numbers off your profile.",
+    ],
+  },
+  {
+    id: "learn-a-skill-with-ai",
+    level: "Go deeper",
+    title: "Use AI as a free tutor to learn a new skill",
+    minutes: 3,
+    summary: "Ask for a 7-day plan, short lessons and practice questions, then check the facts.",
+    paragraphs: [
+      "A chatbot can act like a patient tutor. Tell it what you want to learn, how much time you have, and your level. For example: \"I am a beginner. Make me a 7-day plan to learn basic spreadsheet skills, 30 minutes a day, with one small exercise each day.\"",
+      "Each day, ask it to explain one idea in simple words, give you three practice questions, and then check your answers. If you do not understand something, say so and ask for an example. Teaching the idea back in your own words is a strong way to remember it.",
+      "AI can make mistakes, so confirm important facts in the tool's own help pages or a trusted course. Finish by making something real, such as a small sheet or a short document, and keep it as proof of what you can do.",
+    ],
+    takeaways: [
+      "Tell the AI your goal, your level and your daily time, and ask for a 7-day plan.",
+      "Ask for practice questions and explain the idea back in your own words.",
+      "Confirm important facts in official help pages, then make something real.",
+    ],
+  },
+  {
+    id: "ai-simple-budget-helper",
+    level: "Use it",
+    title: "Use AI to organize a simple monthly budget",
+    minutes: 3,
+    summary: "Let AI sort your own numbers into a clear list. It does not replace financial advice.",
+    paragraphs: [
+      "A budget is easier when your numbers are in a clear list. Write your income and your regular costs, such as rent, food, transport, load, bills and savings. Do not include account numbers or passwords. Then ask: \"Organize these into a monthly budget table and show what is left each month.\"",
+      "Ask follow-up questions, such as \"Which three costs are the biggest?\" or \"What happens if I set aside 10 percent each month?\" Use the answers as ideas to think about, and check the arithmetic yourself, because AI can get sums wrong.",
+      "This is general information, not financial advice. For decisions about loans, investments or taxes, ask a qualified person or the official agency. The Finance Desk on this site has calculators you can use to double-check your numbers.",
+    ],
+    takeaways: [
+      "Give the AI your income and regular costs, but never account numbers or passwords.",
+      "Check the sums yourself, since AI can get arithmetic wrong.",
+      "For loans, investments and taxes, ask a qualified person or the official agency.",
+    ],
+  },
+  {
+    id: "ai-understand-job-offer",
+    level: "Stay safe",
+    title: "Use AI to understand a job offer, and know when to ask a person",
+    minutes: 3,
+    summary: "AI can explain hard words in an offer letter, but it cannot confirm that a job is real.",
+    paragraphs: [
+      "Offer letters and contracts can use hard English. You can ask a chatbot to explain a term in simple words, for example \"What does probationary period mean?\" or \"Explain this sentence like I am new to work.\" This helps you know what to ask the employer.",
+      "Remove your name, address, ID numbers and the salary details before you paste anything. Ask the AI to list questions you should ask, such as pay dates, working hours, benefits and how to end the job. Then ask the employer or HR those questions in writing.",
+      "AI cannot tell you whether a company or an offer is real, and it is not a lawyer. A real employer does not ask you to pay to get hired. For legal doubts, ask a lawyer, a labor office or a trusted person. If anything feels rushed or unclear, pause and check it first.",
+    ],
+    takeaways: [
+      "Ask AI to explain hard terms in simple words and to list questions to ask.",
+      "Remove your name, ID numbers and pay details before pasting any text.",
+      "AI cannot confirm a job is real or give legal advice; never pay to get hired.",
+    ],
+  },
 ];
 
 export interface AiVideo {
