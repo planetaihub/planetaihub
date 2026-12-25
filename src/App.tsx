@@ -12,6 +12,7 @@ import { FeaturedPartners } from './components/FeaturedPartners';
 import { HomeTrustStrip } from './components/HomeWelcome';
 import { HubHome } from './components/HubHome';
 import { HomeNewsletter } from './components/HomeToolsNews';
+import { HomeVideo } from './components/HomeVideo';
 import { Footer, type LegalModalType } from './components/Footer';
 import { HeroSpotlightShowcase } from './components/HeroSpotlightShowcase';
 import { AdBanner } from './components/AdBanner';
@@ -1248,6 +1249,8 @@ export default function App() {
           </div>
 
           <HubHome onSelectTab={(tab) => handleSelectTab(tab)} />
+
+          <HomeVideo />
 
           <p className="no-print border-t border-slate-200 bg-white px-4 py-5 text-center text-sm text-slate-600">
             How it works: pick a card, read or try the tool, and finish any job application on the company&apos;s own site.
