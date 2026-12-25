@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { PlayCircle } from 'lucide-react';
 
-const VIDEO_ID = 'lnXOvMWuiQw';
+const VIDEO_ID = 'ZdyHvPTIhqk';
 
 /** Click-to-load video strip for the home page (no YouTube request until played). */
 export function HomeVideo() {
